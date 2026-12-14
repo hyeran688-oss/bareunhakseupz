@@ -1457,7 +1457,7 @@
       <div class="control-grid">
         <div class="form-group">
           <label for="math-scope">출제 범위 방식</label>
-          <select id="math-scope" onchange="onScopeChange()">
+          <select id="math-scope">
             <option value="single">단원 개별 선택</option>
             <option value="multi">단원 여러 개 선택 (복수)</option>
             <option value="semester">학기 전체 혼합</option>
@@ -1467,7 +1467,7 @@
 
         <div class="form-group">
           <label for="math-grade">학년 선택</label>
-          <select id="math-grade" onchange="onGradeChange()">
+          <select id="math-grade">
             <option value="1">1학년</option>
             <option value="2">2학년</option>
             <option value="3" selected>3학년</option>
@@ -1479,7 +1479,7 @@
 
         <div class="form-group" id="group-semester">
           <label for="math-semester">학기 선택</label>
-          <select id="math-semester" onchange="onSemesterChange()">
+          <select id="math-semester">
             <option value="1">1학기</option>
             <option value="2">2학기</option>
           </select>
@@ -1487,17 +1487,17 @@
 
         <div class="form-group" id="group-unit">
           <label for="math-unit">단원 선택</label>
-          <select id="math-unit" onchange="onUnitChange()"></select>
+          <select id="math-unit"></select>
         </div>
 
         <div class="form-group" id="group-subtype">
           <label for="math-subtype">세부 학습 유형</label>
-          <select id="math-subtype" onchange="generateMathWorksheet()"></select>
+          <select id="math-subtype"></select>
         </div>
 
         <div class="form-group">
           <label for="math-count">문제 수 (초고밀도 지원)</label>
-          <select id="math-count" onchange="generateMathWorksheet()">
+          <select id="math-count">
             <option value="20">20문제 (여유 있게)</option>
             <option value="30">30문제 (표준)</option>
             <option value="40" selected>40문제 (고밀도)</option>
@@ -2161,7 +2161,12 @@
       document.getElementById('group-unit').classList.toggle('hidden', scope !== 'single');
       document.getElementById('group-subtype').classList.toggle('hidden', scope !== 'single');
       document.getElementById('multi-unit-box').classList.toggle('show', scope === 'multi');
-      if (scope === 'multi') populateMultiUnitCheckboxes();
+
+      if (scope === 'multi') {
+        populateMultiUnitCheckboxes();
+      } else if (scope === 'single') {
+        populateUnits();
+      }
       generateMathWorksheet();
     }
 
@@ -2201,16 +2206,25 @@
     function populateMultiUnitCheckboxes() {
       const grade = Number(document.getElementById('math-grade').value);
       const units = CURRICULUM.filter(u => u.grade === grade);
-      document.getElementById('multi-unit-list').innerHTML = units.map(u => `
+      const listEl = document.getElementById('multi-unit-list');
+      listEl.innerHTML = units.map(u => `
         <label class="unit-check-item">
-          <input type="checkbox" class="multi-unit-chk" value="${u.id}" checked onchange="generateMathWorksheet()">
+          <input type="checkbox" class="multi-unit-chk" value="${u.id}" checked>
           <span>[${u.semester}학기] ${u.unit}</span>
         </label>
       `).join('');
+
+      listEl.querySelectorAll('.multi-unit-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          generateMathWorksheet();
+        });
+      });
     }
 
     function toggleAllMultiUnits(checked) {
-      document.querySelectorAll('.multi-unit-chk').forEach(chk => chk.checked = checked);
+      document.querySelectorAll('.multi-unit-chk').forEach(chk => {
+        chk.checked = checked;
+      });
       generateMathWorksheet();
     }
 
@@ -2224,8 +2238,10 @@
       let title = '';
 
       if (scope === 'single') {
-        const unitId = document.getElementById('math-unit').value;
-        const subtypeId = document.getElementById('math-subtype').value;
+        const unitEl = document.getElementById('math-unit');
+        if (!unitEl.value) populateUnits();
+        const unitId = unitEl.value;
+        const subtypeId = document.getElementById('math-subtype').value || 'ALL';
         const unitObj = CURRICULUM.find(u => u.id === unitId);
         if (!unitObj) return;
         if (subtypeId === 'ALL') {
@@ -2239,7 +2255,15 @@
       } else if (scope === 'multi') {
         const checkedIds = Array.from(document.querySelectorAll('.multi-unit-chk:checked')).map(c => c.value);
         const targetUnits = CURRICULUM.filter(u => checkedIds.includes(u.id));
-        if (targetUnits.length === 0) return;
+        if (targetUnits.length === 0) {
+          currentMathData = { title: `${grade}학년 선택 단원 없음`, problems: [] };
+          if (activeTab === 'math') {
+            renderMathSheet();
+            showNotice('출제할 단원을 1개 이상 체크해 주세요.', true);
+          }
+          return;
+        }
+        hideNotice();
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 선택 단원(${targetUnits.length}개 단원) 종합 연산`;
       } else if (scope === 'semester') {
@@ -2251,6 +2275,8 @@
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 전체 연산 총정리 학습지`;
       }
+
+      if (pool.length === 0) return;
 
       const problems = [];
       for (let i = 0; i < count; i++) {
@@ -2269,6 +2295,18 @@
       const includeAnsPage = document.getElementById('math-include-ans-page').checked;
       const { title, problems } = currentMathData;
       const count = problems.length;
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
+            <div>
+              <p style="font-size:16px; font-weight:700; margin-bottom:6px;">출제할 단원을 1개 이상 선택해 주세요.</p>
+              <p style="font-size:13px;">체크박스를 선택하시면 즉시 문제가 생성됩니다.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       let gridClass = 'cols-4';
       let denseClass = '';
@@ -2777,7 +2815,7 @@
     }
 
     // ==========================================
-    // 4. 워드서치 학습지 생성기 (단어 그대로 목록 + 뒷장 양면 정답지 + 큰 격자 지원)
+    // 4. 워드서치 학습지 생성기
     // ==========================================
     let currentWordSearch = {
       size: 14,
@@ -2823,20 +2861,16 @@
         return;
       }
 
-      // 방향 벡터 정의
-      let dirs = [[0, 1], [1, 0]]; // easy: 가로, 세로
+      let dirs = [[0, 1], [1, 0]];
       if (diff === 'normal') {
         dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
       } else if (diff === 'hard') {
         dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
       }
 
-      // 긴 단어부터 배치해야 충돌이 적음
       const sortedWords = rawWords.slice().sort((a, b) => Array.from(b).length - Array.from(a).length);
-
       let bestResult = null;
 
-      // 최적의 배치를 찾기 위해 15회 시뮬레이션
       for (let sim = 0; sim < 15; sim++) {
         const grid = Array.from({ length: size }, () => Array(size).fill(''));
         const highlightSet = new Set();
@@ -2900,7 +2934,6 @@
         if (unplaced.length === 0) break;
       }
 
-      // 한글/영어 비율 판별 후 빈 칸 무작위 채우기
       const hasKorean = bestResult.placedWords.some(w => /[가-힣]/.test(w));
       const engLetters = engCase === 'upper' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'abcdefghijklmnopqrstuvwxyz';
 
@@ -2916,7 +2949,6 @@
         }
       }
 
-      // 하단 목록은 원래 입력 순서대로 정돈
       const orderedPlaced = rawWords.filter(w => bestResult.placedWords.includes(w));
 
       currentWordSearch = {
@@ -2937,7 +2969,6 @@
 
     function buildWordSearchBoardHTML(showHighlight) {
       const { size, grid, highlightSet } = currentWordSearch;
-      // A4 세로 인쇄 영역(281mm)에서 헤더·안내·하단 낱말목록을 제외한 공간에 한 장으로 딱 맞도록 크기 계산
       const maxBoardMm = 156;
       const cellMm = +(maxBoardMm / size).toFixed(2);
       const fontPt = Math.max(7.5, Math.min(15, Math.round(cellMm * 1.42)));
@@ -3013,7 +3044,6 @@
         </div>
       `;
 
-      // 인쇄 시 바로 다음 장(뒷장)에 양면 인쇄되도록 정답지 추가
       if (includeAnsPage) {
         html += `
           <div class="a4-page answer-sheet">
@@ -3048,7 +3078,7 @@
     }
 
     // ==========================================
-    // 5. 논리퍼즐 학습지 생성기 (스도쿠 4×4, 스도쿠 9×9, 규칙 찾기, 마방진)
+    // 5. 논리퍼즐 학습지 생성기
     // ==========================================
     let logicProblems = [];
 
@@ -3872,7 +3902,6 @@
       const area = document.getElementById('copyPrintArea');
       area.innerHTML = '';
 
-      // 브라우저 인쇄창의 기본 머리글/바닥글 및 여백 오차까지 감안하여 274mm 안전 높이 내부에 100% 수용
       const availableW = 196 - 10;
       const availableH = 274 - 24;
       const square = Math.floor((Math.min(availableW / c, availableH / r)) * 100) / 100;
@@ -3960,7 +3989,16 @@
     // 7. 초기 로드 바인딩
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
+      // 수학 연산 컨트롤 이벤트 일괄 바인딩 (즉시 반영 보장)
+      document.getElementById('math-scope').addEventListener('change', onScopeChange);
+      document.getElementById('math-grade').addEventListener('change', onGradeChange);
+      document.getElementById('math-semester').addEventListener('change', onSemesterChange);
+      document.getElementById('math-unit').addEventListener('change', onUnitChange);
+      document.getElementById('math-subtype').addEventListener('change', generateMathWorksheet);
+      document.getElementById('math-count').addEventListener('change', generateMathWorksheet);
+
       populateUnits();
+      populateMultiUnitCheckboxes();
       generateMathWorksheet();
       renderQuizEditor();
       renderQuizSheet();
