@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바른 학습습관을 만드는 바른 학습지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --prompt-color: #0d9488;
+      --prompt-soft: #f0fdfa;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg);
+      color: #0f172a;
+      line-height: 1.5;
+      padding-bottom: 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (세련된 에디토리얼 스타일) */
+    .app-header {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 70%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      border-bottom: 1px solid var(--border);
+      padding: 34px 20px 26px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 11px;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.06);
+    }
+
+    .main-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: clamp(24px, 3.5vw, 33px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .main-title .title-highlight {
+      background: linear-gradient(transparent 62%, rgba(191, 219, 254, 0.75) 62%);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .header-subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    /* 하단 제작자 푸터 */
+    .app-footer {
+      max-width: 1140px;
+      margin: 36px auto 12px;
+      padding: 16px 20px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .app-footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+    }
+
+    /* 타이틀 아래 5개 메인 탭 선택 영역 */
+    .mode-selector {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      gap: 5px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+      max-width: 100%;
+    }
+
+    .mode-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: #475569;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+    }
+
+    /* 컨트롤 패널 */
+    .control-wrapper {
+      max-width: 1140px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 9.5px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: #0f172a;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* 다중 단원 선택 체크박스 영역 */
+    .multi-unit-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .multi-unit-box.show {
+      display: block;
+    }
+
+    .multi-unit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .multi-unit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .unit-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      background: #fff;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .unit-check-item:hover {
+      border-color: var(--accent);
+    }
+
+    /* 쪽지시험 빈칸 편집기 */
+    .blank-editor-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+
+    .blank-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .blank-editor-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .blank-editor-hint {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .blank-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .blank-editor-row {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .blank-editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blank-editor-qnum {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .blank-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .clickable-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 4px;
+      align-items: center;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .word-chip {
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .word-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .word-chip.is-blank {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .suffix-text {
+      color: #64748b;
+      font-size: 12.5px;
+      margin-right: 3px;
+      user-select: none;
+    }
+
+    /* 선택된 빈칸 글자 단위 미세 조정 바 */
+    .selected-blanks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .blank-trim-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 12px;
+      color: #be123c;
+      font-weight: 700;
+    }
+
+    .trim-btn {
+      border: 1px solid #fda4af;
+      background: #fff;
+      color: #9f1239;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .trim-btn:hover {
+      background: #ffe4e6;
+    }
+
+    .sentence-edit-area {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .add-problem-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 필사 학습지 전용 레이아웃 */
+    .copybook-layout {
+      display: grid;
+      grid-template-columns: 385px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1140px;
+      margin: 22px auto;
+      padding: 0 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .copybook-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .copy-section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 14px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .copy-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .sub-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sub-switch-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .sub-switch-btn.active {
+      background: #fff;
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .preset-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .copy-preview-wrap {
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+    }
+
+    /* 논리퍼즐 유형 체크 카드 */
+    .logic-types-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .logic-types-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .logic-type-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .logic-type-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .logic-type-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* 버튼 공통 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9.5px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-0.5px);
+    }
+
+    .btn-prompt {
+      background: var(--prompt-soft);
+      border-color: #5eead4;
+      color: #0f766e;
+    }
+
+    .btn-prompt:hover:not(:disabled) {
+      background: #ccfbf1;
+      border-color: #14b8a6;
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border-strong);
+      color: #334155;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* 토스트 / 알림 메시지 배너 */
+    .notice-banner {
+      max-width: 1140px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .notice-inner {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notice-inner.warn {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* A4 인쇄 미리보기 시트 */
+    .sheet-container {
+      max-width: 210mm;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      padding: 9mm 10mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    /* 학습지 상단 헤더 (전 카테고리 공통) */
+    .ws-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex: none;
+    }
+
+    .ws-title-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ws-sub-brand {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 11px;
+      color: #475569;
+      margin-bottom: 2px;
+    }
+
+    .ws-title {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ws-student-info {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .ws-student-info span {
+      display: inline-block;
+      border-bottom: 1px solid #64748b;
+      min-width: 32px;
+      text-align: center;
+      padding: 0 3px;
+    }
+
+    .ws-student-info span.name-blank {
+      min-width: 66px;
+    }
+
+    /* 수학 연산 그리드 */
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 10px;
+    }
+
+    .math-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .math-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .math-grid.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 8px 6px; }
+    .math-grid.cols-6 { grid-template-columns: repeat(6, 1fr); gap: 6px 5px; }
+
+    .math-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 54px;
+      break-inside: avoid;
+    }
+
+    .ultra-dense .math-item {
+      padding: 4px 5px;
+      min-height: 36px;
+      border-color: #cbd5e1;
+    }
+    .ultra-dense .q-num {
+      font-size: 9.5px;
+      margin-bottom: 1px;
+    }
+    .ultra-dense .q-expr {
+      font-size: 12.5px;
+    }
+
+    .q-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .q-expr {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ans-blank {
+      display: inline-block;
+      min-width: 36px;
+      height: 20px;
+      border-bottom: 1.5px solid #94a3b8;
+      text-align: center;
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .ultra-dense .ans-blank {
+      min-width: 26px;
+      height: 16px;
+      font-size: 11.5px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.85em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .frac .num {
+      border-bottom: 1.2px solid #0f172a;
+      padding: 0 3px 1px;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+    .mixed-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    /* 쪽지시험 (빈칸) 스타일 */
+    .word-bank {
+      border: 1.5px solid #334155;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .word-bank-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #1e293b;
+    }
+    .word-bank-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-weight: 600;
+    }
+
+    .quiz-columns {
+      column-count: 2;
+      column-gap: 18px;
+    }
+    .quiz-columns.col-1 {
+      column-count: 1;
+    }
+
+    .quiz-item {
+      break-inside: avoid;
+      margin-bottom: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .blank-box {
+      display: inline-block;
+      min-width: 68px;
+      border-bottom: 1.5px solid #0f172a;
+      text-align: center;
+      font-weight: 700;
+      color: #dc2626;
+      padding: 0 5px;
+      margin: 0 1px;
+    }
+
+    /* 워드서치 퍼즐 시트 스타일 */
+    .ws-puzzle-guide {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      flex: none;
+    }
+
+    .wordsearch-board-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 10px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .wordsearch-table {
+      border-collapse: collapse;
+      border: 2px solid #0f172a;
+      table-layout: fixed;
+    }
+
+    .wordsearch-table td {
+      border: 1px solid #94a3b8;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 700;
+      color: #0f172a;
+      user-select: none;
+    }
+
+    .wordsearch-table td.ws-highlight {
+      background-color: #fef08a;
+      color: #b91c1c;
+      font-weight: 800;
+    }
+
+    .wordsearch-list-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #ffffff;
+      margin-top: auto;
+      flex: none;
+    }
+
+    .wordsearch-list-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .wordsearch-words-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .ws-word-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ws-word-check {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.3px solid #475569;
+      border-radius: 2px;
+      flex: none;
+    }
+
+    /* 논리퍼즐 학습지 시트 스타일 */
+    .logic-instruction {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      flex: none;
+    }
+
+    .logic-instruction strong {
+      display: block;
+      font-size: 11.5px;
+      color: #0f172a;
+      margin-bottom: 1px;
+    }
+
+    .logic-problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 4mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .logic-problem {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3mm;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .logic-problem-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .logic-problem-desc {
+      font-size: 9.5px;
+      color: #475569;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .logic-answer-space {
+      font-size: 9.5px;
+      margin-top: auto;
+      padding-top: 3px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .logic-table {
+      border-collapse: collapse;
+    }
+
+    .logic-table td {
+      border: 1px solid #64748b;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+
+    .sudoku {
+      margin: 4px auto;
+      table-layout: fixed;
+    }
+
+    .sudoku-4 td {
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+    }
+
+    .sudoku-9 {
+      width: 58.5mm;
+      max-width: 100%;
+      margin: 4px auto;
+    }
+
+    .sudoku-9 td {
+      width: 6.5mm;
+      height: 6.5mm;
+      font-size: 10.5px;
+      padding: 0;
+    }
+
+    .sudoku-4 td:nth-child(2) {
+      border-right: 2px solid #0f172a;
+    }
+
+    .sudoku-4 tr:nth-child(2) td {
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .sudoku-9 td:nth-child(3n) {
+      border-right: 2px solid #0f172a;
+    }
+
+    .sudoku-9 tr:nth-child(3n) td {
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .logic-sequence {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: auto 0;
+    }
+
+    .logic-sequence span {
+      min-width: 30px;
+      padding: 7px 5px;
+      border: 1.5px solid #475569;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .logic-magic {
+      margin: auto auto;
+    }
+
+    .logic-magic td {
+      width: 32px;
+      height: 32px;
+      font-size: 14.5px;
+    }
+
+    .logic-rule-hint {
+      font-size: 8.5px;
+      text-align: center;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .logic-answer-strip {
+      border-top: 1.5px solid #64748b;
+      margin-top: 6px;
+      padding-top: 4px;
+      flex: none;
+    }
+
+    .logic-answer-strip-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      color: #0f172a;
+    }
+
+    .logic-answer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .logic-answer-item {
+      min-width: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px;
+      min-height: 24px;
+      overflow: hidden;
+    }
+
+    .logic-answer-label {
+      font-size: 7.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #334155;
+    }
+
+    .logic-answer-content {
+      font-size: 6.5px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .logic-answer-content .sudoku { margin: 0 auto; }
+    .logic-answer-content .sudoku-4 td { width: 6px; height: 6px; font-size: 5px; }
+    .logic-answer-content .sudoku-9 { width: 27mm; max-width: 100%; }
+    .logic-answer-content .sudoku-9 td { width: 3mm; height: 3mm; font-size: 5px; padding: 0; }
+    .logic-answer-content .sudoku-4 td:nth-child(2) { border-right-width: 1px; }
+    .logic-answer-content .sudoku-4 tr:nth-child(2) td { border-bottom-width: 1px; }
+    .logic-answer-content .sudoku-9 td:nth-child(3n) { border-right-width: 1px; }
+    .logic-answer-content .sudoku-9 tr:nth-child(3n) td { border-bottom-width: 1px; }
+    .logic-answer-content .logic-magic { margin: 0 auto; }
+    .logic-answer-content .logic-magic td { width: 9px; height: 9px; font-size: 6px; }
+    .logic-answer-content .logic-sequence { gap: 2px; margin: 2px 0; }
+    .logic-answer-content .logic-sequence span { min-width: 12px; padding: 2px; font-size: 7px; }
+    .logic-answer-explain { font-size: 6.5px; color: #475569; margin-top: 2px; }
+
+    /* 필사 원고지 시트 스타일 */
+    #copyPrintArea {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      --preview-scale: 0.76;
+    }
+
+    .copy-page-shell {
+      position: relative;
+      width: calc(210mm * var(--preview-scale));
+      height: calc(282mm * var(--preview-scale));
+      flex: none;
+      margin: 0 auto;
+    }
+
+    .copy-paper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scale(var(--preview-scale));
+      transform-origin: top left;
+      background: #fff;
+      color: #111;
+      width: 210mm;
+      height: 282mm;
+      padding: 6mm 8mm;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .copy-header {
+      height: 14mm;
+      flex: none;
+      border-bottom: 1.8px solid #0f172a;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .copy-grid {
+      flex: none;
+      display: grid;
+      border-top: 0.4px solid #64748b;
+      border-left: 0.4px solid #64748b;
+      align-self: center;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .copy-cell {
+      border-right: 0.4px solid #64748b;
+      border-bottom: 0.4px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      font-weight: 400;
+    }
+
+    .copy-cell.guides::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 0.3px dashed #cbd5e1;
+    }
+
+    .copy-cell.guides::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 0.3px dashed #cbd5e1;
+    }
+
+    .copy-cell span {
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+      white-space: pre;
+      max-width: 100%;
+    }
+
+    /* 정답지 페이지 */
+    .answer-sheet {
+      page-break-before: always;
+    }
+
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .ans-cell {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 3px 4px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .ans-cell strong {
+      color: #475569;
+      min-width: 26px;
+    }
+
+    .ans-cell span {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 인쇄 전용 스타일 (A4 1장 단위 정확한 페이지 맞춤) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+      html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .app-header, .app-footer, .control-wrapper, .notice-banner, .no-print {
+        display: none !important;
+      }
+      .sheet-container {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      /* A4(210×297mm)에서 인쇄 여백과 브라우저 오차를 고려해 안전하게 196mm×276mm 안에 맞춤 */
+      .a4-page {
+        width: 196mm !important;
+        height: 276mm !important;
+        min-height: 0 !important;
+        max-height: 276mm !important;
+        margin: 0 auto !important;
+        padding: 2mm 3mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      .a4-page:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+      /* 수학 연산 100~300문제 초고밀도 인쇄 시 한 장 높이에 자동 수축 */
+      .a4-page .math-grid {
+        flex: 1;
+        align-content: stretch;
+      }
+      .a4-page .math-item {
+        min-height: 0 !important;
+        padding: 3px 5px !important;
+      }
+      .a4-page.ultra-dense .math-grid {
+        gap: 3px 4px !important;
+      }
+      .a4-page.ultra-dense .math-item {
+        padding: 1.5px 3px !important;
+      }
+      .a4-page.ultra-dense .q-num {
+        font-size: 8px !important;
+        line-height: 1 !important;
+        margin-bottom: 0 !important;
+      }
+      .a4-page.ultra-dense .q-expr {
+        font-size: 10.5px !important;
+        line-height: 1.1 !important;
+      }
+      .a4-page.ultra-dense .ans-blank {
+        height: 13px !important;
+        min-width: 22px !important;
+      }
+      .answer-sheet {
+        page-break-before: always !important;
+        break-before: page !important;
+        margin-top: 0 !important;
+      }
+
+      /* 필사 학습지 활성 시 인쇄 처리 (A4 1장 단위 안전 맞춤) */
+      body.printing-copybook .copybook-layout {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      body.printing-copybook .copy-controls-panel {
+        display: none !important;
+      }
+      body.printing-copybook .copy-preview-wrap {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      body.printing-copybook #copyPrintArea {
+        display: block !important;
+        width: 196mm !important;
+        margin: 0 auto !important;
+      }
+      body.printing-copybook .copy-page-shell {
+        width: 196mm !important;
+        height: 274mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      body.printing-copybook .copy-page-shell:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+      body.printing-copybook .copy-paper {
+        position: static !important;
+        transform: none !important;
+        box-shadow: none !important;
+        width: 196mm !important;
+        height: 274mm !important;
+        padding: 1.5mm 2.5mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 타이틀 & 5개 메인 탭 선택 영역 -->
+  <header class="app-header">
+    <div class="header-kicker">✨ 교실 맞춤형 올인원 활동지 제작소</div>
+    <h1 class="main-title">바른 학습습관을 만드는 <span class="title-highlight">바른 학습지</span></h1>
+    <p class="header-subtitle">수학 연산부터 쪽지시험·필사·워드서치·논리퍼즐까지 클릭 한 번으로 A4 맞춤 인쇄</p>
+    <div class="mode-selector" role="tablist">
+      <button type="button" class="mode-btn active" id="tab-math" onclick="switchTab('math')">🧮 수학 연산 학습지</button>
+      <button type="button" class="mode-btn" id="tab-quiz" onclick="switchTab('quiz')">📝 쪽지시험 학습지</button>
+      <button type="button" class="mode-btn" id="tab-copy" onclick="switchTab('copy')">✍️ 필사 학습지</button>
+      <button type="button" class="mode-btn" id="tab-wordsearch" onclick="switchTab('wordsearch')">🔍 워드서치 학습지</button>
+      <button type="button" class="mode-btn" id="tab-logic" onclick="switchTab('logic')">🧩 논리퍼즐 학습지</button>
+    </div>
+  </header>
+
+  <!-- 인앱 안내 메시지 배너 -->
+  <div id="notice-banner" class="notice-banner hidden">
+    <div id="notice-inner" class="notice-inner">
+      <span id="notice-text"></span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="hideNotice()">확인</button>
+    </div>
+  </div>
+
+  <!-- 1. 수학 연산 학습지 컨트롤 -->
+  <div class="control-wrapper" id="wrapper-math">
+    <section class="control-card">
+      <div class="control-grid">
+        <div class="form-group">
+          <label for="math-scope">출제 범위 방식</label>
+          <select id="math-scope" onchange="onScopeChange()">
+            <option value="single">단원 개별 선택</option>
+            <option value="multi">단원 여러 개 선택 (복수)</option>
+            <option value="semester">학기 전체 혼합</option>
+            <option value="grade">학년 전체 혼합</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="math-grade">학년 선택</label>
+          <select id="math-grade" onchange="onGradeChange()">
+            <option value="1">1학년</option>
+            <option value="2">2학년</option>
+            <option value="3" selected>3학년</option>
+            <option value="4">4학년</option>
+            <option value="5">5학년</option>
+            <option value="6">6학년</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="group-semester">
+          <label for="math-semester">학기 선택</label>
+          <select id="math-semester" onchange="onSemesterChange()">
+            <option value="1">1학기</option>
+            <option value="2">2학기</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="group-unit">
+          <label for="math-unit">단원 선택</label>
+          <select id="math-unit" onchange="onUnitChange()"></select>
+        </div>
+
+        <div class="form-group" id="group-subtype">
+          <label for="math-subtype">세부 학습 유형</label>
+          <select id="math-subtype" onchange="generateMathWorksheet()"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="math-count">문제 수 (초고밀도 지원)</label>
+          <select id="math-count" onchange="generateMathWorksheet()">
+            <option value="20">20문제 (여유 있게)</option>
+            <option value="30">30문제 (표준)</option>
+            <option value="40" selected>40문제 (고밀도)</option>
+            <option value="60">60문제 (고밀도 5단)</option>
+            <option value="100">100문제 (초고밀도 한 장)</option>
+            <option value="150">150문제 (초고밀도 한 장)</option>
+            <option value="200">200문제 (극한 절약 모드)</option>
+            <option value="300">300문제 (최대 300문제)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="multi-unit-box" class="multi-unit-box">
+        <div class="multi-unit-header">
+          <span>출제할 단원을 모두 체크하세요 (선택한 단원들이 무작위로 섞여 출제됩니다)</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMultiUnits(true)">전체 선택</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMultiUnits(false)">전체 해제</button>
+          </div>
+        </div>
+        <div id="multi-unit-list" class="multi-unit-list"></div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="generateMathWorksheet()">새 문제 무제한 생성</button>
+          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('math')">인쇄하기 (A4 절약형)</button>
+        </div>
+        <div class="btn-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="math-show-ans" onchange="renderMathSheet()"> 화면에 정답 미리보기
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="math-include-ans-page" checked onchange="renderMathSheet()"> 인쇄 시 뒷장에 정답지 포함
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. 쪽지시험 학습지 컨트롤 -->
+  <div class="control-wrapper hidden" id="wrapper-quiz">
+    <section class="control-card">
+      <div class="form-group" style="margin-bottom: 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <label for="quiz-source">학습 내용 붙여넣기 (교과서 본문, 학습지 요약, PPT 메모, 유튜브 자막 등)</label>
+          <button type="button" class="btn btn-prompt btn-sm" onclick="copyQuizSummaryPrompt()">📋 AI 문장 요약·문항 변환 프롬프트 복사</button>
+        </div>
+        <textarea id="quiz-source" rows="4" placeholder="학습 내용을 붙여넣고 [원문 그대로 빈칸 문항 만들기]를 누르세요. 마침표(.)와 줄바꿈을 기준으로 한 문장이 한 문제로 생성됩니다."></textarea>
+      </div>
+
+      <div class="control-grid">
+        <div class="form-group">
+          <label for="quiz-title-input">쪽지시험 제목</label>
+          <input type="text" id="quiz-title-input" value="오늘의 배움 확인 쪽지시험" oninput="renderQuizSheet()">
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-bank-mode">&lt;보기&gt; 박스 표시</label>
+          <select id="quiz-bank-mode" onchange="renderQuizSheet()">
+            <option value="with-bank" selected>상단 &lt;보기&gt; 제공</option>
+            <option value="no-bank">&lt;보기&gt; 없이 출제</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-count">최대 문항 수</label>
+          <select id="quiz-count">
+            <option value="5">5문항</option>
+            <option value="10" selected>10문항</option>
+            <option value="15">15문항</option>
+            <option value="20">20문항</option>
+            <option value="30">30문항 (고밀도 2단)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-cols">배치 단수</label>
+          <select id="quiz-cols" onchange="renderQuizSheet()">
+            <option value="2" selected>2단 배열 (종이 절약)</option>
+            <option value="1">1단 배열 (큰 글씨)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="generateQuizWorksheet()">원문 그대로 빈칸 문항 만들기</button>
+          <button type="button" class="btn btn-prompt" onclick="copyQuizSummaryPrompt()">📋 문장 요약·시험 변환 프롬프트 복사</button>
+          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('quiz')">인쇄하기 (A4 절약형)</button>
+        </div>
+        <div class="btn-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="quiz-show-ans" onchange="renderQuizSheet()"> 화면에 정답 미리보기
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="quiz-include-ans-page" checked onchange="renderQuizSheet()"> 인쇄 시 뒷장에 정답지 포함
+          </label>
+        </div>
+      </div>
+
+      <div class="blank-editor-box">
+        <div class="blank-editor-header">
+          <span class="blank-editor-title">문항별 빈칸 직접 지정·수정 (인접 단어를 연속 클릭하면 한 빈칸으로 자동 연결됩니다)</span>
+          <span class="blank-editor-hint">※ 선택된 빈칸 아래 [◀ 앞글자 제외 / 뒷글자 제외 ▶]를 누르면 제외된 글자가 일반 문장 낱말로 복귀합니다.</span>
+        </div>
+
+        <div id="blank-editor-list" class="blank-editor-list"></div>
+
+        <div class="add-problem-box">
+          <strong style="font-size:12.5px; color:#1e40af; white-space:nowrap;">+ 직접 문제 추가:</strong>
+          <input type="text" id="new-q-sentence" placeholder="새 문장을 입력하세요 (예: 식물이 빛에너지를 이용해 양분을 만드는 과정을 광합성이라고 합니다.)" style="flex:2; min-width:240px;">
+          <input type="text" id="new-q-blanks" placeholder="빈칸 정답 단어 (쉼표 구분, 예: 빛에너지, 광합성)" style="flex:1; min-width:170px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addCustomQuizItem()">문항 추가</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. 워드서치 학습지 컨트롤 -->
+  <div class="control-wrapper hidden" id="wrapper-wordsearch">
+    <section class="control-card">
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="ws-words-input">숨길 낱말 / 영어 단어 입력 (쉼표 또는 줄바꿈으로 구분 · 한글과 영어 자동 판별)</label>
+        <textarea id="ws-words-input" rows="4" placeholder="예시: 광합성, 엽록체, 증산작용, 뿌리, 줄기, 잎맥, 기공, 양분, 물관, 체관">광합성, 엽록체, 증산작용, 뿌리, 줄기, 잎맥, 기공, 양분, 물관, 체관, 씨앗, 꽃가루</textarea>
+      </div>
+
+      <div class="control-grid">
+        <div class="form-group">
+          <label for="ws-title-input">워드서치 학습지 제목</label>
+          <input type="text" id="ws-title-input" value="핵심 낱말 찾기 (워드서치) 활동지" oninput="renderWordSearchSheet()">
+        </div>
+
+        <div class="form-group">
+          <label for="ws-grid-size">격자 크기 (가로 × 세로)</label>
+          <select id="ws-grid-size" onchange="generateWordSearch()">
+            <option value="10">10 × 10 (저학년·소량 단어)</option>
+            <option value="12">12 × 12 (기본)</option>
+            <option value="14" selected>14 × 14 (표준)</option>
+            <option value="16">16 × 16 (넓게)</option>
+            <option value="18">18 × 18 (크게 · 많은 단어)</option>
+            <option value="20">20 × 20 (더 크게)</option>
+            <option value="24">24 × 24 (초대형 · 고학년 도전)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ws-difficulty">단어 배치 방향 (난이도)</label>
+          <select id="ws-difficulty" onchange="generateWordSearch()">
+            <option value="easy">쉬움 (가로 →, 세로 ↓)</option>
+            <option value="normal" selected>보통 (가로, 세로 + 대각선 ↘↗)</option>
+            <option value="hard">어려움 (가로, 세로, 대각선 + 역방향 ←↑)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ws-eng-case">영단어 대·소문자 표기</label>
+          <select id="ws-eng-case" onchange="generateWordSearch()">
+            <option value="upper" selected>대문자 (A, B, C...)</option>
+            <option value="lower">소문자 (a, b, c...)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="generateWordSearch()">새 퍼즐판 무작위 배치</button>
+          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('wordsearch')">인쇄하기 (앞장 문제 / 뒷장 정답)</button>
+        </div>
+        <div class="btn-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="ws-show-ans" onchange="renderWordSearchSheet()"> 화면에 정답 위치 표시
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="ws-include-ans-page" checked onchange="renderWordSearchSheet()"> 인쇄 시 뒷장에 정답지 포함
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. 논리퍼즐 학습지 컨트롤 -->
+  <div class="control-wrapper hidden" id="wrapper-logic">
+    <section class="control-card">
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>① 포함할 논리퍼즐 유형 선택 (중복 선택 가능 · 선택한 퍼즐이 고르게 섞여 출제됩니다)</label>
+      </div>
+      <div class="logic-types-grid">
+        <label class="logic-type-card"><input type="checkbox" class="logic-type-chk" value="sudoku4" checked> 미니 스도쿠 (4×4)</label>
+        <label class="logic-type-card"><input type="checkbox" class="logic-type-chk" value="sudoku9" checked> 일반 스도쿠 (9×9)</label>
+        <label class="logic-type-card"><input type="checkbox" class="logic-type-chk" value="sequence" checked> 규칙 찾기</label>
+        <label class="logic-type-card"><input type="checkbox" class="logic-type-chk" value="magic" checked> 마방진</label>
+      </div>
+
+      <div class="control-grid">
+        <div class="form-group">
+          <label for="logic-title-input">논리퍼즐 학습지 제목</label>
+          <input type="text" id="logic-title-input" value="생각하는 힘을 키우는 수학 논리퍼즐" oninput="renderLogicSheet()">
+        </div>
+
+        <div class="form-group">
+          <label for="logic-count">전체 문제 수 (한 장당 4문제 + 하단 정답)</label>
+          <select id="logic-count">
+            <option value="4" selected>4문제 (A4 1장)</option>
+            <option value="8">8문제 (A4 2장 · 양면 인쇄용)</option>
+            <option value="12">12문제 (A4 3장)</option>
+            <option value="16">16문제 (A4 4장)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="logic-instruction-input">활동 방법 안내 문구</label>
+          <input type="text" id="logic-instruction-input" value="각 문제의 규칙을 살펴보고 정답을 찾아 빈칸에 써 봅시다. 모든 문제를 해결한 뒤 아래 정답 확인란으로 스스로 채점해 봅시다." oninput="renderLogicSheet()">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="generateLogicWorksheet()">새 논리퍼즐 생성 (정답 유일해 검증)</button>
+          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('logic')">인쇄하기 (A4 활동지)</button>
+        </div>
+        <span class="help-text">※ 모든 스도쿠와 마방진은 정답이 오직 하나만 존재하는지 자동 검증 후 출제됩니다.</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 수학 / 쪽지시험 / 워드서치 / 논리퍼즐 공용 A4 미리보기 시트 -->
+  <main class="sheet-container" id="sheet-container"></main>
+
+  <!-- 5. 필사 학습지 전용 워크스페이스 -->
+  <div class="copybook-layout hidden" id="wrapper-copy">
+    <section class="control-card copy-controls-panel">
+      <div class="copy-section-title">① 필사할 글 만들기</div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label for="copySheetTitle">활동지 제목</label>
+        <input type="text" id="copySheetTitle" maxlength="50" value="나의 생각을 담아 정성껏 필사하기">
+      </div>
+
+      <div class="sub-switch">
+        <button type="button" class="sub-switch-btn active" id="copyDirectBtn" onclick="setCopyMode('direct')">직접 입력</button>
+        <button type="button" class="sub-switch-btn" id="copyAutoBtn" onclick="setCopyMode('auto')">주제별 글 자동 만들기</button>
+      </div>
+
+      <div id="copyDirectPanel" class="help-text" style="margin-bottom:10px;">
+        필사할 글을 직접 입력하거나 다른 곳에서 복사해 붙여넣으세요.
+      </div>
+
+      <div id="copyAutoPanel" class="preset-box hidden">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="copyTopic">교육적 주제 (14가지 학급 생활·인성 주제)</label>
+          <select id="copyTopic">
+            <option value="수업 태도와 배움의 자세">수업 태도와 배움의 자세</option>
+            <option value="기본 예절과 바른 언어 사용">기본 예절과 바른 언어 사용</option>
+            <option value="반갑게 인사하기와 밝은 인사성">반갑게 인사하기와 밝은 인사성</option>
+            <option value="친구 관계와 서로 존중하기">친구 관계와 서로 존중하기</option>
+            <option value="배려와 다른 사람의 입장 생각하기">배려와 다른 사람의 입장 생각하기</option>
+            <option value="따돌림 없는 따뜻한 교실 만들기">따돌림 없는 따뜻한 교실 만들기</option>
+            <option value="협동과 모둠 활동 참여하기">협동과 모둠 활동 참여하기</option>
+            <option value="급식 예절과 감사하는 마음 갖기">급식 예절과 감사하는 마음 갖기</option>
+            <option value="교실 정리정돈과 공동체 책임">교실 정리정돈과 공동체 책임</option>
+            <option value="디지털 기기 사용과 온라인 예절">디지털 기기 사용과 온라인 예절</option>
+            <option value="안전한 학교생활과 질서 지키기">안전한 학교생활과 질서 지키기</option>
+            <option value="책임감과 스스로 약속 지키기">책임감과 스스로 약속 지키기</option>
+            <option value="성실하게 작품 완성하기와 감상 태도">성실하게 작품 완성하기와 감상 태도</option>
+            <option value="다 하고 난 뒤에도 수업 시간 존중하기">다 하고 난 뒤에도 수업 시간 존중하기</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="copyTeacherReq">교사의 추가 요구 (선택)</label>
+          <input type="text" id="copyTeacherReq" placeholder="예: 친구의 작품을 함부로 만지지 않기">
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="copyLength">글 분량 (문단 수)</label>
+          <select id="copyLength">
+            <option value="2">짧게 · 약 2문단</option>
+            <option value="4">보통 · 약 4문단</option>
+            <option value="6" selected>자세히 · 약 6문단</option>
+            <option value="8">아주 자세히 · 약 8문단</option>
+            <option value="10">길게 · 약 10문단</option>
+            <option value="12">더 길게 · 약 12문단</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <button type="button" class="btn btn-primary" onclick="generatePresetCopybook(false)">✨ 필사 글 만들기</button>
+            <button type="button" class="btn btn-dark" onclick="generatePresetCopybook(true)">🔄 새로운 글 만들기</button>
+          </div>
+          <button type="button" class="btn btn-prompt" style="width:100%;" onclick="copyCopybookPrompt()">📋 AI 필사 글 요청 프롬프트 복사</button>
+        </div>
+        <div id="copyVersionBadge" class="help-text" style="margin-top:6px; color:#1d4ed8; font-weight:700;">
+          같은 주제에서도 [🔄 새로운 글 만들기]를 누르면 다른 문단 조합의 새 글이 생성됩니다.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label for="copySourceText">필사할 내용 편집</label>
+          <span style="font-size:11px; color:#15803d; font-weight:700;">수정 즉시 미리보기 반영</span>
+        </div>
+        <textarea id="copySourceText" rows="6" placeholder="필사할 글을 여기에 입력하거나 주제별 자동 만들기로 생성해 보세요."></textarea>
+        <div class="help-text" id="copyCharCount">0자 (공백 포함)</div>
+      </div>
+
+      <div class="copy-section-title">② 용지와 칸 설정</div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="copyDensity">칸 배열</label>
+        <select id="copyDensity">
+          <option value="large">크게 · 12줄 × 18칸</option>
+          <option value="dense" selected>기본 · 28줄 × 18칸</option>
+          <option value="extra">더 촘촘하게 · 24줄 × 30칸</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="copyManualToggle" style="width:100%;" onclick="toggleCopyManual()">기타 옵션 ▾ (원문 줄 수·한 줄당 칸 수 직접 설정)</button>
+        <div id="copyManualBox" class="hidden" style="padding-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label for="copyRowCount">페이지당 원문 줄 수</label>
+            <input type="number" id="copyRowCount" min="1" max="60" value="28">
+          </div>
+          <div class="form-group">
+            <label for="copyColCount">한 줄당 칸 수</label>
+            <input type="number" id="copyColCount" min="1" max="80" value="18">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="copyGuideStyle">칸 안내선</label>
+        <select id="copyGuideStyle">
+          <option value="cross">십자 중심선</option>
+          <option value="plain">바깥 테두리만</option>
+        </select>
+      </div>
+
+      <div class="copy-section-title">③ 글꼴과 따라쓰기</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div class="form-group">
+          <label for="copyFontFamily">글꼴</label>
+          <select id="copyFontFamily">
+            <option value="'Malgun Gothic','맑은 고딕',sans-serif">맑은 고딕</option>
+            <option value="'Nanum Gothic',sans-serif">나눔고딕</option>
+            <option value="'Noto Sans KR',sans-serif">본고딕 (Noto Sans)</option>
+            <option value="'Nanum Myeongjo',serif">나눔명조</option>
+            <option value="'Noto Serif KR',serif">본명조 (Noto Serif)</option>
+            <option value="'Batang','바탕',serif">바탕</option>
+            <option value="'Gulim','굴림',sans-serif">굴림</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="copyFontSize">글씨 크기</label>
+          <select id="copyFontSize">
+            <option value="auto">칸에 맞춤</option>
+            <option value="9">9pt</option>
+            <option value="10">10pt</option>
+            <option value="11">11pt</option>
+            <option value="12" selected>12pt</option>
+            <option value="13">13pt</option>
+            <option value="14">14pt</option>
+            <option value="16">16pt</option>
+            <option value="18">18pt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="copyPracticeMode">따라쓰기 칸</label>
+        <select id="copyPracticeMode">
+          <option value="none">추가하지 않음</option>
+          <option value="blank">원문 아래 빈칸 1줄</option>
+          <option value="grayblank">회색 글씨 1줄 + 빈칸 1줄</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-group" style="width:100%;">
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="renderCopybook()">활동지 만들기</button>
+          <button type="button" class="btn btn-outline" onclick="resetCopybook()">초기화</button>
+        </div>
+      </div>
+      <div id="copyStatus" class="help-text" style="margin-top:8px;">글과 설정을 입력한 뒤 활동지를 만들어 주세요.</div>
+    </section>
+
+    <section class="control-card" style="padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;" class="no-print">
+        <strong style="font-size:15px;">④ 인쇄 미리보기 (학년·반·번·이름 포함)</strong>
+        <div class="btn-group">
+          <span id="copyPageInfo" style="font-size:12.5px; color:#64748b; font-weight:700;">0페이지</span>
+          <button type="button" class="btn btn-dark btn-sm" onclick="printCurrentSheet('copy')">인쇄하기 / PDF 저장</button>
+        </div>
+      </div>
+      <div class="copy-preview-wrap" id="copyPreviewWrap">
+        <div id="copyPrintArea">
+          <div style="color:#64748b; text-align:center; padding:80px 16px; font-size:14px;">
+            왼쪽에서 필사할 글을 입력하거나 주제별 자동 만들기로 생성한 뒤<br><strong>[활동지 만들기]</strong>를 눌러주세요.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 하단 제작자 표시 -->
+  <footer class="app-footer no-print">
+    <span>made by. 혜란 🦖</span>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 0. 공통 알림 및 유틸리티
+    // ==========================================
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+    const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function showNotice(msg, isWarn = false) {
+      const banner = document.getElementById('notice-banner');
+      const inner = document.getElementById('notice-inner');
+      const textEl = document.getElementById('notice-text');
+      textEl.textContent = msg;
+      inner.classList.toggle('warn', isWarn);
+      banner.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      document.getElementById('notice-banner').classList.add('hidden');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showNotice(successMsg, false);
+      } catch (err) {
+        showNotice('복사에 실패했습니다. 브라우저 권한을 확인해 주세요.', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // 1. 탭 전환 & 인쇄 관리 (5개 탭)
+    // ==========================================
+    let activeTab = 'math';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      hideNotice();
+
+      const tabs = ['math', 'quiz', 'copy', 'wordsearch', 'logic'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`wrapper-${t}`).classList.toggle('hidden', t !== tab);
+      });
+
+      document.getElementById('sheet-container').classList.toggle('hidden', tab === 'copy');
+
+      if (tab === 'math') renderMathSheet();
+      else if (tab === 'quiz') renderQuizSheet();
+      else if (tab === 'wordsearch') renderWordSearchSheet();
+      else if (tab === 'logic') renderLogicSheet();
+      else if (tab === 'copy') {
+        if (document.getElementById('copySourceText').value.trim()) {
+          renderCopybook();
+        }
+        fitCopyPreview();
+      }
+    }
+
+    function printCurrentSheet(tab) {
+      if (tab === 'copy') {
+        if (!renderCopybook()) return;
+        document.body.classList.add('printing-copybook');
+        fitCopyPreview();
+        requestAnimationFrame(() => {
+          window.print();
+          setTimeout(() => document.body.classList.remove('printing-copybook'), 500);
+        });
+      } else {
+        document.body.classList.remove('printing-copybook');
+        window.print();
+      }
+    }
+
+    // ==========================================
+    // 2. 초등 1~6학년 사칙연산 교육과정 생성기
+    // ==========================================
+    const CURRICULUM = [
+      { id: '1-1-1', grade: 1, semester: 1, unit: '1. 9까지의 수', subtypes: [{ id: 'seq', name: '수의 순서 (빈칸에 알맞은 수)' }, { id: 'comp', name: '수의 크기 비교 (>, <)' }] },
+      { id: '1-1-3', grade: 1, semester: 1, unit: '3. 덧셈과 뺄셈', subtypes: [{ id: 'split', name: '수 가르기와 모으기' }, { id: 'add1', name: '한 자리 수의 덧셈 (합이 9 이하)' }, { id: 'sub1', name: '한 자리 수의 뺄셈 (9 이하)' }] },
+      { id: '1-1-5', grade: 1, semester: 1, unit: '5. 50까지의 수', subtypes: [{ id: 'place50', name: '10개씩 묶음과 낱개 (자릿값)' }, { id: 'comp50', name: '50까지의 수 크기 비교' }] },
+      { id: '1-2-1', grade: 1, semester: 2, unit: '1. 100까지의 수', subtypes: [{ id: 'place100', name: '십의 자리와 일의 자리 나타내기' }, { id: 'seq100', name: '100까지의 수의 순서' }] },
+      { id: '1-2-2', grade: 1, semester: 2, unit: '2. 덧셈과 뺄셈(1)', subtypes: [{ id: 'add2_no', name: '받아올림 없는 (두 자리 수)+(한/두 자리 수)' }, { id: 'sub2_no', name: '받아내림 없는 (두 자리 수)-(한/두 자리 수)' }] },
+      { id: '1-2-4', grade: 1, semester: 2, unit: '4. 덧셈과 뺄셈(2)', subtypes: [{ id: 'make10', name: '10이 되는 더하기 / 10에서 빼기' }, { id: 'add_over10', name: '받아올림이 있는 (한 자리 수)+(한 자리 수)' }, { id: 'sub_under10', name: '받아내림이 있는 (십몇)-(한 자리 수)' }] },
+      { id: '1-2-6', grade: 1, semester: 2, unit: '6. 덧셈과 뺄셈(3)', subtypes: [{ id: 'three_add_sub', name: '세 수의 덧셈과 뺄셈' }, { id: 'two_digit_mix', name: '두 자리 수 범위 덧셈·뺄셈 심화' }] },
+      { id: '2-1-1', grade: 2, semester: 1, unit: '1. 세 자리 수', subtypes: [{ id: 'place3', name: '백의 자리·십의 자리·일의 자리 값' }, { id: 'jump3', name: '100씩, 10씩 뛰어 세기' }] },
+      { id: '2-1-3', grade: 2, semester: 1, unit: '3. 덧셈과 뺄셈', subtypes: [{ id: 'add2_carry', name: '받아올림이 있는 두 자리 수 덧셈' }, { id: 'sub2_borrow', name: '받아내림이 있는 두 자리 수 뺄셈' }, { id: 'add3_basic', name: '세 자리 수의 덧셈' }, { id: 'sub3_basic', name: '세 자리 수의 뺄셈' }] },
+      { id: '2-1-6', grade: 2, semester: 1, unit: '6. 곱셈', subtypes: [{ id: 'repeat_add', name: '같은 수의 반복 덧셈을 곱셈으로 나타내기' }, { id: 'mult_meaning', name: '몇 배로 나타내기' }] },
+      { id: '2-2-1', grade: 2, semester: 2, unit: '1. 네 자리 수', subtypes: [{ id: 'place4', name: '천의 자리·백의 자리·십의 자리·일의 자리' }, { id: 'comp4', name: '네 자리 수의 크기 비교' }] },
+      { id: '2-2-2', grade: 2, semester: 2, unit: '2. 곱셈구구', subtypes: [{ id: 'gugu_2_5', name: '2, 3, 4, 5단 곱셈구구' }, { id: 'gugu_6_9', name: '6, 7, 8, 9단 곱셈구구' }, { id: 'gugu_all', name: '곱셈구구 전체 (1~9단)' }] },
+      { id: '3-1-1', grade: 3, semester: 1, unit: '1. 덧셈과 뺄셈', subtypes: [{ id: 'add3_full', name: '받아올림이 여러 번 있는 세 자리 수 덧셈' }, { id: 'sub3_full', name: '받아내림이 여러 번 있는 세 자리 수 뺄셈' }] },
+      { id: '3-1-3', grade: 3, semester: 1, unit: '3. 나눗셈', subtypes: [{ id: 'div_exact', name: '곱셈구구 범위 내 나누어떨어지는 나눗셈' }, { id: 'div_rel', name: '곱셈과 나눗셈의 관계 (□ 구하기)' }] },
+      { id: '3-1-4', grade: 3, semester: 1, unit: '4. 곱셈', subtypes: [{ id: 'mul_2x1', name: '(두 자리 수) × (한 자리 수)' }, { id: 'mul_3x1', name: '(세 자리 수) × (한 자리 수)' }] },
+      { id: '3-1-6', grade: 3, semester: 1, unit: '6. 분수와 소수', subtypes: [{ id: 'unit_frac', name: '단위분수 크기 비교' }, { id: 'dec_1', name: '소수 한 자리 수 크기 비교 및 변환' }] },
+      { id: '3-2-1', grade: 3, semester: 2, unit: '1. 곱셈', subtypes: [{ id: 'mul_3x1_adv', name: '(세 자리 수) × (한 자리 수) 심화' }, { id: 'mul_2x2', name: '(두 자리 수) × (두 자리 수)' }] },
+      { id: '3-2-2', grade: 3, semester: 2, unit: '2. 나눗셈', subtypes: [{ id: 'div_2d1_no', name: '(두 자리 수) ÷ (한 자리 수) 나머지 없음' }, { id: 'div_2d1_rem', name: '(두 자리 수) ÷ (한 자리 수) 나머지 있음' }, { id: 'div_3d1', name: '(세 자리 수) ÷ (한 자리 수)' }] },
+      { id: '3-2-4', grade: 3, semester: 2, unit: '4. 분수', subtypes: [{ id: 'frac_of_num', name: '자연수의 분수만큼 구하기' }, { id: 'frac_mixed_imp', name: '대분수와 가분수 변환' }] },
+      { id: '4-1-1', grade: 4, semester: 1, unit: '1. 큰 수', subtypes: [{ id: 'big_num', name: '만, 억, 조 단위 뛰어 세기 및 자릿값' }] },
+      { id: '4-1-3', grade: 4, semester: 1, unit: '3. 곱셈과 나눗셈', subtypes: [{ id: 'mul_3x2', name: '(세 자리 수) × (두 자리 수)' }, { id: 'div_2d2', name: '(두 자리 수) ÷ (두 자리 수)' }, { id: 'div_3d2', name: '(세 자리 수) ÷ (두 자리 수) 몫과 나머지' }] },
+      { id: '4-2-1', grade: 4, semester: 2, unit: '1. 분수의 덧셈과 뺄셈', subtypes: [{ id: 'frac_same_add', name: '분모가 같은 진분수의 덧셈' }, { id: 'frac_same_sub', name: '분모가 같은 진분수의 뺄셈' }, { id: 'frac_mixed_addsub', name: '분모가 같은 대분수의 덧셈과 뺄셈' }] },
+      { id: '4-2-3', grade: 4, semester: 2, unit: '3. 소수의 덧셈과 뺄셈', subtypes: [{ id: 'dec_add_1', name: '소수 첫째 자리의 덧셈과 뺄셈' }, { id: 'dec_add_2', name: '소수 둘째 자리 및 자릿수가 다른 소수 계산' }] },
+      { id: '5-1-1', grade: 5, semester: 1, unit: '1. 자연수의 혼합 계산', subtypes: [{ id: 'mix_addsub_muldiv', name: '덧셈·뺄셈·곱셈·나눗셈 섞인 식' }, { id: 'mix_paren', name: '괄호가 있는 자연수의 혼합 계산' }] },
+      { id: '5-1-2', grade: 5, semester: 1, unit: '2. 약수와 배수', subtypes: [{ id: 'gcd', name: '두 수의 최대공약수 구하기' }, { id: 'lcm', name: '두 수의 최소공배수 구하기' }] },
+      { id: '5-1-4', grade: 5, semester: 1, unit: '4. 약분과 통분', subtypes: [{ id: 'reduce_frac', name: '기약분수로 약분하기' }, { id: 'common_den', name: '분모의 최소공배수로 통분하기' }] },
+      { id: '5-1-5', grade: 5, semester: 1, unit: '5. 분수의 덧셈과 뺄셈', subtypes: [{ id: 'frac_diff_add', name: '분모가 다른 진분수의 덧셈' }, { id: 'frac_diff_sub', name: '분모가 다른 진분수의 뺄셈' }, { id: 'frac_diff_mixed', name: '분모가 다른 대분수의 덧셈과 뺄셈' }] },
+      { id: '5-2-2', grade: 5, semester: 2, unit: '2. 분수의 곱셈', subtypes: [{ id: 'frac_x_nat', name: '(분수) × (자연수) / (자연수) × (분수)' }, { id: 'frac_x_frac', name: '(진분수) × (진분수)' }, { id: 'mixed_x_mixed', name: '(대분수) × (대분수)' }] },
+      { id: '5-2-4', grade: 5, semester: 2, unit: '4. 소수의 곱셈', subtypes: [{ id: 'dec_x_nat', name: '(소수) × (자연수) / (자연수) × (소수)' }, { id: 'dec_x_dec', name: '(소수) × (소수)' }] },
+      { id: '6-1-1', grade: 6, semester: 1, unit: '1. 분수의 나눗셈', subtypes: [{ id: 'frac_div_nat', name: '(분수) ÷ (자연수)' }, { id: 'nat_div_nat_frac', name: '(자연수) ÷ (자연수)를 분수로 나타내기' }] },
+      { id: '6-1-3', grade: 6, semester: 1, unit: '3. 소수의 나눗셈', subtypes: [{ id: 'dec_div_nat', name: '(소수) ÷ (자연수)' }, { id: 'nat_div_nat_dec', name: '(자연수) ÷ (자연수)의 몫을 소수로 나타내기' }] },
+      { id: '6-2-1', grade: 6, semester: 2, unit: '1. 분수의 나눗셈', subtypes: [{ id: 'frac_div_frac', name: '(분수) ÷ (분수)' }, { id: 'nat_div_frac', name: '(자연수) ÷ (분수) 및 대분수 나눗셈' }] },
+      { id: '6-2-2', grade: 6, semester: 2, unit: '2. 소수의 나눗셈', subtypes: [{ id: 'dec_div_dec', name: '(소수) ÷ (소수)' }, { id: 'nat_div_dec', name: '(자연수) ÷ (소수)' }] }
+    ];
+
+    function formatFracHTML(n, d, allowMixed = true) {
+      if (d === 1) return `${n}`;
+      if (n === 0) return `0`;
+      const sign = n < 0 ? '-' : '';
+      n = Math.abs(n);
+      if (allowMixed && n > d) {
+        const whole = Math.floor(n / d);
+        const rem = n % d;
+        if (rem === 0) return `${sign}${whole}`;
+        return `${sign}<span class="mixed-num"><span>${whole}</span><span class="frac"><span class="num">${rem}</span><span class="den">${d}</span></span></span>`;
+      }
+      return `${sign}<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+
+    function formatFracText(n, d, allowMixed = true) {
+      if (d === 1) return `${n}`;
+      if (n === 0) return `0`;
+      const sign = n < 0 ? '-' : '';
+      n = Math.abs(n);
+      if (allowMixed && n > d) {
+        const whole = Math.floor(n / d);
+        const rem = n % d;
+        if (rem === 0) return `${sign}${whole}`;
+        return `${sign}${whole}과 ${rem}/${d}`;
+      }
+      return `${sign}${n}/${d}`;
+    }
+
+    function simplifyFrac(n, d) {
+      const g = gcd(n, d);
+      return [n / g, d / g];
+    }
+
+    function generateSingleProblem(unitId, subtypeId) {
+      switch (subtypeId) {
+        case 'seq': { const start = rand(1, 6), pos = rand(0, 3); const arr = [start, start + 1, start + 2, start + 3]; const ans = arr[pos]; arr[pos] = '□'; return { expr: arr.join(' - '), ans: `${ans}` }; }
+        case 'comp': { let a = rand(1, 9), b = rand(1, 9); while (a === b) b = rand(1, 9); return { expr: `${a} ○ ${b}`, ans: a > b ? '>' : '<' }; }
+        case 'split': { const total = rand(4, 9), left = rand(1, total - 1); return { expr: `${total} → ${left} 와 □`, ans: `${total - left}` }; }
+        case 'add1': { const a = rand(1, 8), b = rand(1, 9 - a); return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub1': { const a = rand(2, 9), b = rand(1, a - 1); return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'place50': { const tens = rand(1, 4), ones = rand(0, 9); return { expr: `10개씩 ${tens}묶음과 낱개 ${ones}개 =`, ans: `${tens * 10 + ones}` }; }
+        case 'comp50': { let a = rand(10, 50), b = rand(10, 50); while (a === b) b = rand(10, 50); return { expr: `${a} ○ ${b}`, ans: a > b ? '>' : '<' }; }
+        case 'place100': { const tens = rand(1, 9), ones = rand(1, 9); return { expr: `${tens * 10 + ones} = ${tens * 10} + □`, ans: `${ones}` }; }
+        case 'seq100': { const n = rand(51, 98); return { expr: `${n - 1} - □ - ${n + 1}`, ans: `${n}` }; }
+        case 'add2_no': { const a1 = rand(1, 8), a0 = rand(1, 8), b1 = rand(0, 9 - a1), b0 = rand(1, 9 - a0); const a = a1 * 10 + a0, b = b1 * 10 + b0; return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub2_no': { const a1 = rand(2, 9), a0 = rand(2, 9), b1 = rand(0, a1 - 1), b0 = rand(1, a0); const a = a1 * 10 + a0, b = b1 * 10 + b0; return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'make10': { const a = rand(1, 9); return Math.random() < 0.5 ? { expr: `${a} + □ = 10`, ans: `${10 - a}` } : { expr: `10 - ${a} =`, ans: `${10 - a}` }; }
+        case 'add_over10': { const a = rand(2, 9), b = rand(11 - a, 9); return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub_under10': { const a = rand(11, 18), b = rand(a - 9, 9); return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'three_add_sub': { const a = rand(4, 9), b = rand(2, 7), c = rand(1, 5); return { expr: `${a} + ${b} - ${c} =`, ans: `${a + b - c}` }; }
+        case 'two_digit_mix': { const a = rand(15, 65), b = rand(11, 34); return Math.random() < 0.5 ? { expr: `${a} + ${b} =`, ans: `${a + b}` } : { expr: `${a + b} - ${b} =`, ans: `${a}` }; }
+        case 'place3': { const h = rand(1, 9), t = rand(0, 9), o = rand(0, 9); return { expr: `100이 ${h}, 10이 ${t}, 1이 ${o}인 수 =`, ans: `${h * 100 + t * 10 + o}` }; }
+        case 'jump3': { const base = rand(100, 700); return { expr: `${base} - ${base + 100} - □`, ans: `${base + 200}` }; }
+        case 'add2_carry': { const a = rand(15, 78), b = rand(15, 89); return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub2_borrow': { const a = rand(42, 95), b = rand(16, a - 12); return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'add3_basic': { const a = rand(120, 580), b = rand(110, 390); return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub3_basic': { const a = rand(450, 950), b = rand(120, 420); return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'repeat_add': { const n = rand(2, 9), cnt = rand(2, 6); return { expr: `${Array(cnt).fill(n).join('+')} = ${n} × □`, ans: `${cnt}` }; }
+        case 'mult_meaning': { const n = rand(2, 9), cnt = rand(2, 9); return { expr: `${n}의 ${cnt}배 =`, ans: `${n * cnt}` }; }
+        case 'place4': { const th = rand(1, 9), h = rand(1, 9), t = rand(1, 9), o = rand(1, 9); return { expr: `${th * 1000 + h * 100 + t * 10 + o}에서 백의 자리 숫자 =`, ans: `${h}` }; }
+        case 'comp4': { let a = rand(1000, 9999), b = rand(1000, 9999); while (a === b) b = rand(1000, 9999); return { expr: `${a} ○ ${b}`, ans: a > b ? '>' : '<' }; }
+        case 'gugu_2_5': { const a = rand(2, 5), b = rand(1, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'gugu_6_9': { const a = rand(6, 9), b = rand(1, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'gugu_all': { const a = rand(2, 9), b = rand(1, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'add3_full': { const a = rand(268, 789), b = rand(175, 698); return { expr: `${a} + ${b} =`, ans: `${a + b}` }; }
+        case 'sub3_full': { const a = rand(512, 934), b = rand(168, 489); return { expr: `${a} - ${b} =`, ans: `${a - b}` }; }
+        case 'div_exact': { const b = rand(2, 9), q = rand(2, 9); return { expr: `${b * q} ÷ ${b} =`, ans: `${q}` }; }
+        case 'div_rel': { const b = rand(3, 9), q = rand(2, 9); return { expr: `${b} × □ = ${b * q}`, ans: `${q}` }; }
+        case 'mul_2x1': { const a = rand(12, 98), b = rand(2, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'mul_3x1': { const a = rand(112, 498), b = rand(2, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'unit_frac': { let d1 = rand(2, 12), d2 = rand(2, 12); while (d1 === d2) d2 = rand(2, 12); return { expr: `${formatFracHTML(1, d1, false)} ○ ${formatFracHTML(1, d2, false)}`, ans: d1 < d2 ? '>' : '<' }; }
+        case 'dec_1': { let a = rand(1, 89), b = rand(1, 89); while (a === b) b = rand(1, 89); return { expr: `${(a / 10).toFixed(1)} ○ ${(b / 10).toFixed(1)}`, ans: a > b ? '>' : '<' }; }
+        case 'mul_3x1_adv': { const a = rand(345, 897), b = rand(4, 9); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'mul_2x2': { const a = rand(12, 68), b = rand(12, 54); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'div_2d1_no': { const b = rand(2, 8), q = rand(11, Math.floor(96 / b)); return { expr: `${b * q} ÷ ${b} =`, ans: `${q}` }; }
+        case 'div_2d1_rem': { const b = rand(3, 9), q = rand(4, 15), r = rand(1, b - 1); return { expr: `${b * q + r} ÷ ${b} =`, ans: `${q}…${r}` }; }
+        case 'div_3d1': { const b = rand(2, 9), q = rand(105, Math.floor(950 / b)); return { expr: `${b * q} ÷ ${b} =`, ans: `${q}` }; }
+        case 'frac_of_num': { const d = rand(2, 6), n = rand(1, d - 1), mult = rand(2, 5); return { expr: `${d * mult}의 ${formatFracHTML(n, d, false)} =`, ans: `${n * mult}` }; }
+        case 'frac_mixed_imp': { const d = rand(3, 8), w = rand(1, 3), n = rand(1, d - 1); return { expr: `${formatFracHTML(w * d + n, d, true)} → 가분수`, ans: formatFracText(w * d + n, d, false) }; }
+        case 'big_num': { const m = rand(12, 85); return { expr: `${m}만 + 30만 = ( )만`, ans: `${m + 30}` }; }
+        case 'mul_3x2': { const a = rand(125, 480), b = rand(14, 65); return { expr: `${a} × ${b} =`, ans: `${a * b}` }; }
+        case 'div_2d2': { const b = rand(12, 24), q = rand(2, 4); return { expr: `${b * q} ÷ ${b} =`, ans: `${q}` }; }
+        case 'div_3d2': { const b = rand(12, 35), q = rand(11, 28); return { expr: `${b * q} ÷ ${b} =`, ans: `${q}` }; }
+        case 'frac_same_add': { const d = rand(4, 11), n1 = rand(1, d - 1), n2 = rand(1, d - 1); const [sn, sd] = simplifyFrac(n1 + n2, d); return { expr: `${formatFracHTML(n1, d)} + ${formatFracHTML(n2, d)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_same_sub': { const d = rand(4, 11), n1 = rand(3, d - 1), n2 = rand(1, n1 - 1); const [sn, sd] = simplifyFrac(n1 - n2, d); return { expr: `${formatFracHTML(n1, d)} - ${formatFracHTML(n2, d)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_mixed_addsub': { const d = rand(3, 8), a = d + rand(1, d - 1), b = d + rand(1, d - 1); const [sn, sd] = simplifyFrac(a + b, d); return { expr: `${formatFracHTML(a, d, true)} + ${formatFracHTML(b, d, true)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'dec_add_1': { const a = rand(12, 68), b = rand(11, 45); return Math.random() < 0.5 ? { expr: `${(a / 10).toFixed(1)} + ${(b / 10).toFixed(1)} =`, ans: ((a + b) / 10).toFixed(1) } : { expr: `${((a + b) / 10).toFixed(1)} - ${(b / 10).toFixed(1)} =`, ans: (a / 10).toFixed(1) }; }
+        case 'dec_add_2': { const a = rand(125, 585), b = rand(12, 48); return { expr: `${(a / 100).toFixed(2)} + ${(b / 10).toFixed(1)} =`, ans: ((a + b * 10) / 100).toFixed(2) }; }
+        case 'mix_addsub_muldiv': { const a = rand(15, 45), b = rand(2, 8), c = rand(2, 9); return { expr: `${a} + ${b} × ${c} =`, ans: `${a + b * c}` }; }
+        case 'mix_paren': { const a = rand(4, 12), b = rand(3, 9), c = rand(2, 6); return { expr: `(${a} + ${b}) × ${c} =`, ans: `${(a + b) * c}` }; }
+        case 'gcd': { const g = rand(2, 9); let m1 = rand(2, 6), m2 = rand(2, 7); while (gcd(m1, m2) !== 1) m2 = rand(2, 7); return { expr: `${g * m1}과 ${g * m2}의 최대공약수 =`, ans: `${g}` }; }
+        case 'lcm': { const g = rand(2, 6); let m1 = rand(2, 5), m2 = rand(2, 6); while (gcd(m1, m2) !== 1) m2 = rand(2, 6); return { expr: `${g * m1}과 ${g * m2}의 최소공배수 =`, ans: `${g * m1 * m2}` }; }
+        case 'reduce_frac': { const g = rand(2, 7); let n = rand(1, 5), d = rand(n + 1, 8); while (gcd(n, d) !== 1) d = rand(n + 1, 9); return { expr: `${formatFracHTML(n * g, d * g, false)} 약분 →`, ans: formatFracText(n, d, false) }; }
+        case 'common_den': { const d1 = rand(3, 6), d2 = rand(4, 8); return { expr: `${formatFracHTML(1, d1, false)}, ${formatFracHTML(1, d2, false)} 공통분모 =`, ans: `${lcm(d1, d2)}` }; }
+        case 'frac_diff_add': { const d1 = rand(2, 6), d2 = rand(3, 7); const n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * d2 + n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} + ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_diff_sub': { const d1 = rand(2, 6), d2 = rand(3, 7); let n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); if (n1 * d2 < n2 * d1) [n1, d1, n2, d2] = [n2, d2, n1, d1]; const [sn, sd] = simplifyFrac(n1 * d2 - n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} - ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_diff_mixed': { const d1 = rand(2, 5), d2 = rand(3, 6); const a = d1 + rand(1, d1 - 1), b = d2 + rand(1, d2 - 1); const [sn, sd] = simplifyFrac(a * d2 + b * d1, d1 * d2); return { expr: `${formatFracHTML(a, d1, true)} + ${formatFracHTML(b, d2, true)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_x_nat': { const d = rand(3, 9), n = rand(1, d - 1), k = rand(2, 8); const [sn, sd] = simplifyFrac(n * k, d); return { expr: `${formatFracHTML(n, d, false)} × ${k} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_x_frac': { const d1 = rand(2, 7), n1 = rand(1, d1 - 1), d2 = rand(2, 7), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * n2, d1 * d2); return { expr: `${formatFracHTML(n1, d1, false)} × ${formatFracHTML(n2, d2, false)} =`, ans: formatFracText(sn, sd, false) }; }
+        case 'mixed_x_mixed': { const d1 = rand(2, 5), a = d1 + rand(1, d1 - 1), d2 = rand(2, 5), b = d2 + rand(1, d2 - 1); const [sn, sd] = simplifyFrac(a * b, d1 * d2); return { expr: `${formatFracHTML(a, d1, true)} × ${formatFracHTML(b, d2, true)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'dec_x_nat': { const a = rand(12, 85), k = rand(2, 9); return { expr: `${(a / 10).toFixed(1)} × ${k} =`, ans: ((a * k) / 10).toFixed(1) }; }
+        case 'dec_x_dec': { const a = rand(12, 48), b = rand(11, 35); return { expr: `${(a / 10).toFixed(1)} × ${(b / 10).toFixed(1)} =`, ans: ((a * b) / 100).toFixed(2) }; }
+        case 'frac_div_nat': { const d = rand(2, 7), n = rand(1, d - 1), k = rand(2, 6); const [sn, sd] = simplifyFrac(n, d * k); return { expr: `${formatFracHTML(n, d, false)} ÷ ${k} =`, ans: formatFracText(sn, sd, false) }; }
+        case 'nat_div_nat_frac': { const a = rand(2, 11), b = rand(3, 12); const [sn, sd] = simplifyFrac(a, b); return { expr: `${a} ÷ ${b} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'dec_div_nat': { const b = rand(2, 8), q = rand(12, 48); return { expr: `${((b * q) / 10).toFixed(1)} ÷ ${b} =`, ans: (q / 10).toFixed(1) }; }
+        case 'nat_div_nat_dec': { const pairs = [[1, 2, '0.5'], [3, 2, '1.5'], [1, 4, '0.25'], [3, 4, '0.75'], [2, 5, '0.4'], [3, 5, '0.6'], [4, 5, '0.8'], [7, 2, '3.5']]; const [a, b, ans] = pairs[rand(0, pairs.length - 1)]; return { expr: `${a} ÷ ${b} =`, ans }; }
+        case 'frac_div_frac': { const d1 = rand(2, 7), n1 = rand(1, d1 - 1), d2 = rand(2, 7), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * d2, d1 * n2); return { expr: `${formatFracHTML(n1, d1, false)} ÷ ${formatFracHTML(n2, d2, false)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'nat_div_frac': { const k = rand(2, 8), d = rand(2, 6), n = rand(1, d - 1); const [sn, sd] = simplifyFrac(k * d, n); return { expr: `${k} ÷ ${formatFracHTML(n, d, false)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'dec_div_dec': { const b = rand(12, 35), q = rand(2, 14); return { expr: `${((b * q) / 10).toFixed(1)} ÷ ${(b / 10).toFixed(1)} =`, ans: `${q}` }; }
+        case 'nat_div_dec': { const bList = [0.2, 0.4, 0.5, 0.8, 1.2, 1.5, 2.5]; const b = bList[rand(0, bList.length - 1)]; const q = rand(2, 16); const a = Math.round(b * q * 10) / 10; return Number.isInteger(a) ? { expr: `${a} ÷ ${b} =`, ans: `${q}` } : { expr: `${Math.round(b * 10)} ÷ ${b} =`, ans: `10` }; }
+        default: return { expr: `1 + 1 =`, ans: `2` };
+      }
+    }
+
+    let currentMathData = { title: '', problems: [] };
+
+    function onScopeChange() {
+      const scope = document.getElementById('math-scope').value;
+      document.getElementById('group-semester').classList.toggle('hidden', scope === 'grade' || scope === 'multi');
+      document.getElementById('group-unit').classList.toggle('hidden', scope !== 'single');
+      document.getElementById('group-subtype').classList.toggle('hidden', scope !== 'single');
+      document.getElementById('multi-unit-box').classList.toggle('show', scope === 'multi');
+      if (scope === 'multi') populateMultiUnitCheckboxes();
+      generateMathWorksheet();
+    }
+
+    function onGradeChange() {
+      populateUnits();
+      populateMultiUnitCheckboxes();
+      generateMathWorksheet();
+    }
+
+    function onSemesterChange() {
+      populateUnits();
+      generateMathWorksheet();
+    }
+
+    function onUnitChange() {
+      populateSubtypes();
+      generateMathWorksheet();
+    }
+
+    function populateUnits() {
+      const grade = Number(document.getElementById('math-grade').value);
+      const sem = Number(document.getElementById('math-semester').value);
+      const filtered = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
+      document.getElementById('math-unit').innerHTML = filtered.map(u => `<option value="${u.id}">${u.unit}</option>`).join('');
+      populateSubtypes();
+    }
+
+    function populateSubtypes() {
+      const unitId = document.getElementById('math-unit').value;
+      const unitObj = CURRICULUM.find(u => u.id === unitId);
+      if (!unitObj) return;
+      let options = `<option value="ALL">단원 전체 유형 혼합</option>`;
+      options += unitObj.subtypes.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      document.getElementById('math-subtype').innerHTML = options;
+    }
+
+    function populateMultiUnitCheckboxes() {
+      const grade = Number(document.getElementById('math-grade').value);
+      const units = CURRICULUM.filter(u => u.grade === grade);
+      document.getElementById('multi-unit-list').innerHTML = units.map(u => `
+        <label class="unit-check-item">
+          <input type="checkbox" class="multi-unit-chk" value="${u.id}" checked onchange="generateMathWorksheet()">
+          <span>[${u.semester}학기] ${u.unit}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleAllMultiUnits(checked) {
+      document.querySelectorAll('.multi-unit-chk').forEach(chk => chk.checked = checked);
+      generateMathWorksheet();
+    }
+
+    function generateMathWorksheet() {
+      const scope = document.getElementById('math-scope').value;
+      const grade = Number(document.getElementById('math-grade').value);
+      const sem = Number(document.getElementById('math-semester').value);
+      const count = Number(document.getElementById('math-count').value);
+
+      let pool = [];
+      let title = '';
+
+      if (scope === 'single') {
+        const unitId = document.getElementById('math-unit').value;
+        const subtypeId = document.getElementById('math-subtype').value;
+        const unitObj = CURRICULUM.find(u => u.id === unitId);
+        if (!unitObj) return;
+        if (subtypeId === 'ALL') {
+          unitObj.subtypes.forEach(s => pool.push({ unitId, subtypeId: s.id }));
+          title = `${grade}학년 ${sem}학기 [${unitObj.unit}] 연산 연습`;
+        } else {
+          const subObj = unitObj.subtypes.find(s => s.id === subtypeId);
+          pool.push({ unitId, subtypeId });
+          title = `${grade}학년 ${sem}학기 - ${subObj ? subObj.name : unitObj.unit}`;
+        }
+      } else if (scope === 'multi') {
+        const checkedIds = Array.from(document.querySelectorAll('.multi-unit-chk:checked')).map(c => c.value);
+        const targetUnits = CURRICULUM.filter(u => checkedIds.includes(u.id));
+        if (targetUnits.length === 0) return;
+        targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
+        title = `${grade}학년 선택 단원(${targetUnits.length}개 단원) 종합 연산`;
+      } else if (scope === 'semester') {
+        const targetUnits = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
+        targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
+        title = `${grade}학년 ${sem}학기 전 단원 종합 연산 학습지`;
+      } else if (scope === 'grade') {
+        const targetUnits = CURRICULUM.filter(u => u.grade === grade);
+        targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
+        title = `${grade}학년 전체 연산 총정리 학습지`;
+      }
+
+      const problems = [];
+      for (let i = 0; i < count; i++) {
+        const pick = pool[rand(0, pool.length - 1)];
+        const prob = generateSingleProblem(pick.unitId, pick.subtypeId);
+        problems.push({ num: i + 1, ...prob });
+      }
+
+      currentMathData = { title, problems };
+      if (activeTab === 'math') renderMathSheet();
+    }
+
+    function renderMathSheet() {
+      const container = document.getElementById('sheet-container');
+      const showAns = document.getElementById('math-show-ans').checked;
+      const includeAnsPage = document.getElementById('math-include-ans-page').checked;
+      const { title, problems } = currentMathData;
+      const count = problems.length;
+
+      let gridClass = 'cols-4';
+      let denseClass = '';
+      if (count <= 20) gridClass = 'cols-3';
+      else if (count <= 40) gridClass = 'cols-4';
+      else if (count <= 80) gridClass = 'cols-5';
+      else {
+        gridClass = 'cols-6';
+        denseClass = 'ultra-dense';
+      }
+
+      const problemsHTML = problems.map(p => `
+        <div class="math-item">
+          <div class="q-num">${p.num}.</div>
+          <div class="q-expr">
+            <span>${p.expr}</span>
+            <span class="ans-blank">${showAns ? p.ans : ''}</span>
+          </div>
+        </div>
+      `).join('');
+
+      let html = `
+        <div class="a4-page ${denseClass}">
+          <div class="ws-header">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+              <div class="ws-title">${escapeHTML(title)}</div>
+            </div>
+            <div class="ws-student-info">
+              <div><span></span>학년 <span></span>반 <span></span>번</div>
+              <div>이름: <span class="name-blank"></span></div>
+            </div>
+          </div>
+          <div class="math-grid ${gridClass}">
+            ${problemsHTML}
+          </div>
+        </div>
+      `;
+
+      if (includeAnsPage) {
+        const ansCells = problems.map(p => `
+          <div class="ans-cell">
+            <strong>${p.num}.</strong>
+            <span>${p.ans}</span>
+          </div>
+        `).join('');
+
+        html += `
+          <div class="a4-page answer-sheet">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (뒷장 양면 인쇄용)</div>
+                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+              </div>
+            </div>
+            <div class="ans-grid" style="grid-template-columns: repeat(5, 1fr);">
+              ${ansCells}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // 3. 쪽지시험 학습지
+    // ==========================================
+    let quizItems = [];
+
+    const STOPWORDS = new Set([
+      '그리고', '하지만', '그러나', '따라서', '그러므로', '또한', '또는', '즉',
+      '이것은', '그것은', '저것은', '여기에', '거기에', '때문에', '위해', '통해', '대한', '관한'
+    ]);
+
+    function copyQuizSummaryPrompt() {
+      const rawText = document.getElementById('quiz-source').value.trim();
+      const targetCount = document.getElementById('quiz-count').value;
+
+      const promptLines = [
+        `다음 학습 내용을 초등학생용 빈칸 채우기 쪽지시험에 바로 쓸 수 있도록 완결된 문장 요약 형태로 정리해 주세요.`,
+        ``,
+        `[작성 규칙]`,
+        `1. 개조식 메모, 끊긴 구절, 유튜브 구어체를 초등학생이 이해하기 쉬운 깔끔한 평서문('~다.' 또는 '~합니다.') ${targetCount}문장으로 요약·정리해 주세요.`,
+        `2. 각 문장에는 핵심 교과 개념어가 분명하게 드러나도록 작성해 주세요.`,
+        `3. 반드시 한 줄에 한 문장씩 작성하고, 각 문장의 끝은 마침표(.)로 마무리해 주세요. (번호 매기기나 *, #, - 기호 금지)`,
+        ``,
+        `[원본 학습 내용]`,
+        rawText || '(여기에 학습지 요약, PPT 메모, 유튜브 스크립트 등을 붙여넣으세요)'
+      ];
+
+      copyTextToClipboard(
+        promptLines.join('\n'),
+        '📋 AI 문장 요약·시험 문항 변환 프롬프트가 복사되었습니다! 사용하시는 AI(제미나이·챗GPT 등)에 붙여넣은 뒤 정리된 문장을 이곳에 붙여넣으세요.'
+      );
+    }
+
+    function tokenizeSentenceForBlank(sentence) {
+      const rawWords = sentence.trim().split(/\s+/).filter(Boolean);
+      return rawWords.map(raw => {
+        const punctMatch = raw.match(/^(.*?)([.,?!]+)$/);
+        const body = punctMatch ? punctMatch[1] : raw;
+        const punct = punctMatch ? punctMatch[2] : '';
+
+        const josaMatch = body.match(/^(.{2,}?)(은|는|이|가|의|을|를|입니다|합니다|이다|한다|된다)$/);
+        if (josaMatch) {
+          return {
+            raw,
+            stem: josaMatch[1],
+            suffix: josaMatch[2] + punct,
+            selected: false,
+            trimStart: 0,
+            trimEnd: 0
+          };
+        }
+        return {
+          raw,
+          stem: body,
+          suffix: punct,
+          selected: false,
+          trimStart: 0,
+          trimEnd: 0
+        };
+      });
+    }
+
+    function autoSelectInitialBlank(tokens, suggestedKeywords = []) {
+      if (suggestedKeywords && suggestedKeywords.length > 0) {
+        let matchedAny = false;
+        for (const kw of suggestedKeywords) {
+          const cleanKw = kw.trim();
+          if (!cleanKw) continue;
+          for (const t of tokens) {
+            if (!t.selected && t.stem.includes(cleanKw)) {
+              t.selected = true;
+              const idx = t.stem.indexOf(cleanKw);
+              t.trimStart = idx;
+              t.trimEnd = t.stem.length - (idx + cleanKw.length);
+              matchedAny = true;
+              break;
+            }
+          }
+          if (!matchedAny && cleanKw.includes(' ')) {
+            for (let i = 0; i < tokens.length - 1; i++) {
+              const combined = `${tokens[i].stem}${tokens[i].suffix} ${tokens[i + 1].stem}`;
+              if (combined.includes(cleanKw)) {
+                tokens[i].selected = true;
+                tokens[i + 1].selected = true;
+                matchedAny = true;
+                break;
+              }
+            }
+          }
+        }
+        if (matchedAny) return;
+      }
+
+      const candidates = tokens
+        .map((t, idx) => ({ t, idx }))
+        .filter(({ t }) => t.stem.length >= 2 && !STOPWORDS.has(t.raw) && !STOPWORDS.has(t.stem));
+
+      if (candidates.length > 0) {
+        const pick = candidates[rand(0, candidates.length - 1)];
+        tokens[pick.idx].selected = true;
+      } else if (tokens.length > 0) {
+        tokens[tokens.length - 1].selected = true;
+      }
+    }
+
+    function getSelectedGroups(tokens) {
+      const groups = [];
+      let i = 0;
+      while (i < tokens.length) {
+        if (!tokens[i].selected) {
+          i++;
+          continue;
+        }
+        let j = i;
+        while (j + 1 < tokens.length && tokens[j + 1].selected) {
+          j++;
+        }
+        groups.push({ startIdx: i, endIdx: j });
+        i = j + 1;
+      }
+      return groups;
+    }
+
+    function evaluateGroup(tokens, group) {
+      const { startIdx, endIdx } = group;
+      const first = tokens[startIdx];
+      const last = tokens[endIdx];
+
+      const fChars = Array.from(first.stem);
+      const leadingText = fChars.slice(0, first.trimStart).join('');
+      const firstActive = fChars.slice(first.trimStart).join('');
+
+      if (startIdx === endIdx) {
+        const endSlice = fChars.length - first.trimEnd;
+        const activeWord = fChars.slice(first.trimStart, Math.max(first.trimStart + 1, endSlice)).join('');
+        const trailingStem = fChars.slice(Math.max(first.trimStart + 1, endSlice)).join('');
+        return {
+          leadingText,
+          blankAnswer: activeWord,
+          trailingText: trailingStem + first.suffix
+        };
+      }
+
+      const lChars = Array.from(last.stem);
+      const lEndSlice = Math.max(1, lChars.length - last.trimEnd);
+      const lastActive = lChars.slice(0, lEndSlice).join('');
+      const trailingStem = lChars.slice(lEndSlice).join('');
+
+      const middleParts = [];
+      middleParts.push(firstActive + first.suffix);
+      for (let k = startIdx + 1; k < endIdx; k++) {
+        middleParts.push(tokens[k].stem + tokens[k].suffix);
+      }
+      middleParts.push(lastActive);
+
+      return {
+        leadingText,
+        blankAnswer: middleParts.join(' '),
+        trailingText: trailingStem + last.suffix
+      };
+    }
+
+    function generateQuizWorksheet() {
+      const rawText = document.getElementById('quiz-source').value.trim();
+      const targetCount = Number(document.getElementById('quiz-count').value);
+
+      if (!rawText) {
+        showNotice('먼저 위 입력란에 학습 내용을 붙여넣어 주세요.', true);
+        quizItems = [];
+        renderQuizEditor();
+        renderQuizSheet();
+        return;
+      }
+
+      const protectedText = rawText.replace(/(\d)\.(\d)/g, '$1__DECIMAL_DOT__$2');
+      let sentences = protectedText
+        .split(/(?:\.\s*|\r?\n+)/)
+        .map(s => s.replace(/__DECIMAL_DOT__/g, '.').trim())
+        .filter(s => s.length >= 2)
+        .map(s => (/[?!]$/.test(s) ? s : s + '.'));
+
+      if (sentences.length === 0) sentences = [rawText];
+
+      quizItems = [];
+      const loopCount = Math.min(targetCount, sentences.length);
+      for (let i = 0; i < loopCount; i++) {
+        const sent = sentences[i];
+        const tokens = tokenizeSentenceForBlank(sent);
+        autoSelectInitialBlank(tokens);
+        quizItems.push({ sentence: sent, editing: false, tokens });
+      }
+
+      renderQuizEditor();
+      renderQuizSheet();
+      showNotice(`총 ${quizItems.length}개의 문장이 각각 1문항씩 생성되었습니다. 아래에서 단어를 클릭해 빈칸을 자유롭게 조정하세요.`);
+    }
+
+    function toggleTokenBlank(qIdx, tIdx) {
+      const tok = quizItems[qIdx].tokens[tIdx];
+      tok.selected = !tok.selected;
+      tok.trimStart = 0;
+      tok.trimEnd = 0;
+      renderQuizEditor();
+      renderQuizSheet();
+    }
+
+    function trimBlankGroup(qIdx, startIdx, endIdx, side) {
+      const tokens = quizItems[qIdx].tokens;
+      if (side === 'start') {
+        const first = tokens[startIdx];
+        const maxTrim = Array.from(first.stem).length - (startIdx === endIdx ? first.trimEnd : 0) - 1;
+        if (first.trimStart < maxTrim) first.trimStart++;
+      } else if (side === 'end') {
+        const last = tokens[endIdx];
+        const maxTrim = Array.from(last.stem).length - (startIdx === endIdx ? last.trimStart : 0) - 1;
+        if (last.trimEnd < maxTrim) last.trimEnd++;
+      } else if (side === 'reset') {
+        for (let k = startIdx; k <= endIdx; k++) {
+          tokens[k].trimStart = 0;
+          tokens[k].trimEnd = 0;
+        }
+      }
+      renderQuizEditor();
+      renderQuizSheet();
+    }
+
+    function toggleEditQuizSentence(qIdx) {
+      const item = quizItems[qIdx];
+      if (item.editing) {
+        const inputEl = document.getElementById(`edit-sent-input-${qIdx}`);
+        const newSent = inputEl.value.trim();
+        if (newSent) {
+          item.sentence = newSent;
+          item.tokens = tokenizeSentenceForBlank(newSent);
+          autoSelectInitialBlank(item.tokens);
+        }
+        item.editing = false;
+      } else {
+        item.editing = true;
+      }
+      renderQuizEditor();
+      renderQuizSheet();
+    }
+
+    function deleteQuizItem(qIdx) {
+      quizItems.splice(qIdx, 1);
+      renderQuizEditor();
+      renderQuizSheet();
+    }
+
+    function addCustomQuizItem() {
+      const sentInput = document.getElementById('new-q-sentence');
+      const blanksInput = document.getElementById('new-q-blanks');
+      const sent = sentInput.value.trim();
+      if (!sent) {
+        showNotice('추가할 문장을 입력해 주세요.', true);
+        sentInput.focus();
+        return;
+      }
+
+      const keywords = blanksInput.value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const tokens = tokenizeSentenceForBlank(sent);
+      autoSelectInitialBlank(tokens, keywords);
+      quizItems.push({ sentence: sent, editing: false, tokens });
+
+      sentInput.value = '';
+      blanksInput.value = '';
+      renderQuizEditor();
+      renderQuizSheet();
+      showNotice(`새 문항(${quizItems.length}번)이 추가되었습니다.`);
+    }
+
+    function renderQuizEditor() {
+      const listEl = document.getElementById('blank-editor-list');
+      if (quizItems.length === 0) {
+        listEl.innerHTML = `<div style="font-size:12.5px; color:#64748b; padding:8px;">아직 생성된 문항이 없습니다. 위 입력란에 글을 붙여넣고 [원문 그대로 빈칸 문항 만들기]를 누르거나 아래에서 직접 문제를 추가해 보세요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = quizItems.map((item, qIdx) => {
+        const groups = getSelectedGroups(item.tokens);
+
+        const chipsHTML = item.tokens.map((tok, tIdx) => `
+          <span>
+            <button type="button" class="word-chip ${tok.selected ? 'is-blank' : ''}" onclick="toggleTokenBlank(${qIdx}, ${tIdx})">${escapeHTML(tok.stem)}</button>${tok.suffix ? `<span class="suffix-text">${escapeHTML(tok.suffix)}</span>` : ''}
+          </span>
+        `).join('');
+
+        const trimControlsHTML = groups.length > 0 ? `
+          <div class="selected-blanks-bar">
+            <span style="font-size:11.5px; color:#475569; font-weight:600;">선택된 빈칸 미세 조정:</span>
+            ${groups.map(g => {
+              const ev = evaluateGroup(item.tokens, g);
+              return `
+                <span class="blank-trim-chip">
+                  <span>[${escapeHTML(ev.blankAnswer)}]</span>
+                  <button type="button" class="trim-btn" onclick="trimBlankGroup(${qIdx}, ${g.startIdx}, ${g.endIdx}, 'start')">◀ 앞글자 제외</button>
+                  <button type="button" class="trim-btn" onclick="trimBlankGroup(${qIdx}, ${g.startIdx}, ${g.endIdx}, 'end')">뒷글자 제외 ▶</button>
+                  <button type="button" class="trim-btn" onclick="trimBlankGroup(${qIdx}, ${g.startIdx}, ${g.endIdx}, 'reset')">복원</button>
+                </span>
+              `;
+            }).join('')}
+          </div>
+        ` : `<div style="font-size:11.5px; color:#dc2626;">※ 위 단어 버튼을 클릭하여 빈칸을 1개 이상 지정해 주세요.</div>`;
+
+        return `
+          <div class="blank-editor-row">
+            <div class="blank-editor-top">
+              <span class="blank-editor-qnum">${qIdx + 1}번 문항</span>
+              <div class="blank-row-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleEditQuizSentence(${qIdx})">${item.editing ? '문장 저장' : '문장 수정'}</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;" onclick="deleteQuizItem(${qIdx})">삭제</button>
+              </div>
+            </div>
+            ${item.editing ? `
+              <div class="sentence-edit-area">
+                <input type="text" id="edit-sent-input-${qIdx}" value="${escapeHTML(item.sentence)}">
+              </div>
+            ` : `
+              <div class="clickable-words">${chipsHTML}</div>
+              ${trimControlsHTML}
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuizSheet() {
+      const container = document.getElementById('sheet-container');
+      const title = document.getElementById('quiz-title-input').value.trim() || '오늘의 배움 확인 쪽지시험';
+      const bankMode = document.getElementById('quiz-bank-mode').value;
+      const cols = document.getElementById('quiz-cols').value;
+      const showAns = document.getElementById('quiz-show-ans').checked;
+      const includeAnsPage = document.getElementById('quiz-include-ans-page').checked;
+
+      if (quizItems.length === 0) {
+        container.innerHTML = `
+          <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
+            <div>
+              <p style="font-size:16px; font-weight:700; margin-bottom:6px;">위 입력란에 학습 내용을 붙여넣은 뒤 [원문 그대로 빈칸 문항 만들기]를 눌러주세요.</p>
+              <p style="font-size:13px;">개조식 메모나 긴 요약글은 [📋 AI 문장 요약·문항 변환 프롬프트 복사]를 활용하시면 깔끔한 시험 문장으로 정리할 수 있습니다.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const allAnswersPerQuestion = [];
+      const bankPool = [];
+
+      const itemsHTML = quizItems.map((item, qIdx) => {
+        const tokens = item.tokens;
+        const groups = getSelectedGroups(tokens);
+        const qAnswers = [];
+        let renderedSentence = '';
+
+        let i = 0;
+        while (i < tokens.length) {
+          const group = groups.find(g => g.startIdx === i);
+          if (group) {
+            const ev = evaluateGroup(tokens, group);
+            qAnswers.push(ev.blankAnswer);
+            bankPool.push(ev.blankAnswer);
+            const minWidth = Math.max(58, ev.blankAnswer.length * 14);
+            renderedSentence += `${escapeHTML(ev.leadingText)}<span class="blank-box" style="min-width:${minWidth}px;">${showAns ? escapeHTML(ev.blankAnswer) : ''}</span>${escapeHTML(ev.trailingText)} `;
+            i = group.endIdx + 1;
+          } else {
+            renderedSentence += `${escapeHTML(tokens[i].stem + tokens[i].suffix)} `;
+            i++;
+          }
+        }
+
+        allAnswersPerQuestion.push(qAnswers.length > 0 ? qAnswers.join(', ') : '(빈칸 미지정)');
+
+        return `
+          <div class="quiz-item">
+            <strong>${qIdx + 1}.</strong> ${renderedSentence.trim()}
+          </div>
+        `;
+      }).join('');
+
+      const uniqueBank = [...new Set(bankPool)].sort(() => Math.random() - 0.5);
+      let wordBankHTML = '';
+      if (bankMode === 'with-bank' && uniqueBank.length > 0) {
+        wordBankHTML = `
+          <div class="word-bank">
+            <div class="word-bank-title">&lt;보 기&gt;</div>
+            <div class="word-bank-items">
+              ${uniqueBank.map(w => `<span>• ${escapeHTML(w)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      let html = `
+        <div class="a4-page">
+          <div class="ws-header">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+              <div class="ws-title">${escapeHTML(title)}</div>
+            </div>
+            <div class="ws-student-info">
+              <div><span></span>학년 <span></span>반 <span></span>번</div>
+              <div>이름: <span class="name-blank"></span></div>
+            </div>
+          </div>
+          ${wordBankHTML}
+          <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}">
+            ${itemsHTML}
+          </div>
+        </div>
+      `;
+
+      if (includeAnsPage) {
+        const ansCells = allAnswersPerQuestion.map((ans, idx) => `
+          <div class="ans-cell">
+            <strong>${idx + 1}.</strong>
+            <span>${escapeHTML(ans)}</span>
+          </div>
+        `).join('');
+
+        html += `
+          <div class="a4-page answer-sheet">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (뒷장 양면 인쇄용)</div>
+                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+              </div>
+            </div>
+            <div class="ans-grid">
+              ${ansCells}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // 4. 워드서치 학습지 생성기 (단어 그대로 목록 + 뒷장 양면 정답지 + 큰 격자 지원)
+    // ==========================================
+    let currentWordSearch = {
+      size: 14,
+      grid: [],
+      highlightSet: new Set(),
+      placedWords: [],
+      unplacedWords: []
+    };
+
+    const KOR_FILLERS = Array.from(
+      '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히학사과자연수국어사회역사과학탐구생각마음배움친구교실학교공부'
+    );
+
+    function parseWordSearchInput() {
+      const raw = document.getElementById('ws-words-input').value;
+      const engCase = document.getElementById('ws-eng-case').value;
+      const items = raw
+        .split(/[,\n\r]+/)
+        .map(w => w.trim())
+        .filter(Boolean)
+        .map(w => {
+          const clean = w.replace(/\s+/g, '');
+          if (/^[A-Za-z]+$/.test(clean)) {
+            return engCase === 'upper' ? clean.toUpperCase() : clean.toLowerCase();
+          }
+          return clean;
+        });
+      return [...new Set(items)];
+    }
+
+    function generateWordSearch() {
+      const size = Number(document.getElementById('ws-grid-size').value);
+      const diff = document.getElementById('ws-difficulty').value;
+      const engCase = document.getElementById('ws-eng-case').value;
+      const rawWords = parseWordSearchInput();
+
+      if (rawWords.length === 0) {
+        if (activeTab === 'wordsearch') {
+          showNotice('숨길 낱말이나 영어 단어를 1개 이상 입력해 주세요.', true);
+        }
+        currentWordSearch = { size, grid: [], highlightSet: new Set(), placedWords: [], unplacedWords: [] };
+        if (activeTab === 'wordsearch') renderWordSearchSheet();
+        return;
+      }
+
+      // 방향 벡터 정의
+      let dirs = [[0, 1], [1, 0]]; // easy: 가로, 세로
+      if (diff === 'normal') {
+        dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+      } else if (diff === 'hard') {
+        dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+      }
+
+      // 긴 단어부터 배치해야 충돌이 적음
+      const sortedWords = rawWords.slice().sort((a, b) => Array.from(b).length - Array.from(a).length);
+
+      let bestResult = null;
+
+      // 최적의 배치를 찾기 위해 15회 시뮬레이션
+      for (let sim = 0; sim < 15; sim++) {
+        const grid = Array.from({ length: size }, () => Array(size).fill(''));
+        const highlightSet = new Set();
+        const placed = [];
+        const unplaced = [];
+
+        for (const word of sortedWords) {
+          const chars = Array.from(word);
+          if (chars.length > size) {
+            unplaced.push(word);
+            continue;
+          }
+
+          let isPlaced = false;
+          const shuffledDirs = shuffleArray(dirs);
+          const candidateCoords = [];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              candidateCoords.push([r, c]);
+            }
+          }
+          const shuffledCoords = shuffleArray(candidateCoords);
+
+          for (const [dr, dc] of shuffledDirs) {
+            if (isPlaced) break;
+            for (const [sr, sc] of shuffledCoords) {
+              const er = sr + dr * (chars.length - 1);
+              const ec = sc + dc * (chars.length - 1);
+              if (er < 0 || er >= size || ec < 0 || ec >= size) continue;
+
+              let canPlace = true;
+              for (let k = 0; k < chars.length; k++) {
+                const nr = sr + dr * k;
+                const nc = sc + dc * k;
+                if (grid[nr][nc] !== '' && grid[nr][nc] !== chars[k]) {
+                  canPlace = false;
+                  break;
+                }
+              }
+
+              if (canPlace) {
+                for (let k = 0; k < chars.length; k++) {
+                  const nr = sr + dr * k;
+                  const nc = sc + dc * k;
+                  grid[nr][nc] = chars[k];
+                  highlightSet.add(`${nr},${nc}`);
+                }
+                placed.push(word);
+                isPlaced = true;
+                break;
+              }
+            }
+          }
+
+          if (!isPlaced) unplaced.push(word);
+        }
+
+        if (!bestResult || placed.length > bestResult.placedWords.length) {
+          bestResult = { grid, highlightSet, placedWords: placed, unplacedWords: unplaced };
+        }
+        if (unplaced.length === 0) break;
+      }
+
+      // 한글/영어 비율 판별 후 빈 칸 무작위 채우기
+      const hasKorean = bestResult.placedWords.some(w => /[가-힣]/.test(w));
+      const engLetters = engCase === 'upper' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'abcdefghijklmnopqrstuvwxyz';
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (bestResult.grid[r][c] === '') {
+            if (hasKorean) {
+              bestResult.grid[r][c] = KOR_FILLERS[rand(0, KOR_FILLERS.length - 1)];
+            } else {
+              bestResult.grid[r][c] = engLetters[rand(0, engLetters.length - 1)];
+            }
+          }
+        }
+      }
+
+      // 하단 목록은 원래 입력 순서대로 정돈
+      const orderedPlaced = rawWords.filter(w => bestResult.placedWords.includes(w));
+
+      currentWordSearch = {
+        size,
+        grid: bestResult.grid,
+        highlightSet: bestResult.highlightSet,
+        placedWords: orderedPlaced,
+        unplacedWords: bestResult.unplacedWords
+      };
+
+      if (activeTab === 'wordsearch') {
+        renderWordSearchSheet();
+        if (bestResult.unplacedWords.length > 0) {
+          showNotice(`격자 크기(${size}×${size})보다 길거나 공간이 부족한 ${bestResult.unplacedWords.length}개 단어(${bestResult.unplacedWords.join(', ')})는 제외되었습니다. 격자 크기를 더 크게 선택해 보세요!`, true);
+        }
+      }
+    }
+
+    function buildWordSearchBoardHTML(showHighlight) {
+      const { size, grid, highlightSet } = currentWordSearch;
+      // A4 세로 인쇄 영역(281mm)에서 헤더·안내·하단 낱말목록을 제외한 공간에 한 장으로 딱 맞도록 크기 계산
+      const maxBoardMm = 156;
+      const cellMm = +(maxBoardMm / size).toFixed(2);
+      const fontPt = Math.max(7.5, Math.min(15, Math.round(cellMm * 1.42)));
+
+      const rowsHTML = grid.map((row, r) => {
+        const cells = row.map((ch, c) => {
+          const isAns = showHighlight && highlightSet.has(`${r},${c}`);
+          return `<td class="${isAns ? 'ws-highlight' : ''}" style="width:${cellMm}mm; height:${cellMm}mm; font-size:${fontPt}pt;">${escapeHTML(ch)}</td>`;
+        }).join('');
+        return `<tr>${cells}</tr>`;
+      }).join('');
+
+      return `<table class="wordsearch-table">${rowsHTML}</table>`;
+    }
+
+    function renderWordSearchSheet() {
+      const container = document.getElementById('sheet-container');
+      const title = document.getElementById('ws-title-input').value.trim() || '핵심 낱말 찾기 (워드서치) 활동지';
+      const showAns = document.getElementById('ws-show-ans').checked;
+      const includeAnsPage = document.getElementById('ws-include-ans-page').checked;
+      const { size, grid, placedWords } = currentWordSearch;
+
+      if (!grid || grid.length === 0 || placedWords.length === 0) {
+        container.innerHTML = `
+          <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
+            <div>
+              <p style="font-size:16px; font-weight:700; margin-bottom:6px;">위 입력란에 낱말이나 영어 단어를 입력한 뒤 [새 퍼즐판 무작위 배치]를 눌러주세요.</p>
+              <p style="font-size:13px;">격자 크기를 최대 24×24까지 키워 많은 단어도 여유롭게 배치할 수 있습니다.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const wordListHTML = placedWords.map(w => `
+        <div class="ws-word-item">
+          <span class="ws-word-check"></span>
+          <span>${escapeHTML(w)}</span>
+        </div>
+      `).join('');
+
+      const listCols = placedWords.length > 16 ? 5 : 4;
+
+      let html = `
+        <div class="a4-page">
+          <div class="ws-header">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+              <div class="ws-title">${escapeHTML(title)}</div>
+            </div>
+            <div class="ws-student-info">
+              <div><span></span>학년 <span></span>반 <span></span>번</div>
+              <div>이름: <span class="name-blank"></span></div>
+            </div>
+          </div>
+
+          <div class="ws-puzzle-guide">
+            ※ 아래 글자판(${size}×${size}) 속에 숨어 있는 낱말 ${placedWords.length}개를 찾아 동그라미로 표시하고, 찾은 낱말 앞 □에 체크해 봅시다.
+          </div>
+
+          <div class="wordsearch-board-wrap">
+            ${buildWordSearchBoardHTML(showAns)}
+          </div>
+
+          <div class="wordsearch-list-box">
+            <div class="wordsearch-list-title">
+              <span>&lt;찾아야 할 낱말 목록 (총 ${placedWords.length}개)&gt;</span>
+            </div>
+            <div class="wordsearch-words-grid" style="grid-template-columns: repeat(${listCols}, 1fr);">
+              ${wordListHTML}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 인쇄 시 바로 다음 장(뒷장)에 양면 인쇄되도록 정답지 추가
+      if (includeAnsPage) {
+        html += `
+          <div class="a4-page answer-sheet">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (뒷장 양면 인쇄용)</div>
+                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+              </div>
+            </div>
+
+            <div class="ws-puzzle-guide" style="background:#fefce8; border-color:#fde047; color:#854d0e;">
+              ※ 노란색으로 표시된 칸이 숨겨진 낱말 위치입니다. (양면 인쇄 시 앞장 문제지의 뒷면에 인쇄됩니다.)
+            </div>
+
+            <div class="wordsearch-board-wrap">
+              ${buildWordSearchBoardHTML(true)}
+            </div>
+
+            <div class="wordsearch-list-box">
+              <div class="wordsearch-list-title">
+                <span>&lt;정답 확인 낱말 목록 (총 ${placedWords.length}개)&gt;</span>
+              </div>
+              <div class="wordsearch-words-grid" style="grid-template-columns: repeat(${listCols}, 1fr);">
+                ${wordListHTML}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // 5. 논리퍼즐 학습지 생성기 (스도쿠 4×4, 스도쿠 9×9, 규칙 찾기, 마방진)
+    // ==========================================
+    let logicProblems = [];
+
+    function countSudokuSolutions(grid, boxSize, limit = 2) {
+      const n = grid.length;
+      let count = 0;
+      function solve() {
+        if (count >= limit) return;
+        let best = null, bestOptions = null, bestLength = Infinity;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (grid[r][c] !== 0) continue;
+            const used = new Set();
+            for (let k = 0; k < n; k++) {
+              used.add(grid[r][k]);
+              used.add(grid[k][c]);
+            }
+            const br = Math.floor(r / boxSize) * boxSize;
+            const bc = Math.floor(c / boxSize) * boxSize;
+            for (let rr = br; rr < br + boxSize; rr++) {
+              for (let cc = bc; cc < bc + boxSize; cc++) {
+                used.add(grid[rr][cc]);
+              }
+            }
+            const opts = [];
+            for (let v = 1; v <= n; v++) if (!used.has(v)) opts.push(v);
+            if (opts.length === 0) return;
+            if (opts.length < bestLength) {
+              best = [r, c];
+              bestOptions = opts;
+              bestLength = opts.length;
+            }
+          }
+        }
+        if (best === null) { count++; return; }
+        for (const v of bestOptions) {
+          grid[best[0]][best[1]] = v;
+          solve();
+          grid[best[0]][best[1]] = 0;
+          if (count >= limit) return;
+        }
+      }
+      solve();
+      return count;
+    }
+
+    function shuffledSudokuSolution(n, boxSize) {
+      const bands = Array.from({ length: boxSize }, (_, i) => Array.from({ length: boxSize }, (_, j) => i * boxSize + j));
+      const rows = shuffleArray(bands).flatMap(b => shuffleArray(b));
+      const cols = shuffleArray(bands).flatMap(b => shuffleArray(b));
+      const nums = shuffleArray(Array.from({ length: n }, (_, i) => i + 1));
+      return rows.map(r => cols.map(c => nums[(r * boxSize + Math.floor(r / boxSize) + c) % n]));
+    }
+
+    function makeSudoku(level, size) {
+      const n = size === 4 ? 4 : 9;
+      const boxSize = size === 4 ? 2 : 3;
+      const targetBlanks = size === 4
+        ? (level === 'easy' ? 4 : level === 'normal' ? 6 : 7)
+        : (level === 'easy' ? 28 : level === 'normal' ? 36 : 44);
+
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const solution = size === 4 ? shuffledSudokuSolution(4, 2) : shuffledSudokuSolution(9, 3);
+        const puzzle = solution.map(row => [...row]);
+        const cells = shuffleArray(Array.from({ length: n * n }, (_, i) => i));
+        let removed = 0;
+        for (const cell of cells) {
+          if (removed >= targetBlanks) break;
+          const r = Math.floor(cell / n), c = cell % n, v = puzzle[r][c];
+          puzzle[r][c] = 0;
+          if (countSudokuSolutions(puzzle.map(row => [...row]), boxSize, 2) === 1) removed++;
+          else puzzle[r][c] = v;
+        }
+        if (removed >= Math.min(targetBlanks, size === 4 ? targetBlanks : targetBlanks - 4)) {
+          return {
+            title: size === 4 ? '미니 스도쿠 (4×4)' : '일반 스도쿠 (9×9)',
+            desc: size === 4
+              ? '가로, 세로, 2×2 칸에 1부터 4까지의 숫자가 한 번씩 들어가도록 빈칸을 채우세요.'
+              : '가로, 세로, 3×3 칸에 1부터 9까지의 숫자가 한 번씩 들어가도록 빈칸을 채우세요.',
+            puzzle,
+            solution,
+            size,
+            boxSize
+          };
+        }
+      }
+      throw new Error('스도쿠 생성 재시도');
+    }
+
+    function makeSequence() {
+      const patterns = [
+        () => {
+          const a = rand(1, 10), d = rand(2, 6);
+          return { arr: Array.from({ length: 5 }, (_, i) => a + i * d), answer: a + 5 * d, rule: `앞의 수보다 ${d}씩 커집니다.` };
+        },
+        () => {
+          const a = rand(1, 3), d = 2;
+          return { arr: Array.from({ length: 5 }, (_, i) => a * Math.pow(d, i)), answer: a * Math.pow(d, 5), rule: `앞의 수에 ${d}를 곱합니다.` };
+        },
+        () => {
+          const a = rand(35, 65), d = rand(2, 6);
+          return { arr: Array.from({ length: 5 }, (_, i) => a - i * d), answer: a - 5 * d, rule: `앞의 수보다 ${d}씩 작아집니다.` };
+        }
+      ];
+      const x = patterns[rand(0, patterns.length - 1)]();
+      if (!x.arr.every(Number.isFinite) || !Number.isFinite(x.answer) || x.answer <= 0) {
+        return makeSequence();
+      }
+      return {
+        title: '규칙 찾기',
+        desc: '수의 배열에 숨겨진 규칙을 찾아 ? 자리에 알맞은 수를 쓰세요.',
+        arr: x.arr,
+        answer: x.answer,
+        rule: x.rule
+      };
+    }
+
+    const BASE_MAGIC = [
+      [8, 1, 6],
+      [3, 5, 7],
+      [4, 9, 2]
+    ];
+
+    function getMagicVariants() {
+      const variants = [];
+      for (let flip = 0; flip < 2; flip++) {
+        for (let rot = 0; rot < 4; rot++) {
+          let a = BASE_MAGIC.map(r => [...r]);
+          if (flip) a = a.map(r => [...r].reverse());
+          for (let i = 0; i < rot; i++) {
+            a = a[0].map((_, c) => a.map(r => r[c]).reverse());
+          }
+          if (!variants.some(v => JSON.stringify(v) === JSON.stringify(a))) {
+            variants.push(a);
+          }
+        }
+      }
+      return variants;
+    }
+
+    function verifyMagic(grid) {
+      const target = 15;
+      for (let i = 0; i < 3; i++) {
+        if (grid[i].reduce((a, b) => a + b, 0) !== target) return false;
+        if (grid.reduce((a, r) => a + r[i], 0) !== target) return false;
+      }
+      if (grid[0][0] + grid[1][1] + grid[2][2] !== target) return false;
+      if (grid[0][2] + grid[1][1] + grid[2][0] !== target) return false;
+      return new Set(grid.flat()).size === 9;
+    }
+
+    function makeMagic(level) {
+      const variants = getMagicVariants();
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const solution = variants[rand(0, variants.length - 1)].map(r => [...r]);
+        if (!verifyMagic(solution)) continue;
+        const puzzle = solution.map(r => [...r]);
+        const blanks = level === 'easy' ? 2 : level === 'normal' ? 3 : 4;
+        shuffleArray(Array.from({ length: 9 }, (_, i) => i))
+          .slice(0, blanks)
+          .forEach(i => puzzle[Math.floor(i / 3)][i % 3] = 0);
+
+        const matches = variants.filter(v =>
+          puzzle.every((row, r) => row.every((val, c) => val === 0 || val === v[r][c]))
+        );
+        if (matches.length === 1) {
+          return {
+            title: '마방진 (3×3)',
+            desc: '가로, 세로, 대각선의 숫자 합이 모두 같도록 빈칸을 채우세요. (1~9를 한 번씩 사용)',
+            puzzle,
+            solution
+          };
+        }
+      }
+      throw new Error('마방진 생성 재시도');
+    }
+
+    function validateLogicProblem(p) {
+      if (p.type === 'sudoku4' || p.type === 'sudoku9') {
+        return countSudokuSolutions(p.puzzle.map(r => [...r]), p.boxSize, 2) === 1;
+      }
+      if (p.type === 'sequence') {
+        return Number.isFinite(p.answer) && p.arr.length === 5;
+      }
+      if (p.type === 'magic') {
+        return verifyMagic(p.solution) &&
+          getMagicVariants().filter(v => p.puzzle.every((row, r) => row.every((x, c) => x === 0 || x === v[r][c]))).length === 1;
+      }
+      return false;
+    }
+
+    function generateLogicWorksheet() {
+      const types = Array.from(document.querySelectorAll('.logic-type-chk:checked')).map(x => x.value);
+      if (types.length === 0) {
+        if (activeTab === 'logic') showNotice('논리퍼즐 유형을 하나 이상 선택해 주세요.', true);
+        return;
+      }
+
+      const count = Number(document.getElementById('logic-count').value) || 4;
+      const levels = ['easy', 'normal', 'hard'];
+      const generated = [];
+
+      for (let i = 0; i < count; i++) {
+        const type = types[i % types.length];
+        const level = levels[rand(0, levels.length - 1)];
+        let created = null;
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+          try {
+            let p;
+            if (type === 'sudoku4') p = makeSudoku(level, 4);
+            else if (type === 'sudoku9') p = makeSudoku(level, 9);
+            else if (type === 'sequence') p = makeSequence();
+            else if (type === 'magic') p = makeMagic(level);
+            p.type = type;
+            if (validateLogicProblem(p)) {
+              p.number = i + 1;
+              created = p;
+              break;
+            }
+          } catch (e) {}
+        }
+
+        if (created) generated.push(created);
+      }
+
+      logicProblems = generated;
+      if (activeTab === 'logic') {
+        renderLogicSheet();
+        showNotice(`총 ${logicProblems.length}개의 논리퍼즐(유일해 검증 완료)이 생성되었습니다.`);
+      }
+    }
+
+    function logicSudokuHTML(p, isAnswer = false) {
+      const grid = isAnswer ? p.solution : p.puzzle;
+      return `<table class="logic-table sudoku sudoku-${p.size}">${grid.map(row => `<tr>${row.map(v => `<td>${v || ''}</td>`).join('')}</tr>`).join('')}</table>`;
+    }
+
+    function logicSequenceHTML(p, isAnswer = false) {
+      return `<div class="logic-sequence">${p.arr.map(v => `<span>${v}</span>`).join('')}<span>${isAnswer ? p.answer : '?'}</span></div>`;
+    }
+
+    function logicMagicHTML(p, isAnswer = false) {
+      const grid = isAnswer ? p.solution : p.puzzle;
+      return `<table class="logic-table logic-magic">${grid.map(row => `<tr>${row.map(v => `<td>${v || ''}</td>`).join('')}</tr>`).join('')}</table><p class="logic-rule-hint">가로·세로·대각선의 합은 모두 15입니다.</p>`;
+    }
+
+    function renderLogicItem(p) {
+      let bodyHTML = '';
+      if (p.type === 'sudoku4' || p.type === 'sudoku9') bodyHTML = logicSudokuHTML(p, false);
+      else if (p.type === 'sequence') bodyHTML = logicSequenceHTML(p, false);
+      else if (p.type === 'magic') bodyHTML = logicMagicHTML(p, false);
+
+      return `
+        <section class="logic-problem">
+          <div class="logic-problem-title">${p.number}. ${escapeHTML(p.title)}</div>
+          <div class="logic-problem-desc">${escapeHTML(p.desc)}</div>
+          ${bodyHTML}
+          <div class="logic-answer-space">확인 / 메모: __________________</div>
+        </section>
+      `;
+    }
+
+    function renderLogicAnswerItem(p) {
+      let bodyHTML = '', explain = '';
+      if (p.type === 'sudoku4' || p.type === 'sudoku9') {
+        bodyHTML = logicSudokuHTML(p, true);
+        explain = '완성된 숫자판';
+      } else if (p.type === 'sequence') {
+        bodyHTML = `<div class="logic-sequence"><span>${p.answer}</span></div>`;
+        explain = `규칙: ${p.rule}`;
+      } else if (p.type === 'magic') {
+        bodyHTML = logicMagicHTML(p, true);
+        explain = '각 줄의 합은 15';
+      }
+
+      return `
+        <div class="logic-answer-item">
+          <div class="logic-answer-label">${p.number}번 ${escapeHTML(p.title)}</div>
+          <div class="logic-answer-content">
+            ${bodyHTML}
+            <div class="logic-answer-explain">${escapeHTML(explain)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogicSheet() {
+      const container = document.getElementById('sheet-container');
+      const title = document.getElementById('logic-title-input').value.trim() || '생각하는 힘을 키우는 수학 논리퍼즐';
+      const instruction = document.getElementById('logic-instruction-input').value.trim() || '각 문제의 규칙을 살펴보고 정답을 찾아 빈칸에 써 봅시다.';
+
+      if (logicProblems.length === 0) {
+        container.innerHTML = `<div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b;">논리퍼즐 유형을 선택하고 [새 논리퍼즐 생성]을 눌러주세요.</div>`;
+        return;
+      }
+
+      const pages = [];
+      for (let i = 0; i < logicProblems.length; i += 4) {
+        const slice = logicProblems.slice(i, i + 4);
+        const questionsHTML = slice.map(renderLogicItem).join('');
+        const answersHTML = slice.map(renderLogicAnswerItem).join('');
+
+        pages.push(`
+          <div class="a4-page">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+                <div class="ws-title">${escapeHTML(title)}</div>
+              </div>
+              <div class="ws-student-info">
+                <div><span></span>학년 <span></span>반 <span></span>번</div>
+                <div>이름: <span class="name-blank"></span></div>
+              </div>
+            </div>
+
+            <div class="logic-instruction">
+              <strong>활동 방법</strong>
+              ${escapeHTML(instruction)}
+            </div>
+
+            <div class="logic-problem-grid">
+              ${questionsHTML}
+            </div>
+
+            <footer class="logic-answer-strip">
+              <div class="logic-answer-strip-title">정답 확인</div>
+              <div class="logic-answer-grid">
+                ${answersHTML}
+              </div>
+            </footer>
+          </div>
+        `);
+      }
+
+      container.innerHTML = pages.join('');
+    }
+
+    // ==========================================
+    // 6. 필사 학습지 제작기 (14종 주제 다중 버전 반복 생성기)
+    // ==========================================
+    const COPYBOOK_DB = {
+      "수업 태도와 배움의 자세": {
+        intros: [
+          "학교에서 배우는 시간은 나의 가능성을 키우는 소중한 시간이다. 수업에 참여할 때에는 선생님의 설명을 잘 듣고, 해야 할 일을 차근차근 해 나가는 태도가 필요하다.",
+          "배움은 단순히 문제를 많이 맞히는 것이 아니라 스스로 생각하고 탐구하는 즐거움을 느끼는 과정이다. 바른 자세로 수업에 집중하면 작은 내용도 깊이 이해할 수 있다.",
+          "교실은 서로의 생각을 나누며 함께 성장하는 배움터이다. 수업 종이 울리면 마음을 가다듬고 오늘 배울 내용을 기대하는 태도를 가져 보자.",
+          "궁금한 점을 질문하고 새로운 사실을 알아가는 과정은 우리를 더욱 지혜롭게 만든다. 수업 시간마다 눈과 귀를 열고 적극적으로 참여하는 습관을 기르자."
+        ],
+        bodies: [
+          "모르는 것이 있으면 부끄러워하지 않고 손을 들어 질문하며, 어려운 과제가 나와도 쉽게 포기하지 않고 스스로 해결 방법을 찾아보려 노력해야 한다.",
+          "교실에는 나뿐 아니라 함께 배우는 친구들이 있다. 내가 큰 소리로 떠들거나 장난을 치면 친구들의 소중한 집중 시간을 방해할 수 있다는 점을 기억하자.",
+          "조용히 생각해야 할 때와 자유롭게 발표해야 할 때를 구분하면 교실 전체가 편안하게 배울 수 있는 분위기가 만들어진다.",
+          "친구가 발표할 때에는 말하는 사람을 바라보며 끝까지 경청해야 한다. 다른 사람의 의견 속에서 내가 미처 생각하지 못한 좋은 아이디어를 발견할 수 있다.",
+          "준비물을 미리 챙기고 책상 위를 정돈해 두면 수업 흐름이 끊기지 않는다. 작은 준비 습관이 수업에 온전히 몰입하는 힘을 길러 준다.",
+          "모든 활동이 늘 쉽거나 재미있는 것은 아니다. 그래도 맡은 과제를 끝까지 해 보는 경험은 스스로에 대한 믿음과 성취감을 키워 준다.",
+          "수업 중에는 지금 다루고 있는 주제와 관련 없는 물건을 만지거나 딴짓을 하지 않도록 스스로 마음을 조절하는 연습이 필요하다."
+        ],
+        outros: [
+          "수업이 끝난 뒤에는 오늘 새롭게 알게 된 점을 한 가지 떠올려 보자. 배운 내용을 내 말로 정리해 보면 기억에 훨씬 오래 남는다.",
+          "오늘의 작은 노력이 차곡차곡 쌓이면 더 나은 내일을 만들 수 있다. 매 시간 성실하게 배우는 태도로 나만의 멋진 성장을 이루어 가자.",
+          "배움을 소중히 여기는 학생은 스스로 성장할 줄 아는 사람이다. 내일 수업에서도 바른 자세와 열린 마음으로 배움의 즐거움을 느껴 보자."
+        ]
+      },
+      "기본 예절과 바른 언어 사용": {
+        intros: [
+          "예절은 다른 사람을 소중하게 생각하는 마음을 행동과 말로 나타내는 것이다. 일상 속 작은 예절이 모이면 서로 믿고 편안하게 지낼 수 있다.",
+          "우리가 매일 사용하는 말에는 사람의 마음을 따뜻하게 감싸 주는 힘도 있고, 반대로 깊은 상처를 남기는 힘도 있다. 바른 언어 습관은 인격의 거울이다.",
+          "학교와 가정, 공공장소에서 기본 예절을 지키는 일은 성숙한 공동체 구성원이 되는 첫걸음이다. 언제 어디서나 상대방을 존중하는 태도를 실천하자.",
+          "고운 말과 바른 행동은 특별한 날에만 필요한 것이 아니다. 매일 만나는 가족과 친구, 선생님께 정중한 태도로 대하는 습관이 중요하다."
+        ],
+        bodies: [
+          "다른 사람이 말할 때에는 중간에 끼어들지 않고 끝까지 귀 기울여 듣는다. 부탁할 때에는 공손하게 말하고 도움을 받았을 때에는 고마움을 표현하자.",
+          "장난으로 던진 놀림이나 별명도 듣는 사람에게는 큰 상처가 될 수 있다. 상대방의 기분을 먼저 헤아리며 상처 주는 말을 하지 않도록 조심해야 한다.",
+          "짜증이 나거나 화가 날 때일수록 거친 말이나 욕설 대신 내 감정과 이유를 차분하게 설명하는 연습이 필요하다.",
+          "복도나 계단, 도서관 같은 공공장소에서는 다른 사람에게 방해가 되지 않도록 목소리의 크기를 알맞게 조절해야 한다.",
+          "상대방의 이름을 바르게 부르고 존중하는 태도로 대화하면 서로에 대한 신뢰가 깊어지고 갈등도 자연스럽게 줄어든다.",
+          "실수로 다른 사람에게 불편을 주었을 때에는 변명하거나 숨기려 하지 말고 진심을 담아 먼저 사과하는 용기를 내야 한다.",
+          "유행어나 줄임말을 무분별하게 쓰기보다 상황에 어울리는 정확하고 품위 있는 우리말을 사용하는 습관을 기르자."
+        ],
+        outros: [
+          "내가 건넨 따뜻한 말 한마디가 누군가의 하루를 환하게 밝힐 수 있다. 오늘부터 고운 말과 바른 예절을 먼저 실천하는 사람이 되자.",
+          "작은 예절을 꾸준히 실천하면 우리 교실은 누구나 머물고 싶은 따뜻하고 존중받는 공간으로 변화할 것이다.",
+          "바른 언어와 예의 바른 행동은 나 자신을 더욱 빛나게 만든다. 스스로 자랑스러울 수 있는 말과 행동을 매일 선택하자."
+        ]
+      },
+      "반갑게 인사하기와 밝은 인사성": {
+        intros: [
+          "인사는 사람과 사람 사이의 마음의 문을 여는 가장 따뜻하고 반가운 첫마디이다. 밝은 인사는 건네는 사람과 받는 사람 모두를 기분 좋게 만든다.",
+          "아침에 교실 문을 열며 나누는 반가운 인사는 하루의 학교생활을 활기차게 시작하게 해 준다. 먼저 인사하는 습관은 좋은 관계의 출발점이다.",
+          "인사성은 다른 사람을 반기고 존중한다는 마음을 표현하는 가장 쉬운 실천이다. 눈을 맞추며 건네는 인사 한마디에 따뜻한 배려가 담긴다.",
+          "누군가 나에게 먼저 웃으며 인사해 주었을 때의 기분 좋은 기억을 떠올려 보자. 나 역시 주변 사람들에게 그런 기쁨을 선물할 수 있다."
+        ],
+        bodies: [
+          "등교할 때 교문에서 만나는 선생님과 배움터 지킴이 어르신, 교실에서 마주치는 친구들에게 먼저 밝은 목소리로 인사를 건네 보자.",
+          "인사를 할 때에는 고개만 까딱하기보다 상대방의 눈을 바라보며 공손하고 또렷한 목소리로 인사하는 것이 더욱 정중하다.",
+          "도움을 받았을 때에는 '고맙습니다', 실수했을 때에는 '미안합니다', 하교할 때에는 '안녕히 계세요'라고 상황에 맞는 인사를 빼먹지 말자.",
+          "복도에서 다른 반 선생님이나 손님을 만났을 때에도 수줍어하거나 피하지 않고 자연스럽게 목례하며 인사하는 태도가 보기 좋다.",
+          "친구가 먼저 인사해 주었을 때 무표정하게 지나치지 않고 반갑게 맞인사를 건네면 서로의 마음이 한층 더 가까워진다.",
+          "아침 인사뿐 아니라 수업을 시작하고 마칠 때, 급식을 받을 때에도 감사하는 마음을 담아 바르게 인사하는 습관을 기르자.",
+          "기분이 조금 가라앉은 날에도 먼저 밝게 인사를 건네 보면 신기하게도 내 마음까지 한결 가볍고 긍정적으로 바뀌는 것을 느낄 수 있다."
+        ],
+        outros: [
+          "밝은 인사성이 살아 있는 교실은 웃음과 따뜻함이 넘친다. 오늘 만나는 모든 사람에게 내가 먼저 반갑게 인사를 건네 보자.",
+          "인사는 돈이 들지 않으면서도 가장 큰 가치를 나누는 선물이다. 매일의 반가운 인사로 활기찬 학교생활을 만들어 가자.",
+          "작은 인사 한마디가 서로를 이어 주는 든든한 다리가 된다. 언제 어디서나 먼저 웃으며 인사하는 멋진 어린이가 되자."
+        ]
+      },
+      "친구 관계와 서로 존중하기": {
+        intros: [
+          "친구는 학교생활을 함께하며 기쁨과 고민을 나누는 소중한 존재이다. 서로를 존중하는 마음이 있을 때 건강한 우정이 자라난다.",
+          "우리는 저마다 다른 성격과 생각, 취향을 가지고 있다. 서로 다른 점을 틀린 것이 아니라 각자의 개성으로 인정할 때 진정한 친구가 될 수 있다.",
+          "좋은 친구 관계는 저절로 만들어지지 않는다. 상대방의 마음을 헤아리고 약속을 지키며 진심으로 대하는 노력이 필요하다.",
+          "교실 속 모든 친구는 저마다 소중한 꿈과 감정을 가진 한 사람이다. 누구에게나 예의 바르게 대하는 태도가 우정의 기본이다."
+        ],
+        bodies: [
+          "친구가 이야기할 때에는 표정과 말에 귀를 기울이고, 나와 생각이 다르더라도 비웃거나 무시하지 않고 차분하게 들어 주어야 한다.",
+          "모두와 꼭 똑같이 친할 수는 없지만, 반의 모든 친구를 차별하지 않고 공평하고 예의 바르게 대하는 태도가 중요하다.",
+          "친구 사이에 의견 충돌이나 오해가 생겼을 때에는 화를 내거나 소문을 퍼뜨리기보다 당사자와 솔직하고 차분하게 대화해야 한다.",
+          "친구의 장점과 잘하는 점을 발견하면 진심으로 칭찬해 주자. 따뜻한 격려 한마디가 친구에게 큰 용기와 자신감을 준다.",
+          "친구가 싫다고 표현한 장난이나 별명은 즉시 멈추어야 한다. 내가 재미있다고 해서 상대방도 즐거운 것은 아니기 때문이다.",
+          "함께 정한 놀이 규칙이나 약속을 지키고, 실수했을 때에는 솔직하게 사과할 줄 아는 태도가 친구 사이의 믿음을 단단하게 만든다.",
+          "어려움을 겪거나 혼자 있는 친구가 보이면 먼저 다가가 따뜻한 말을 건네고 함께 어울릴 수 있도록 마음을 열어 보자."
+        ],
+        outros: [
+          "나의 말과 행동은 친구의 마음에 오래도록 기억된다. 서로를 아끼고 존중하며 함께 웃을 수 있는 행복한 교실을 만들어 가자.",
+          "좋은 친구를 얻는 가장 확실한 방법은 내가 먼저 좋은 친구가 되어 주는 것이다. 오늘 친구에게 따뜻한 배려를 실천해 보자.",
+          "서로 다른 우리가 모여 더욱 풍성한 교실이 된다. 다름을 존중하고 마음을 나누는 멋진 우정을 가꾸어 나가자."
+        ]
+      },
+      "배려와 다른 사람의 입장 생각하기": {
+        intros: [
+          "배려란 다른 사람의 입장에서 먼저 생각하고, 상대방에게 꼭 필요한 도움을 기꺼이 실천하는 따뜻한 마음이다.",
+          "우리가 함께 살아가는 교실에서는 나만의 편리함보다 서로를 아끼는 배려가 모일 때 모두가 행복해질 수 있다.",
+          "내 행동이 주변 사람에게 어떤 기분과 영향을 줄지 한 번 더 멈추어 생각해 보는 습관이 성숙한 배려의 시작이다.",
+          "배려는 거창하고 어려운 일이 아니다. 일상 속에서 친구의 표정을 살피고 작은 친절을 베푸는 행동에서부터 시작된다."
+        ],
+        bodies: [
+          "함께 사용하는 학용품이나 도서는 다음 사람을 위해 깨끗이 쓰고 제자리에 돌려놓는 세심한 배려가 필요하다.",
+          "몸이 불편하거나 준비물을 챙기지 못해 당황하는 친구가 있다면 놀리지 않고 내가 도울 수 있는 방법을 먼저 찾아보자.",
+          "복도나 출입문을 지날 때 뒤에 오는 사람을 위해 문을 잠시 잡아 주거나, 좁은 길에서 서로 양보하는 모습은 주변을 훈훈하게 한다.",
+          "배려할 때에는 내가 해 주고 싶은 것만 생각하기보다 상대방이 진짜로 원하는 것이 무엇인지 먼저 물어보고 존중해야 한다.",
+          "도움을 주고받는 일은 누구에게나 자연스럽고 고마운 경험이다. 도움을 받았을 때에는 진심으로 감사 인사를 전하자.",
+          "실수한 친구를 다그치기보다 '괜찮아, 다시 해 보자'라고 다독여 주는 한마디가 상대방의 마음을 크게 위로해 준다.",
+          "수업 시간이나 쉬는 시간에 나의 큰 목소리나 과격한 행동이 주변 친구를 놀라게 하지 않는지 늘 살피는 습관을 기르자."
+        ],
+        outros: [
+          "작은 친절과 배려는 교실의 공기를 따뜻하게 바꾸는 마법과 같다. 오늘 내가 실천할 수 있는 작은 배려 한 가지를 떠올려 보자.",
+          "서로의 마음과 상황을 살피는 교실에서는 누구도 소외되지 않는다. 배려하는 마음으로 모두가 존중받는 하루를 만들어 가자.",
+          "남을 배려하는 행동은 결국 나 자신의 마음도 풍요롭고 따뜻하게 채워 준다. 매일 조금씩 더 배려하는 사람으로 성장하자."
+        ]
+      },
+      "따돌림 없는 따뜻한 교실 만들기": {
+        intros: [
+          "우리 교실은 모든 학생이 안전하고 편안하게 머물 수 있는 따뜻한 울타리가 되어야 한다. 누구도 혼자 남겨지거나 상처받지 않을 권리가 있다.",
+          "따돌림은 한 사람의 마음에 지우기 어려운 깊은 아픔을 남긴다. 서로를 소중히 여기고 지켜 주는 교실 문화를 함께 만들어야 한다.",
+          "모두가 존중받는 교실은 저절로 오지 않는다. 작은 차별과 외면을 지나치지 않고 함께 손을 내미는 용기가 있을 때 완성된다.",
+          "우리는 모두 똑같이 존중받아야 할 소중한 존재이다. 겉모습이나 성격, 능력의 차이로 누군가를 평가하거나 배제해서는 안 된다."
+        ],
+        bodies: [
+          "모둠을 정하거나 놀이를 할 때 특정한 친구를 일부러 빼놓거나 눈치를 주지 않고 누구나 즐겁게 어울릴 수 있도록 배려하자.",
+          "친구에 대한 확인되지 않은 소문을 퍼뜨리거나 뒤에서 험담하는 행동은 보이지 않는 폭력이 될 수 있으므로 절대 하지 말아야 한다.",
+          "만약 누군가 부당한 놀림이나 따돌림을 당하는 모습을 본다면 모른 척 방관하지 않고 멈추라고 말하거나 선생님께 즉시 알려야 한다.",
+          "혼자 앉아 있거나 어울리기 어려워하는 친구가 보이면 먼저 다가가 '같이 하자'라고 따뜻한 말을 건네는 작은 용기를 내 보자.",
+          "장난이라는 핑계로 친구의 물건을 숨기거나 난처하게 만드는 행동은 상대방에게 큰 두려움과 외로움을 준다는 사실을 명심하자.",
+          "온라인 채팅방이나 메신저에서도 특정 친구를 소외시키거나 상처 주는 글을 올리지 않도록 디지털 예절을 철저히 지켜야 한다.",
+          "서로의 다름을 이해하고 각자의 장점을 인정해 줄 때, 우리 반은 누구에게나 든든하고 믿음직한 친구들의 공간이 된다."
+        ],
+        outros: [
+          "한 사람의 따뜻한 관심과 용기가 누군가에게는 세상을 살아가는 큰 힘이 된다. 따돌림 없는 행복한 교실을 우리 손으로 지켜 나가자.",
+          "모두가 웃을 수 있을 때 비로소 진짜 즐거운 교실이 된다. 오늘 내 주변에 외로워하는 친구는 없는지 따뜻하게 살펴보자.",
+          "서로를 지켜 주는 든든한 친구가 되어 줄 때 우리 반의 우정은 더욱 빛난다. 함께 웃고 함께 성장하는 따뜻한 교실을 만들자."
+        ]
+      },
+      "협동과 모둠 활동 참여하기": {
+        intros: [
+          "협동은 여러 사람이 공통의 목표를 이루기 위해 서로의 생각과 힘을 하나로 모으는 소중한 가치이다.",
+          "혼자서 해결하기 어려운 일도 친구들과 머리를 맞대고 역할을 나누면 훨씬 창의적이고 멋진 결과를 만들어 낼 수 있다.",
+          "모둠 활동은 단순히 결과물을 완성하는 시간이 아니라, 서로 다른 의견을 조율하고 함께 어울리는 법을 배우는 과정이다.",
+          "백지장도 맞들면 낫다는 속담처럼, 서로 믿고 협력할 때 우리는 혼자일 때보다 훨씬 더 큰 힘을 발휘할 수 있다."
+        ],
+        bodies: [
+          "모둠 활동을 시작하기 전에는 해결해야 할 과제를 함께 확인하고, 모든 친구가 고르게 참여할 수 있도록 역할을 공정하게 나누자.",
+          "내 생각만 옳다고 고집하기보다 친구의 의견에도 좋은 점이 있는지 귀 기울여 듣고 서로의 아이디어를 발전시켜 보자.",
+          "내가 맡은 역할이 작아 보여도 전체 모둠 활동의 완성도를 높이는 꼭 필요한 부분임을 기억하고 끝까지 책임감 있게 수행하자.",
+          "활동 도중 어려움에 부딪히거나 실수가 생기더라도 특정 친구를 탓하지 않고 함께 해결 방법을 찾는 태도가 진정한 협동이다.",
+          "자신의 역할을 먼저 마친 뒤에는 진행이 늦어지거나 도움이 필요한 모둠원이 없는지 살피며 기꺼이 일손을 보태 주자.",
+          "의견이 엇갈릴 때에는 큰 소리로 다투기보다 각자의 이유를 차분히 설명하고 다수결이나 타협을 통해 지혜롭게 결정해야 한다.",
+          "활동을 마친 뒤에는 완성된 결과뿐 아니라 서로 얼마나 배려하고 협력했는지 함께 돌아보며 칭찬하는 시간을 가져 보자."
+        ],
+        outros: [
+          "함께 힘을 모아 이루어 낸 성취는 혼자 얻은 기쁨보다 훨씬 크고 값지다. 협동의 즐거움을 아는 멋진 모둠원이 되자.",
+          "서로의 장점을 살리고 부족한 부분을 채워 줄 때 우리 모둠은 최고의 팀이 된다. 다음 활동에서도 열린 마음으로 협력해 보자.",
+          "협동하는 습관은 앞으로 우리가 살아갈 사회에서도 가장 중요한 힘이다. 오늘 모둠 활동에서 배려와 책임을 먼저 실천하자."
+        ]
+      },
+      "급식 예절과 감사하는 마음 갖기": {
+        intros: [
+          "매일 점심시간에 먹는 따뜻한 급식에는 농부 아저씨의 땀방울과 조리사님들의 정성이 가득 담겨 있다.",
+          "급식 시간은 맛있는 음식을 나누며 건강을 키우는 동시에, 질서와 감사하는 마음을 배우는 소중한 교육의 시간이다.",
+          "음식을 소중히 여기고 바른 태도로 식사하는 습관은 건강한 몸과 바른 인성을 함께 길러 준다.",
+          "우리 식탁에 음식이 올라오기까지 수많은 사람들의 수고가 있었음을 기억하며 감사하는 마음으로 식사에 참여하자."
+        ],
+        bodies: [
+          "급식실로 이동할 때에는 복도에서 뛰지 않고 차례를 지켜 조용히 걸어가며, 배식 순서를 기다릴 때에도 질서를 잘 지키자.",
+          "배식을 받을 때에는 음식을 준비해 주신 조리사님과 배식 도우미 친구에게 눈을 맞추며 밝게 감사 인사를 건네자.",
+          "편식하지 않고 골고루 먹으려 노력하며, 내가 먹을 수 있는 만큼만 알맞게 받아 음식을 남기지 않는 습관을 기르자.",
+          "식사 중에는 입안에 음식을 넣고 말하거나 큰 소리로 떠들지 않고, 숟가락과 젓가락을 바르게 사용하여 단정하게 식사한다.",
+          "음식 투정을 하거나 반찬을 뒤적거리는 행동은 음식을 만든 분들과 함께 식사하는 친구들에 대한 예의가 아니므로 삼가야 한다.",
+          "식사를 마친 뒤에는 흘린 음식물이 없는지 자리를 살피고, 식판과 수저를 정해진 곳에 가지런히 정리하여 반납하자.",
+          "잔반을 줄이는 작은 실천은 식량 자원을 아끼고 지구의 환경을 보호하는 데에도 큰 도움이 된다는 사실을 기억하자."
+        ],
+        outros: [
+          "감사하는 마음으로 먹는 한 끼의 식사는 우리 몸과 마음을 더욱 튼튼하게 자라게 한다. 오늘도 바른 급식 예절을 실천하자.",
+          "질서 있고 예의 바른 급식 시간은 우리 모두의 배려로 만들어진다. 음식을 만들어 주신 분들께 고마움을 표현하는 하루가 되자.",
+          "음식을 아끼고 감사할 줄 아는 사람은 삶의 작은 행복도 소중히 여길 줄 안다. 매일의 식사 시간을 감사함으로 채워 보자."
+        ]
+      },
+      "교실 정리정돈과 공동체 책임": {
+        intros: [
+          "교실은 우리 모두가 하루 중 가장 많은 시간을 함께 보내며 배우고 생활하는 공동의 공간이다.",
+          "깨끗하고 정돈된 교실은 학습에 집중하도록 도와줄 뿐 아니라, 우리 모두의 안전과 건강을 지켜 주는 기본이 된다.",
+          "내가 머문 자리를 스스로 정돈하는 습관은 공동체에 대한 책임감을 기르고 다른 사람을 배려하는 바른 태도이다.",
+          "정리정돈은 누군가 대신 해 주는 일이 아니라 교실을 사용하는 우리 모두가 함께 나누어야 할 소중한 약속이다."
+        ],
+        bodies: [
+          "내가 사용한 교과서와 학용품, 미술 도구는 활동이 끝난 즉시 제자리에 돌려놓아 다음 사람도 편리하게 쓸 수 있도록 하자.",
+          "책상 서랍과 사물함 속을 수시로 정돈하면 필요한 물건을 찾느라 시간을 낭비하지 않고 깔끔하게 생활할 수 있다.",
+          "바닥에 떨어진 휴지나 연필 부스러기를 발견하면 '내 것이 아니니까' 하고 지나치지 않고 먼저 줍는 성숙한 태도를 기르자.",
+          "학급 문고의 책이나 함께 사용하는 놀이 교구는 내 물건처럼 아껴 다루고, 사용한 뒤에는 원래 칸에 바르게 꽂아 두어야 한다.",
+          "청소 시간에는 맡은 구역을 성실히 쓸고 닦으며, 다른 친구가 열심히 일할 때 장난치거나 방해하지 않고 힘을 보태자.",
+          "하교하기 전에는 의자를 책상 안으로 바르게 밀어 넣고, 내 자리 주변에 떨어진 물건이 없는지 한 번 더 확인하는 습관을 들이자.",
+          "물건을 종류별로 나누어 정해진 위치에 보관하는 습관을 기르면 집과 학교 어디서든 스스로 삶을 정돈하는 힘이 자란다."
+        ],
+        outros: [
+          "작은 정리 습관이 모여 쾌적하고 기분 좋은 교실을 만든다. 오늘 하교 전 내 자리부터 반짝반짝 정돈해 보자.",
+          "함께 쓰는 공간을 아끼고 가꾸는 마음은 성숙한 민주시민의 첫걸음이다. 우리 교실을 가장 아름답고 깨끗한 공간으로 지켜 나가자.",
+          "정돈된 환경은 맑고 차분한 생각을 길러 준다. 스스로 정리하고 책임지는 멋진 습관을 매일 실천하자."
+        ]
+      },
+      "디지털 기기 사용과 온라인 예절": {
+        intros: [
+          "스마트폰과 태블릿, 컴퓨터는 유용한 정보를 찾고 생각을 나누는 데 큰 도움을 주는 편리한 도구이다.",
+          "디지털 세상에서도 화면 너머에는 나와 똑같은 감정과 마음을 가진 사람이 살아가고 있다는 사실을 잊지 말아야 한다.",
+          "기기를 지혜롭게 조절하여 사용하고 온라인 예절을 지키는 일은 오늘날 어린이에게 꼭 필요한 중요한 약속이다.",
+          "편리한 디지털 기기의 주인이 되려면 기기에 끌려다니지 않고 스스로 시간과 규칙을 지키는 절제력이 필요하다."
+        ],
+        bodies: [
+          "온라인 대화방이나 댓글에서는 얼굴이 보이지 않더라도 상대방을 존중하는 고운 말을 사용하고, 상처 주는 비난을 하지 말아야 한다.",
+          "친구와 선생님의 사진이나 영상, 개인정보를 본인의 허락 없이 촬영하거나 인터넷에 올리는 행동은 절대 해서는 안 된다.",
+          "인터넷에서 본 내용이 모두 사실은 아니다. 출처가 분명한지 확인하고, 확인되지 않은 소문을 함부로 퍼뜨리지 않도록 조심하자.",
+          "학교에서 학습용 태블릿이나 스마트 기기를 사용할 때에는 수업 목적에 맞게 활용하고, 게임이나 관련 없는 영상을 보지 않는다.",
+          "다른 사람이 만든 글이나 그림, 영상을 이용할 때에는 저작권을 존중하고 출처를 밝히는 바른 태도를 갖추어야 한다.",
+          "가정에서도 부모님과 함께 정한 하루 사용 시간을 지키고, 잠자리에 들기 전에는 기기를 내려놓아 충분한 휴식을 취하자.",
+          "만약 온라인에서 불쾌하거나 위험한 상황을 겪게 되면 혼자 고민하지 말고 즉시 부모님이나 선생님께 알리고 도움을 청하자."
+        ],
+        outros: [
+          "바른 디지털 예절은 나와 다른 사람을 모두 안전하게 지켜 주는 든든한 보호막이다. 건전하고 지혜로운 디지털 생활을 실천하자.",
+          "화면 속 세상보다 더 소중한 것은 내 곁에 있는 친구들과의 따뜻한 눈맞춤이다. 기기를 내려놓고 주변과 소통하는 시간도 아끼자.",
+          "스스로 사용 시간을 조절하고 예절을 지킬 줄 아는 어린이가 진정한 디지털 시대의 주인공이다. 오늘부터 바른 약속을 실천하자."
+        ]
+      },
+      "안전한 학교생활과 질서 지키기": {
+        intros: [
+          "안전은 즐겁고 행복한 학교생활을 이어 가기 위해 무엇보다 먼저 지켜야 할 가장 중요한 약속이다.",
+          "학교에서 일어나는 크고 작은 사고는 대부분 잠깐의 부주의나 장난에서 시작된다. 늘 주변을 살피는 습관이 필요하다.",
+          "질서를 지키는 일은 우리 모두를 위험으로부터 보호하고 평화로운 학교를 만드는 가장 확실한 방법이다.",
+          "안전은 누군가 대신 지켜 주는 것이 아니라 나 스스로 안전 수칙을 실천할 때 비로소 완성된다."
+        ],
+        bodies: [
+          "복도와 계단에서는 절대 뛰지 않고 오른쪽으로 차분히 걸으며, 계단을 오르내릴 때에는 난간에 기대거나 한 번에 여러 칸씩 뛰지 말자.",
+          "교실 출입문을 열거나 닫을 때에는 문 뒤에 친구가 서 있지 않은지 확인하고, 창문 밖으로 몸을 내미는 위험한 행동을 삼가자.",
+          "가위나 칼, 뾰족한 학용품을 사용할 때에는 장난치지 않고 안전하게 다루며, 건넬 때에는 손잡이 쪽이 상대방을 향하게 하자.",
+          "운동장에서 놀이할 때에는 그네나 미끄럼틀 등 놀이기구의 안전 수칙을 지키고, 친구를 뒤에서 밀거나 잡아당기지 말아야 한다.",
+          "비가 오거나 눈이 내려 바닥이 미끄러운 날에는 평소보다 발걸음을 천천히 옮기고 주머니에 손을 넣지 않고 걸어야 한다.",
+          "위험한 시설물이나 깨진 유리, 쓰러진 물건을 발견하면 직접 만지지 말고 즉시 가까운 선생님께 알려 조치를 받도록 하자.",
+          "등하교할 때에는 횡단보도 신호를 반드시 지키고, 스마트폰을 보며 걷지 않고 좌우를 살피며 안전하게 보행하자."
+        ],
+        outros: [
+          "잠깐의 서두름을 멈추고 질서를 지키는 마음이 나와 친구의 소중한 생명을 지킨다. 오늘도 안전한 하루를 만들어 가자.",
+          "안전 수칙을 아는 것에서 그치지 않고 몸에 익혀 실천할 때 진짜 안전이 이루어진다. 늘 침착하고 조심스럽게 행동하자.",
+          "모두가 안전할 때 학교는 가장 즐거운 배움터가 된다. 서로의 안전을 살피며 질서를 지키는 멋진 어린이가 되자."
+        ]
+      },
+      "책임감과 스스로 약속 지키기": {
+        intros: [
+          "책임감은 내가 맡은 일과 내가 선택한 행동을 소중하게 여기고 끝까지 성실히 해내려는 마음가짐이다.",
+          "작은 약속이라도 소중히 여기고 지키는 사람은 친구와 선생님, 가족에게 깊은 믿음을 주는 사람이 된다.",
+          "스스로 해야 할 일을 미루지 않고 해내는 습관은 나 자신을 단단하게 성장시키고 큰 자신감을 선물한다.",
+          "책임감 있는 태도는 어른이 되어서도 사회에서 신뢰받는 사람이 되기 위해 꼭 길러야 할 소중한 덕목이다."
+        ],
+        bodies: [
+          "학급에서 맡은 1인 1역이나 청소 구역, 모둠의 역할은 누가 보지 않더라도 정성을 다해 끝까지 완수하자.",
+          "매일 알림장을 꼼꼼히 확인하여 숙제와 준비물을 스스로 챙기는 습관을 기르면 학교생활에 여유와 자신감이 생긴다.",
+          "약속을 지키기 어려운 상황이 생겼을 때에는 모른 척하거나 피하지 말고 미리 사정을 알리고 해결 방법을 찾아야 한다.",
+          "실수하거나 잘못을 했을 때에는 다른 사람 탓으로 돌리지 않고 자신의 행동을 솔직히 인정하며 바로잡으려 노력하자.",
+          "해야 할 일이 많거나 어렵게 느껴질 때에는 한꺼번에 하려다 포기하지 말고 작은 단계로 나누어 하나씩 차근차근 실천해 보자.",
+          "스스로 세운 생활 계획이나 독서 목표를 꾸준히 실천하며 어제보다 조금 더 나아진 나의 모습을 만들어 가자.",
+          "내가 한 말과 선택에는 반드시 결과가 따른다는 점을 기억하고, 행동하기 전에 한 번 더 신중하게 생각하는 습관을 들이자."
+        ],
+        outros: [
+          "작은 약속부터 성실히 지키는 경험이 쌓여 어떤 일도 해낼 수 있는 큰 믿음이 된다. 오늘 맡은 일을 끝까지 책임져 보자.",
+          "책임감은 나 자신을 가장 믿음직스럽고 멋진 사람으로 성장시켜 준다. 스스로에게 떳떳한 하루를 만들어 가자.",
+          "맡은 일에 최선을 다하는 모습은 그 자체로 아름답다. 약속을 소중히 여기며 성실하게 실천하는 어린이가 되자."
+        ]
+      },
+      "성실하게 작품 완성하기와 감상 태도": {
+        intros: [
+          "미술과 만들기 활동은 내 안의 생각과 느낌을 색과 형태로 표현하며 창의성을 키우는 즐거운 배움의 시간이다.",
+          "작품을 만드는 과정에서는 결과의 화려함보다도 끝까지 정성을 기울이며 성실하게 참여하는 태도가 더욱 값지다.",
+          "서로의 작품을 존중하고 따뜻한 시선으로 감상할 때 우리는 다양한 표현의 아름다움을 발견할 수 있다.",
+          "같은 주제를 가지고 표현해도 저마다 다른 색깔과 이야기가 담긴 작품이 탄생한다. 나만의 시선을 소중히 가꾸어 보자."
+        ],
+        bodies: [
+          "작품을 시작하기 전에는 무엇을 어떻게 표현할지 충분히 관찰하고 구상하며, 대충 빨리 끝내려 하지 말고 정성을 들이자.",
+          "활동 도중 예상과 다르게 그려지거나 실수가 생기더라도 쉽게 구기거나 포기하지 말고 새로운 표현으로 살려 보려 노력하자.",
+          "물감이나 색연필, 풀 등 미술 재료를 아껴 쓰고, 사용한 도구는 깨끗이 씻어 제자리에 정리하는 것도 작품 활동의 중요한 과정이다.",
+          "친구가 열심히 만들고 있는 작품을 허락 없이 만지거나 평가하지 않고, 각자의 표현 방식을 존중하며 조용히 응원해 주자.",
+          "완성된 작품을 감상할 때에는 겉모습만 보고 단순하게 판단하기보다 만든 사람의 노력과 담긴 이야기를 먼저 살펴보자.",
+          "감상 소감을 나눌 때에는 '색의 어울림이 참 따뜻해', '꼼꼼하게 표현한 정성이 느껴져'처럼 구체적이고 따뜻한 말로 칭찬하자.",
+          "작품 활동을 마친 뒤에는 책상과 주변에 묻은 물감이나 종이 조각을 깨끗하게 정리하여 쾌적한 교실 환경을 유지하자."
+        ],
+        outros: [
+          "정성을 다해 완성한 작품에는 나만의 소중한 시간과 마음이 담겨 있다. 끝까지 성실하게 표현하는 즐거움을 느껴 보자.",
+          "서로의 다름을 인정하고 아름다움을 발견하는 감상 태도는 우리의 마음을 더욱 풍요롭게 만든다. 오늘도 정성껏 작품을 완성해 보자.",
+          "작품을 아끼고 친구의 표현을 존중하는 태도가 멋진 예술가의 첫걸음이다. 성실한 참여로 나만의 멋진 작품을 만들어 가자."
+        ]
+      },
+      "다 하고 난 뒤에도 수업 시간 존중하기": {
+        intros: [
+          "수업 시간은 활동의 시작부터 마치는 종이 울릴 때까지 우리 모두가 함께 배움을 이어 가는 소중한 약속의 시간이다.",
+          "사람마다 문제를 풀고 과제를 완성하는 속도는 저마다 다르다. 일찍 마친 친구의 배려가 있을 때 모두가 끝까지 집중할 수 있다.",
+          "내가 맡은 활동을 먼저 끝냈을 때의 태도는 그 사람의 성숙함과 공동체를 배려하는 마음을 가장 잘 보여 준다.",
+          "수업 시간이 아직 끝나지 않았다면 내 활동이 마무리되었더라도 교실 전체의 배움 분위기를 함께 지켜 주어야 한다."
+        ],
+        bodies: [
+          "활동을 먼저 마쳤다고 해서 큰 소리로 '다 했어요!'라고 외치거나 자리에서 일어나 돌아다니며 친구의 집중을 방해하지 말자.",
+          "과제를 일찍 끝냈다면 혹시 빠뜨린 부분은 없는지, 글씨나 풀이를 더 바르게 다듬을 곳은 없는지 차분히 다시 살펴보자.",
+          "검토까지 마친 뒤에는 책을 읽거나 필사를 하는 등 조용히 할 수 있는 유익한 활동을 하며 다른 친구들을 기다려 주자.",
+          "아직 과제를 해결하고 있는 친구 옆에서 재촉하거나 정답을 미리 말해 주는 행동은 친구가 스스로 생각할 기회를 빼앗는 일이다.",
+          "만약 모둠 활동에서 친구가 어려움을 겪고 있다면, 대신 해 주기보다 친절하게 힌트를 주며 스스로 해낼 수 있도록 도와주자.",
+          "수업 종료 종이 울릴 때까지 바른 자세를 유지하며 선생님의 마무리 말씀을 경청하는 태도가 배움을 아름답게 완성한다.",
+          "일찍 마친 시간을 허투루 보내지 않고 스스로 생각을 깊게 다지는 시간으로 활용하면 배움의 깊이가 한층 더 자라난다."
+        ],
+        outros: [
+          "마지막 한 친구가 배움을 마칠 때까지 조용히 기다려 주는 배려가 우리 교실을 더욱 품격 있게 만든다.",
+          "다 하고 난 뒤의 차분한 태도는 나 자신을 성장시키고 친구를 존중하는 멋진 습관이다. 수업의 끝까지 바른 태도를 지켜 보자.",
+          "서로의 속도를 존중하고 끝까지 함께하는 교실에서 진정한 배움이 일어난다. 오늘도 수업 시간 전체를 소중히 가꾸어 가자."
+        ]
+      }
+    };
+
+    let copyReady = false;
+    let copyGenCount = 0;
+    let lastGeneratedCopyText = '';
+
+    function setCopyMode(mode) {
+      const isAuto = mode === 'auto';
+      document.getElementById('copyDirectBtn').classList.toggle('active', !isAuto);
+      document.getElementById('copyAutoBtn').classList.toggle('active', isAuto);
+      document.getElementById('copyDirectPanel').classList.toggle('hidden', isAuto);
+      document.getElementById('copyAutoPanel').classList.toggle('hidden', !isAuto);
+    }
+
+    function toggleCopyManual() {
+      const box = document.getElementById('copyManualBox');
+      const btn = document.getElementById('copyManualToggle');
+      const willShow = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !willShow);
+      btn.textContent = willShow ? '기타 옵션 ▴ (수동 설정 닫기)' : '기타 옵션 ▾ (원문 줄 수·한 줄당 칸 수 직접 설정)';
+    }
+
+    function updateCopyCharCount() {
+      const val = document.getElementById('copySourceText').value;
+      const n = Array.from(val).filter(ch => ch !== '\n' && ch !== '\r').length;
+      document.getElementById('copyCharCount').textContent = `${n.toLocaleString()}자 (공백 포함)`;
+    }
+
+    function formatTeacherRequestSentence(req) {
+      const clean = req.replace(/[.!?。]+$/g, '').trim();
+      if (!clean) return '';
+      if (clean.endsWith('기')) {
+        return `특히 이번 활동에서 우리가 꼭 지켜야 할 약속은 ${clean}이다. 서로를 아끼고 존중하는 마음으로 이 약속을 생활 속에서 꾸준히 실천해 보자.`;
+      }
+      if (clean.endsWith('다') || clean.endsWith('요') || clean.endsWith('자')) {
+        return `특히 이번 시간에는 다음 약속을 마음에 새기자. ${clean}. 이 약속이 필요한 까닭을 생각하며 바르게 행동하자.`;
+      }
+      return `특히 이번 활동에서는 ${clean}에 대해 깊이 생각하며, 학교생활 속에서 작은 행동으로 성실히 실천하도록 하자.`;
+    }
+
+    function generatePresetCopybook(isRegenerate = false) {
+      const topic = document.getElementById('copyTopic').value;
+      const req = document.getElementById('copyTeacherReq').value.trim();
+      const wanted = Number(document.getElementById('copyLength').value);
+      const pool = COPYBOOK_DB[topic] || COPYBOOK_DB["수업 태도와 배움의 자세"];
+
+      let resultText = '';
+      let attempts = 0;
+
+      do {
+        attempts++;
+        const shuffledIntros = shuffleArray(pool.intros);
+        const shuffledBodies = shuffleArray(pool.bodies);
+        const shuffledOutros = shuffleArray(pool.outros);
+
+        const selected = [];
+        selected.push(shuffledIntros[0]);
+
+        const reqSentence = formatTeacherRequestSentence(req);
+        if (reqSentence && wanted >= 2) {
+          selected.push(reqSentence);
+        }
+
+        const needBodies = Math.max(0, wanted - selected.length - 1);
+        for (let i = 0; i < needBodies; i++) {
+          selected.push(shuffledBodies[i % shuffledBodies.length]);
+        }
+
+        if (selected.length < wanted) {
+          selected.push(shuffledOutros[0]);
+        }
+
+        resultText = selected.slice(0, wanted).join(' ');
+      } while (resultText === lastGeneratedCopyText && attempts < 10);
+
+      lastGeneratedCopyText = resultText;
+      copyGenCount++;
+
+      document.getElementById('copySourceText').value = resultText;
+      updateCopyCharCount();
+      renderCopybook();
+
+      const badge = document.getElementById('copyVersionBadge');
+      badge.textContent = `✅ '${topic}' 주제 · 버전 #${copyGenCount} 생성 완료! (다른 문단 조합을 원하면 [🔄 새로운 글 만들기]를 다시 누르세요)`;
+      showNotice(
+        isRegenerate
+          ? `🔄 같은 주제('${topic}')로 새로운 문단 조합(버전 #${copyGenCount})의 필사 글을 만들었습니다.`
+          : `✨ '${topic}' 주제의 필사 글(버전 #${copyGenCount})을 생성했습니다.`
+      );
+    }
+
+    function copyCopybookPrompt() {
+      const topic = document.getElementById('copyTopic').value;
+      const req = document.getElementById('copyTeacherReq').value.trim();
+      const length = document.getElementById('copyLength').value;
+
+      const promptText = [
+        `초등학생이 차분하게 읽고 정성껏 필사할 수 있는 교육적인 글을 작성해 주세요.`,
+        ``,
+        `[작성 조건]`,
+        `1. 주제: ${topic}`,
+        `2. 분량: 약 ${length}문단`,
+        req ? `3. 교사의 추가 요구: ${req} (이 내용을 문맥 속에 자연스럽게 녹여내 주세요.)` : `3. 교사의 추가 요구: 없음`,
+        `4. 문체: 초등학생 눈높이에 맞는 따뜻하고 바른 평서문/권유문('~다.', '~하자.' 위주)`,
+        `5. 출력 형식: 마크다운 기호(*, #, -, ** 등), 이모지, 번호 매기기, 제목 없이 원고지 칸에 바로 붙여넣을 수 있는 순수 한글 줄글 문단만 출력해 주세요.`
+      ].join('\n');
+
+      copyTextToClipboard(
+        promptText,
+        '📋 AI 필사 글 요청 프롬프트가 복사되었습니다! 사용하시는 AI(제미나이·챗GPT 등)에 붙여넣은 뒤 결과 글을 가져오세요.'
+      );
+    }
+
+    function wrapCopyText(value, width) {
+      const normalized = value.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+      const chars = Array.from(normalized);
+      const lines = [];
+      for (let i = 0; i < chars.length; i += width) {
+        lines.push(chars.slice(i, i + width).join(''));
+      }
+      return lines.length ? lines : [''];
+    }
+
+    function fitCopyPreview() {
+      const area = document.getElementById('copyPrintArea');
+      const wrap = document.getElementById('copyPreviewWrap');
+      if (!area || !wrap) return;
+      const available = Math.max(200, wrap.clientWidth - 36);
+      const pxPerMm = 96 / 25.4;
+      const scale = Math.min(1, available / (210 * pxPerMm));
+      area.style.setProperty('--preview-scale', String(scale));
+    }
+
+    window.addEventListener('resize', fitCopyPreview);
+
+    function renderCopybook() {
+      const r = Number(document.getElementById('copyRowCount').value);
+      const c = Number(document.getElementById('copyColCount').value);
+      const textVal = document.getElementById('copySourceText').value;
+      const titleVal = document.getElementById('copySheetTitle').value.trim() || '나의 생각을 담아 정성껏 필사하기';
+      const statusEl = document.getElementById('copyStatus');
+
+      if (!Number.isInteger(r) || r < 1 || r > 60 || !Number.isInteger(c) || c < 1 || c > 80) {
+        statusEl.textContent = '줄 수는 1~60, 칸 수는 1~80 사이의 정수로 입력해 주세요.';
+        return false;
+      }
+      if (!textVal.trim()) {
+        statusEl.textContent = '필사할 내용을 먼저 입력하거나 주제별 자동 만들기로 생성해 주세요.';
+        return false;
+      }
+
+      const lines = wrapCopyText(textVal, c);
+      const practice = document.getElementById('copyPracticeMode').value;
+      const physicalRows = [];
+      for (const line of lines) {
+        physicalRows.push({ text: line, gray: false });
+        if (practice === 'blank') {
+          physicalRows.push({ text: '', gray: false });
+        } else if (practice === 'grayblank') {
+          physicalRows.push({ text: line, gray: true });
+          physicalRows.push({ text: '', gray: false });
+        }
+      }
+
+      const pages = Math.max(1, Math.ceil(physicalRows.length / r));
+      const family = document.getElementById('copyFontFamily').value;
+      const sizeChoice = document.getElementById('copyFontSize').value;
+      const guideCross = document.getElementById('copyGuideStyle').value === 'cross';
+      const font = sizeChoice === 'auto' ? Math.max(6, Math.min(13, 250 / c)) : Number(sizeChoice);
+
+      const area = document.getElementById('copyPrintArea');
+      area.innerHTML = '';
+
+      // 브라우저 인쇄창의 기본 머리글/바닥글 및 여백 오차까지 감안하여 274mm 안전 높이 내부에 100% 수용
+      const availableW = 196 - 10;
+      const availableH = 274 - 24;
+      const square = Math.floor((Math.min(availableW / c, availableH / r)) * 100) / 100;
+
+      for (let p = 0; p < pages; p++) {
+        const shell = document.createElement('div');
+        shell.className = 'copy-page-shell';
+
+        const paper = document.createElement('section');
+        paper.className = 'copy-paper';
+
+        paper.innerHTML = `
+          <div class="copy-header" style="height:13mm; margin-bottom:2mm; padding-bottom:2px;">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+              <div class="ws-title" style="font-size:15.5px;">${escapeHTML(titleVal)}</div>
+            </div>
+            <div class="ws-student-info" style="font-size:12px;">
+              <div><span></span>학년 <span></span>반 <span></span>번</div>
+              <div>이름: <span class="name-blank"></span></div>
+            </div>
+          </div>
+        `;
+
+        const grid = document.createElement('div');
+        grid.className = 'copy-grid';
+        grid.style.width = `${square * c}mm`;
+        grid.style.height = `${square * r}mm`;
+        grid.style.gridTemplateColumns = `repeat(${c}, ${square}mm)`;
+        grid.style.gridTemplateRows = `repeat(${r}, ${square}mm)`;
+
+        const pageSlice = physicalRows.slice(p * r, (p + 1) * r);
+        for (let y = 0; y < r; y++) {
+          const row = pageSlice[y] || { text: '', gray: false };
+          const chars = Array.from(row.text);
+          for (let x = 0; x < c; x++) {
+            const cell = document.createElement('div');
+            cell.className = 'copy-cell' + (guideCross ? ' guides' : '');
+            cell.style.fontFamily = family;
+            const ch = chars[x] || '';
+            if (ch) {
+              cell.style.fontSize = `${font}pt`;
+              if (row.gray) cell.style.color = '#b5b5b5';
+              const span = document.createElement('span');
+              span.textContent = ch;
+              span.style.fontSize = `${font}pt`;
+              span.style.fontFamily = family;
+              cell.appendChild(span);
+            }
+            grid.appendChild(cell);
+          }
+        }
+
+        paper.appendChild(grid);
+        shell.appendChild(paper);
+        area.appendChild(shell);
+      }
+
+      fitCopyPreview();
+      document.getElementById('copyPageInfo').textContent = `${pages}페이지`;
+      statusEl.textContent = `완료 · A4 세로 ${pages}페이지 · ${r}행 × ${c}칸 배열 · ${sizeChoice === 'auto' ? '칸에 맞춤' : sizeChoice + 'pt'}`;
+      copyReady = true;
+      return true;
+    }
+
+    function resetCopybook() {
+      document.getElementById('copySourceText').value = '';
+      document.getElementById('copySheetTitle').value = '나의 생각을 담아 정성껏 필사하기';
+      document.getElementById('copyRowCount').value = 28;
+      document.getElementById('copyColCount').value = 18;
+      document.getElementById('copyDensity').value = 'dense';
+      document.getElementById('copyFontSize').value = '12';
+      document.getElementById('copyPracticeMode').value = 'none';
+      document.getElementById('copyFontFamily').selectedIndex = 0;
+      document.getElementById('copyPrintArea').innerHTML = `<div style="color:#64748b; text-align:center; padding:80px 16px; font-size:14px;">왼쪽에서 필사할 글을 입력하거나 주제별 자동 만들기로 생성한 뒤<br><strong>[활동지 만들기]</strong>를 눌러주세요.</div>`;
+      document.getElementById('copyPageInfo').textContent = '0페이지';
+      document.getElementById('copyStatus').textContent = '초기화되었습니다.';
+      copyReady = false;
+      copyGenCount = 0;
+      lastGeneratedCopyText = '';
+      updateCopyCharCount();
+    }
+
+    // ==========================================
+    // 7. 초기 로드 바인딩
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      populateUnits();
+      generateMathWorksheet();
+      renderQuizEditor();
+      renderQuizSheet();
+      generateWordSearch();
+      generateLogicWorksheet();
+
+      const densitySettings = { large: [12, 18], dense: [28, 18], extra: [24, 30] };
+      document.getElementById('copyDensity').addEventListener('change', () => {
+        const [r, c] = densitySettings[document.getElementById('copyDensity').value];
+        document.getElementById('copyRowCount').value = r;
+        document.getElementById('copyColCount').value = c;
+        if (document.getElementById('copySourceText').value.trim()) renderCopybook();
+      });
+
+      document.getElementById('copySourceText').addEventListener('input', () => {
+        updateCopyCharCount();
+        if (document.getElementById('copySourceText').value.trim()) renderCopybook();
+      });
+
+      ['copyRowCount', 'copyColCount', 'copyGuideStyle', 'copySheetTitle', 'copyFontSize', 'copyFontFamily', 'copyPracticeMode'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => { if (document.getElementById('copySourceText').value.trim()) renderCopybook(); });
+        el.addEventListener('change', () => { if (document.getElementById('copySourceText').value.trim()) renderCopybook(); });
+      });
+    });
+  </script>
+</body>
+</html>
