@@ -1499,7 +1499,7 @@
       <div class="control-grid">
         <div class="form-group">
           <label for="math-scope">출제 범위 방식</label>
-          <select id="math-scope">
+          <select id="math-scope" onchange="onScopeChange()">
             <option value="single">단원 개별 선택</option>
             <option value="multi">단원 여러 개 선택 (복수)</option>
             <option value="semester">학기 전체 혼합</option>
@@ -1509,7 +1509,7 @@
 
         <div class="form-group">
           <label for="math-grade">학년 선택</label>
-          <select id="math-grade">
+          <select id="math-grade" onchange="onGradeChange()">
             <option value="1">1학년</option>
             <option value="2">2학년</option>
             <option value="3" selected>3학년</option>
@@ -1521,7 +1521,7 @@
 
         <div class="form-group" id="group-semester">
           <label for="math-semester">학기 선택</label>
-          <select id="math-semester">
+          <select id="math-semester" onchange="onSemesterChange()">
             <option value="1">1학기</option>
             <option value="2">2학기</option>
           </select>
@@ -1529,7 +1529,7 @@
 
         <div class="form-group" id="group-unit">
           <label for="math-unit">단원 선택</label>
-          <select id="math-unit"></select>
+          <select id="math-unit" onchange="onUnitChange()"></select>
         </div>
 
         <div class="form-group" id="group-subtype">
@@ -1538,7 +1538,7 @@
         </div>
 
         <div class="form-group">
-          <label for="math-count">장당 문항 수 (변경 즉시 생성)</label>
+          <label for="math-count">장당 문항 수</label>
           <select id="math-count">
             <option value="20">20문제 (여유 있게)</option>
             <option value="30">30문제 (표준)</option>
@@ -2279,23 +2279,23 @@
       } else if (scope === 'single') {
         populateUnits();
       }
-      generateMathWorksheet(false);
+      renderMathSheet();
     }
 
     function onGradeChange() {
       populateUnits();
       populateMultiUnitCheckboxes();
-      generateMathWorksheet(false);
+      renderMathSheet();
     }
 
     function onSemesterChange() {
       populateUnits();
-      generateMathWorksheet(false);
+      renderMathSheet();
     }
 
     function onUnitChange() {
       populateSubtypes();
-      generateMathWorksheet(false);
+      renderMathSheet();
     }
 
     function populateUnits() {
@@ -2325,19 +2325,12 @@
           <span>[${u.semester}학기] ${u.unit}</span>
         </label>
       `).join('');
-
-      listEl.querySelectorAll('.multi-unit-chk').forEach(chk => {
-        chk.addEventListener('change', () => {
-          generateMathWorksheet(false);
-        });
-      });
     }
 
     function toggleAllMultiUnits(checked) {
       document.querySelectorAll('.multi-unit-chk').forEach(chk => {
         chk.checked = checked;
       });
-      generateMathWorksheet(false);
     }
 
     function generateMathWorksheet(fromButton = false) {
@@ -2424,7 +2417,7 @@
           <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
             <div>
               <p style="font-size:16px; font-weight:700; margin-bottom:6px;">출제할 단원을 1개 이상 선택해 주세요.</p>
-              <p style="font-size:13px;">체크박스를 선택하시면 즉시 문제가 생성됩니다.</p>
+              <p style="font-size:13px;">체크박스를 선택하고 [새 문제 무제한 생성]을 누르면 문제가 생성됩니다.</p>
             </div>
           </div>
         `;
@@ -4143,20 +4136,6 @@
     // 7. 초기 로드 바인딩
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      const mathSelects = ['math-scope', 'math-grade', 'math-semester', 'math-unit', 'math-subtype', 'math-count', 'math-pages'];
-      mathSelects.forEach(id => {
-        const el = document.getElementById(id);
-        const handler = () => {
-          if (id === 'math-scope') onScopeChange();
-          else if (id === 'math-grade') onGradeChange();
-          else if (id === 'math-semester') onSemesterChange();
-          else if (id === 'math-unit') onUnitChange();
-          else generateMathWorksheet(false);
-        };
-        el.addEventListener('change', handler);
-        el.addEventListener('input', handler);
-      });
-
       populateUnits();
       populateMultiUnitCheckboxes();
       generateMathWorksheet(false);
