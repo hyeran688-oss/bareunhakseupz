@@ -1369,6 +1369,85 @@
         page-break-after: auto !important;
       }
 
+      /* 워드서치 2쪽 모아찍기: 동일한 문제지를 A4 한 장에 좌우로 배치해 세로로 잘라 배부 */
+      body.printing-wordsearch-two-up .sheet-container {
+        display: block !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-page {
+        width: 287mm !important;
+        height: 200mm !important;
+        min-height: 200mm !important;
+        max-height: 200mm !important;
+        padding: 2mm 3mm !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        gap: 2mm !important;
+        overflow: hidden !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item {
+        width: calc((100% - 2mm) / 2) !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        flex: 1 1 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        overflow: hidden !important;
+        border: 1px dashed #94a3b8 !important;
+        padding: 2mm 2mm !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-header {
+        margin-bottom: 2px !important;
+        padding-bottom: 2px !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-sub-brand {
+        font-size: 7pt !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-title {
+        font-size: 12pt !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-student-info {
+        font-size: 7pt !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-puzzle-guide {
+        font-size: 7.5pt !important;
+        padding: 2px 5px !important;
+        margin-bottom: 2px !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .wordsearch-board-wrap {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        margin: 1mm 0 !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .wordsearch-table td {
+        padding: 0 !important;
+        line-height: 1 !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .wordsearch-list-box {
+        margin-top: 1mm !important;
+        padding: 2px 5px !important;
+        border-radius: 4px !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .wordsearch-list-title {
+        font-size: 7pt !important;
+        margin-bottom: 2px !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .wordsearch-words-grid {
+        font-size: 7pt !important;
+        gap: 1px 4px !important;
+      }
+      body.printing-wordsearch-two-up .ws-two-up-item .ws-word-check {
+        width: 8px !important;
+        height: 8px !important;
+      }
+
       /* 쪽지시험 인쇄 시 내용이 길어도 한 장에 들어가도록 자동 축소/압축 */
       body.printing-quiz .a4-page:not(.answer-sheet) {
         height: 278mm !important;
@@ -1788,6 +1867,7 @@
         <div class="btn-group">
           <button type="button" class="btn btn-primary" onclick="generateWordSearch()">새 퍼즐판 무작위 배치</button>
           <button type="button" class="btn btn-dark" onclick="printCurrentSheet('wordsearch')">인쇄하기 (앞장 문제 / 뒷장 정답)</button>
+          <button type="button" class="btn btn-primary" onclick="printWordSearchTwoUp()">2쪽 모아 인쇄 (A4 가로·좌우 배치)</button>
         </div>
         <div class="btn-group">
           <label class="toggle-label">
@@ -3204,9 +3284,8 @@
       }
     }
 
-    function buildWordSearchBoardHTML(showHighlight) {
-      const { size, grid, highlightSet } = currentWordSearch;
-      const maxBoardMm = 156;
+    function buildWordSearchBoardHTML(showHighlight, wordSearch = currentWordSearch, maxBoardMm = 156) {
+      const { size, grid, highlightSet } = wordSearch;
       const cellMm = +(maxBoardMm / size).toFixed(2);
       const fontPt = Math.max(7.5, Math.min(15, Math.round(cellMm * 1.42)));
 
@@ -3219,6 +3298,71 @@
       }).join('');
 
       return `<table class="wordsearch-table">${rowsHTML}</table>`;
+    }
+
+    function buildWordSearchMiniSheet(wordSearch, title, index) {
+      const { size, placedWords } = wordSearch;
+      const listCols = placedWords.length > 16 ? 5 : 4;
+      const wordListHTML = placedWords.map(w => `
+        <div class="ws-word-item"><span class="ws-word-check"></span><span>${escapeHTML(w)}</span></div>
+      `).join('');
+      const maxBoardMm = Math.min(88, 1450 / size);
+      return `
+        <section class="ws-two-up-item">
+          <div class="ws-header">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+              <div class="ws-title">${escapeHTML(title)}</div>
+            </div>
+            <div class="ws-student-info">
+              <div><span></span>학년 <span></span>반 <span></span>번</div>
+              <div>이름: <span class="name-blank"></span></div>
+            </div>
+          </div>
+          <div class="ws-puzzle-guide">※ 글자판(${size}×${size}) 속에 숨어 있는 낱말 ${placedWords.length}개를 찾아 동그라미로 표시하고, 찾은 낱말 앞 □에 체크해 봅시다.</div>
+          <div class="wordsearch-board-wrap">${buildWordSearchBoardHTML(false, wordSearch, maxBoardMm)}</div>
+          <div class="wordsearch-list-box">
+            <div class="wordsearch-list-title"><span>&lt;찾아야 할 낱말 목록 (총 ${placedWords.length}개)&gt;</span></div>
+            <div class="wordsearch-words-grid" style="grid-template-columns: repeat(${listCols}, 1fr);">${wordListHTML}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function printWordSearchTwoUp() {
+      const original = currentWordSearch;
+      const title = document.getElementById('ws-title-input').value.trim() || '핵심 낱말 찾기 (워드서치) 활동지';
+      const container = document.getElementById('sheet-container');
+
+      // 현재 화면에 만들어진 바로 그 퍼즐을 복제해 위아래에 동일하게 배치한다.
+      if (!original || !original.grid || !original.grid.length || !original.placedWords || !original.placedWords.length) {
+        return;
+      }
+
+      const oneWorksheet = buildWordSearchMiniSheet(original, title, 1);
+      const duplicateWorksheet = buildWordSearchMiniSheet(original, title, 2);
+
+      container.innerHTML = `
+        <div class="a4-page ws-two-up-page">
+          ${oneWorksheet}
+          ${duplicateWorksheet}
+        </div>
+      `;
+      clearPrintFitClasses();
+      document.body.classList.add('printing-wordsearch-two-up');
+      const landscapePrintStyle = document.createElement('style');
+      landscapePrintStyle.id = 'wordsearch-two-up-landscape-page-style';
+      landscapePrintStyle.textContent = '@page { size: A4 landscape; margin: 5mm; }';
+      document.head.appendChild(landscapePrintStyle);
+      requestAnimationFrame(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-wordsearch-two-up');
+          landscapePrintStyle.remove();
+          currentWordSearch = original;
+          renderWordSearchSheet();
+        }, 700);
+      });
     }
 
     function renderWordSearchSheet() {
