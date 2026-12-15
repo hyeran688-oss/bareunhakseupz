@@ -2217,7 +2217,7 @@
         case 'reduce_frac': { const g = rand(2, 7); let n = rand(1, 5), d = rand(n + 1, 8); while (gcd(n, d) !== 1) d = rand(n + 1, 9); return { expr: `${formatFracHTML(n * g, d * g, false)} 약분 →`, ans: formatFracText(n, d, false) }; }
         case 'common_den': { const d1 = rand(3, 6), d2 = rand(4, 8); return { expr: `${formatFracHTML(1, d1, false)}, ${formatFracHTML(1, d2, false)} 공통분모 =`, ans: `${lcm(d1, d2)}` }; }
         case 'frac_diff_add': { const d1 = rand(2, 6), d2 = rand(3, 7); const n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * d2 + n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} + ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
-        case 'frac_diff_sub': { let d1 = rand(2, 6), d2 = rand(3, 7); let n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); if (n1 * d2 < n2 * d1) [n1, d1, n2, d2] = [n2, d2, n1, d1]; const [sn, sd] = simplifyFrac(n1 * d2 - n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} - ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_diff_sub': { const denA = rand(2, 6), denB = rand(3, 7); const numA = rand(1, denA - 1), numB = rand(1, denB - 1); const first = numA * denB >= numB * denA ? { n: numA, d: denA } : { n: numB, d: denB }; const second = numA * denB >= numB * denA ? { n: numB, d: denB } : { n: numA, d: denA }; const [sn, sd] = simplifyFrac(first.n * second.d - second.n * first.d, first.d * second.d); return { expr: `${formatFracHTML(first.n, first.d)} - ${formatFracHTML(second.n, second.d)} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_diff_mixed': { const d1 = rand(2, 5), d2 = rand(3, 6); const a = d1 + rand(1, d1 - 1), b = d2 + rand(1, d2 - 1); const [sn, sd] = simplifyFrac(a * d2 + b * d1, d1 * d2); return { expr: `${formatFracHTML(a, d1, true)} + ${formatFracHTML(b, d2, true)} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_x_nat': { const d = rand(3, 9), n = rand(1, d - 1), k = rand(2, 8); const [sn, sd] = simplifyFrac(n * k, d); return { expr: `${formatFracHTML(n, d, false)} × ${k} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_x_frac': { const d1 = rand(2, 7), n1 = rand(1, d1 - 1), d2 = rand(2, 7), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * n2, d1 * d2); return { expr: `${formatFracHTML(n1, d1, false)} × ${formatFracHTML(n2, d2, false)} =`, ans: formatFracText(sn, sd, false) }; }
@@ -2370,8 +2370,15 @@
 
       const problems = [];
       for (let i = 0; i < totalCount; i++) {
-        const pick = pool[rand(0, pool.length - 1)];
-        const prob = generateSingleProblem(pick.unitId, pick.subtypeId);
+        let prob = null;
+        for (let t = 0; t < 20 && !prob; t++) {
+          const pick = pool[rand(0, pool.length - 1)];
+          try {
+            const cand = generateSingleProblem(pick.unitId, pick.subtypeId);
+            if (cand && cand.expr && cand.ans != null && !/NaN|undefined|Infinity/.test(cand.expr + cand.ans)) prob = cand;
+          } catch (err) { /* 문제 1개 생성에 실패해도 다른 문제로 다시 시도 */ }
+        }
+        if (!prob) prob = { expr: `1 + 1 =`, ans: `2` };
         problems.push({ num: i + 1, ...prob });
       }
 
