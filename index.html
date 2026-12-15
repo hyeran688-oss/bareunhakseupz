@@ -677,8 +677,7 @@
     .a4-page {
       background: #ffffff;
       width: 210mm;
-      height: 297mm;
-      max-height: 297mm;
+      min-height: 297mm;
       margin: 0 auto 24px;
       padding: 9mm 10mm;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
@@ -686,7 +685,6 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
       box-sizing: border-box;
     }
 
@@ -1464,7 +1462,7 @@
       <div class="control-grid">
         <div class="form-group">
           <label for="math-scope">출제 범위 방식</label>
-          <select id="math-scope">
+          <select id="math-scope" onchange="onScopeChange()">
             <option value="single">단원 개별 선택</option>
             <option value="multi">단원 여러 개 선택 (복수)</option>
             <option value="semester">학기 전체 혼합</option>
@@ -1474,7 +1472,7 @@
 
         <div class="form-group">
           <label for="math-grade">학년 선택</label>
-          <select id="math-grade">
+          <select id="math-grade" onchange="onGradeChange()">
             <option value="1">1학년</option>
             <option value="2">2학년</option>
             <option value="3" selected>3학년</option>
@@ -1486,7 +1484,7 @@
 
         <div class="form-group" id="group-semester">
           <label for="math-semester">학기 선택</label>
-          <select id="math-semester">
+          <select id="math-semester" onchange="onSemesterChange()">
             <option value="1">1학기</option>
             <option value="2">2학기</option>
           </select>
@@ -1494,17 +1492,17 @@
 
         <div class="form-group" id="group-unit">
           <label for="math-unit">단원 선택</label>
-          <select id="math-unit"></select>
+          <select id="math-unit" onchange="onUnitChange()"></select>
         </div>
 
         <div class="form-group" id="group-subtype">
           <label for="math-subtype">세부 학습 유형</label>
-          <select id="math-subtype"></select>
+          <select id="math-subtype" onchange="generateMathWorksheet(false)"></select>
         </div>
 
         <div class="form-group">
           <label for="math-count">장당 문항 수</label>
-          <select id="math-count">
+          <select id="math-count" onchange="generateMathWorksheet(false)">
             <option value="20">20문제 (여유 있게)</option>
             <option value="30">30문제 (표준)</option>
             <option value="40" selected>40문제 (고밀도)</option>
@@ -1518,7 +1516,7 @@
 
         <div class="form-group">
           <label for="math-pages">장수 설정</label>
-          <select id="math-pages">
+          <select id="math-pages" onchange="generateMathWorksheet(false)">
             <option value="1" selected>1장 (A4 1쪽)</option>
             <option value="2">2장 (A4 2쪽 · 양면용)</option>
             <option value="3">3장 (A4 3쪽)</option>
@@ -2838,9 +2836,8 @@
         `
         : '';
 
-      // 필사 학습지처럼 분량 기준에 따라 페이지 단위로 묶어 새 A4 장 생성
       const maxItemsPerPage = cols === '1' ? 8 : 14;
-      const maxCharsPerPage = cols === '1' ? 340 : 520;
+      const maxCharsPerPage = cols === '1' ? 320 : 480;
 
       const questionPages = [];
       let pageBucket = [];
