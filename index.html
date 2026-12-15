@@ -679,7 +679,7 @@
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto 24px;
-      padding: 9mm 10mm;
+      padding: 8mm 10mm 9mm;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border);
       position: relative;
@@ -840,7 +840,7 @@
       border: 1.5px solid #334155;
       background: #f8fafc;
       border-radius: 6px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       margin-bottom: 10px;
       font-size: 12.5px;
       flex: none;
@@ -861,7 +861,6 @@
     .quiz-body-wrap {
       flex: 1;
       min-height: 0;
-      overflow: hidden;
     }
 
     .quiz-columns {
@@ -878,7 +877,7 @@
       padding-bottom: 6px;
       border-bottom: 1px dashed #e2e8f0;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .blank-box {
@@ -1337,14 +1336,11 @@
       }
       .a4-page {
         width: 198mm !important;
-        height: 278mm !important;
         min-height: 0 !important;
-        max-height: 278mm !important;
         margin: 0 auto !important;
         padding: 2mm 3mm !important;
         box-shadow: none !important;
         border: none !important;
-        overflow: hidden !important;
         break-inside: avoid !important;
         break-after: page !important;
         page-break-after: always !important;
@@ -1620,7 +1616,7 @@
       <div class="blank-editor-box">
         <div class="blank-editor-header">
           <span class="blank-editor-title">문항 순서 재배열 및 빈칸 지정·수정 (인접 단어를 연속 클릭하면 한 빈칸으로 자동 연결됩니다)</span>
-          <span class="blank-editor-hint">※ 한 장 분량을 넘기면 미리보기에서 다음 A4 페이지가 자동 생성되고, 맨 뒤에 정답지가 배치됩니다.</span>
+          <span class="blank-editor-hint">※ 인쇄 안전 여백을 남기고 한 장을 가득 채운 뒤 다음 A4 페이지가 자동 생성되며, 맨 뒤에 정답지가 나옵니다.</span>
         </div>
 
         <div id="blank-editor-list" class="blank-editor-list"></div>
@@ -2316,12 +2312,11 @@
         });
       }
 
+      const shuffledPool = shuffleArray(pool);
       const problems = [];
       for (let i = 0; i < totalCount; i++) {
-        const pick = pool[i % pool.length];
-        const randomPick = pool[rand(0, pool.length - 1)];
-        const chosen = (scope === 'grade' || scope === 'semester') && i < pool.length ? pick : randomPick;
-        const prob = generateSingleProblem(chosen.unitId, chosen.subtypeId);
+        const pick = shuffledPool[rand(0, shuffledPool.length - 1)];
+        const prob = generateSingleProblem(pick.unitId, pick.subtypeId);
         problems.push({ num: i + 1, ...prob });
       }
 
@@ -2427,7 +2422,7 @@
     }
 
     // ==========================================
-    // 3. 쪽지시험 학습지 (분량 초과 시 다음 페이지로 자동 분할)
+    // 3. 쪽지시험 학습지 (안전 마진 내 꽉 채운 뒤 다음 장으로 넘김)
     // ==========================================
     let quizItems = [];
 
@@ -2619,7 +2614,7 @@
 
       renderQuizEditor();
       renderQuizSheet();
-      showNotice(`총 ${quizItems.length}개의 문장이 각각 1문항씩 생성되었습니다. 한 장 분량을 넘기면 다음 페이지가 자동으로 생성됩니다.`);
+      showNotice(`총 ${quizItems.length}개의 문장이 각각 1문항씩 생성되었습니다. 한 장을 가득 채운 뒤 다음 페이지로 넘어갑니다.`);
     }
 
     function moveQuizItem(qIdx, delta) {
@@ -2768,6 +2763,28 @@
       }).join('');
     }
 
+    function createQuizPageNode(title, pageNum, wordBankHTML, cols, isFirstPage) {
+      const page = document.createElement('div');
+      page.className = 'a4-page';
+      page.innerHTML = `
+        <div class="ws-header">
+          <div class="ws-title-area">
+            <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+            <div class="ws-title">${escapeHTML(title)}</div>
+          </div>
+          <div class="ws-student-info">
+            <div><span></span>학년 <span></span>반 <span></span>번</div>
+            <div>이름: <span class="name-blank"></span></div>
+          </div>
+        </div>
+        ${isFirstPage ? wordBankHTML : ''}
+        <div class="quiz-body-wrap">
+          <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}"></div>
+        </div>
+      `;
+      return page;
+    }
+
     function renderQuizSheet() {
       const container = document.getElementById('sheet-container');
       const title = document.getElementById('quiz-title-input').value.trim() || '오늘의 배움 확인 쪽지시험';
@@ -2791,7 +2808,7 @@
       const allAnswersPerQuestion = [];
       const bankPool = [];
 
-      const preparedItems = quizItems.map((item, qIdx) => {
+      const builtItemHTMLs = quizItems.map((item, qIdx) => {
         const tokens = item.tokens;
         const groups = getSelectedGroups(tokens);
         const qAnswers = [];
@@ -2815,13 +2832,11 @@
 
         allAnswersPerQuestion.push(qAnswers.length > 0 ? qAnswers.join(', ') : '(빈칸 미지정)');
 
-        const plainLen = Array.from(item.sentence || '').length;
-        const htmlStr = `
+        return `
           <div class="quiz-item">
             <strong>${qIdx + 1}.</strong> ${renderedSentence.trim()}
           </div>
         `;
-        return { htmlStr, plainLen };
       });
 
       const uniqueBank = [...new Set(bankPool)].sort(() => Math.random() - 0.5);
@@ -2836,52 +2851,44 @@
         `
         : '';
 
-      const maxItemsPerPage = cols === '1' ? 8 : 14;
-      const maxCharsPerPage = cols === '1' ? 320 : 480;
+      container.innerHTML = '';
 
-      const questionPages = [];
-      let pageBucket = [];
-      let pageCharSum = 0;
+      // A4(297mm)에서 인쇄 안전 마진(~18mm)을 남긴 높이 기준
+      const pxPerMm = 96 / 25.4;
+      const safePageHeightPx = Math.floor(279 * pxPerMm);
 
-      for (const entry of preparedItems) {
-        const nextCount = pageBucket.length + 1;
-        const nextChars = pageCharSum + entry.plainLen;
-        if (pageBucket.length > 0 && (nextCount > maxItemsPerPage || nextChars > maxCharsPerPage)) {
-          questionPages.push(pageBucket.map(x => x.htmlStr).join(''));
-          pageBucket = [entry];
-          pageCharSum = entry.plainLen;
-        } else {
-          pageBucket.push(entry);
-          pageCharSum = nextChars;
+      const qPages = [];
+      let currentPage = createQuizPageNode(title, 1, wordBankHTML, cols, true);
+      container.appendChild(currentPage);
+      qPages.push(currentPage);
+
+      for (let i = 0; i < builtItemHTMLs.length; i++) {
+        const temp = document.createElement('div');
+        temp.innerHTML = builtItemHTMLs[i];
+        const itemEl = temp.firstElementChild;
+
+        const colsBox = currentPage.querySelector('.quiz-columns');
+        colsBox.appendChild(itemEl);
+
+        if (currentPage.scrollHeight > safePageHeightPx && colsBox.children.length > 1) {
+          colsBox.removeChild(itemEl);
+          const nextNum = qPages.length + 1;
+          currentPage = createQuizPageNode(title, nextNum, '', cols, false);
+          container.appendChild(currentPage);
+          qPages.push(currentPage);
+          currentPage.querySelector('.quiz-columns').appendChild(itemEl);
         }
       }
-      if (pageBucket.length > 0) {
-        questionPages.push(pageBucket.map(x => x.htmlStr).join(''));
+
+      if (qPages.length > 1) {
+        qPages.forEach((pg, idx) => {
+          const brandEl = pg.querySelector('.ws-sub-brand');
+          if (brandEl) {
+            brandEl.textContent = `바른 학습습관을 만드는 바른 학습지 (${idx + 1}/${qPages.length}장)`;
+          }
+        });
       }
 
-      const totalQPages = questionPages.length;
-      const questionPagesHTML = questionPages.map((sliceHTML, pIdx) => `
-        <div class="a4-page">
-          <div class="ws-header">
-            <div class="ws-title-area">
-              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지${totalQPages > 1 ? ` (${pIdx + 1}/${totalQPages}장)` : ''}</div>
-              <div class="ws-title">${escapeHTML(title)}</div>
-            </div>
-            <div class="ws-student-info">
-              <div><span></span>학년 <span></span>반 <span></span>번</div>
-              <div>이름: <span class="name-blank"></span></div>
-            </div>
-          </div>
-          ${pIdx === 0 ? wordBankHTML : ''}
-          <div class="quiz-body-wrap">
-            <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}">
-              ${sliceHTML}
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      let answerPageHTML = '';
       if (includeAnsPage) {
         const ansCells = allAnswersPerQuestion.map((ans, idx) => `
           <div class="ans-cell">
@@ -2890,22 +2897,21 @@
           </div>
         `).join('');
 
-        answerPageHTML = `
-          <div class="a4-page answer-sheet">
-            <div class="ws-header">
-              <div class="ws-title-area">
-                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (문제지 뒤)</div>
-                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
-              </div>
-            </div>
-            <div class="ans-grid">
-              ${ansCells}
+        const ansPageDiv = document.createElement('div');
+        ansPageDiv.className = 'a4-page answer-sheet';
+        ansPageDiv.innerHTML = `
+          <div class="ws-header">
+            <div class="ws-title-area">
+              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (문제지 뒤)</div>
+              <div class="ws-title">[정답] ${escapeHTML(title)}</div>
             </div>
           </div>
+          <div class="ans-grid">
+            ${ansCells}
+          </div>
         `;
+        container.appendChild(ansPageDiv);
       }
-
-      container.innerHTML = questionPagesHTML + answerPageHTML;
     }
 
     // ==========================================
@@ -4083,21 +4089,6 @@
     // 7. 초기 로드 바인딩
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      const mathBindings = [
-        { id: 'math-scope', fn: onScopeChange },
-        { id: 'math-grade', fn: onGradeChange },
-        { id: 'math-semester', fn: onSemesterChange },
-        { id: 'math-unit', fn: onUnitChange },
-        { id: 'math-subtype', fn: () => generateMathWorksheet(false) },
-        { id: 'math-count', fn: () => generateMathWorksheet(false) },
-        { id: 'math-pages', fn: () => generateMathWorksheet(false) }
-      ];
-      mathBindings.forEach(({ id, fn }) => {
-        const el = document.getElementById(id);
-        el.addEventListener('change', fn);
-        el.addEventListener('input', fn);
-      });
-
       populateUnits();
       populateMultiUnitCheckboxes();
       generateMathWorksheet(false);
