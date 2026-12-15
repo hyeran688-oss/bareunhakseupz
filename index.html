@@ -679,7 +679,7 @@
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto 24px;
-      padding: 8mm 10mm 9mm;
+      padding: 9mm 10mm;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border);
       position: relative;
@@ -840,27 +840,21 @@
       border: 1.5px solid #334155;
       background: #f8fafc;
       border-radius: 6px;
-      padding: 7px 11px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      flex: none;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
     }
     .word-bank-title {
       font-weight: 700;
-      margin-bottom: 3px;
-      font-size: 11.5px;
+      margin-bottom: 4px;
+      font-size: 12px;
       color: #1e293b;
     }
     .word-bank-items {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
+      gap: 6px 14px;
       font-weight: 600;
-    }
-
-    .quiz-body-wrap {
-      flex: 1;
-      min-height: 0;
     }
 
     .quiz-columns {
@@ -873,11 +867,11 @@
 
     .quiz-item {
       break-inside: avoid;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      margin-bottom: 9px;
+      padding-bottom: 7px;
       border-bottom: 1px dashed #e2e8f0;
-      font-size: 13px;
-      line-height: 1.58;
+      font-size: 13.5px;
+      line-height: 1.65;
     }
 
     .blank-box {
@@ -1350,6 +1344,52 @@
         page-break-after: auto !important;
       }
 
+      /* 쪽지시험 인쇄 시 내용이 길어도 한 장에 들어가도록 자동 축소/압축 */
+      body.printing-quiz .a4-page:not(.answer-sheet) {
+        height: 278mm !important;
+        max-height: 278mm !important;
+        overflow: hidden !important;
+      }
+      body.printing-quiz.quiz-fit-medium .ws-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+      }
+      body.printing-quiz.quiz-fit-medium .word-bank {
+        padding: 5px 9px !important;
+        margin-bottom: 7px !important;
+        font-size: 11px !important;
+      }
+      body.printing-quiz.quiz-fit-medium .quiz-item {
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 5px !important;
+        padding-bottom: 4px !important;
+      }
+      body.printing-quiz.quiz-fit-compact .ws-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 3px !important;
+      }
+      body.printing-quiz.quiz-fit-compact .word-bank {
+        padding: 4px 8px !important;
+        margin-bottom: 5px !important;
+        font-size: 10px !important;
+      }
+      body.printing-quiz.quiz-fit-compact .quiz-item {
+        font-size: 10px !important;
+        line-height: 1.28 !important;
+        margin-bottom: 3.5px !important;
+        padding-bottom: 3px !important;
+      }
+      body.printing-quiz.quiz-fit-ultra .a4-page:not(.answer-sheet) > :not(.ws-header) {
+        zoom: var(--quiz-print-zoom, 0.85);
+      }
+
+      /* 수학 연산 다장/초고밀도 인쇄 시 각 장 높이에 맞춤 */
+      body.printing-math .a4-page:not(.answer-sheet) {
+        height: 276mm !important;
+        max-height: 276mm !important;
+        overflow: hidden !important;
+      }
       .a4-page .math-grid {
         flex: 1;
         align-content: stretch;
@@ -1383,6 +1423,7 @@
         margin-top: 0 !important;
       }
 
+      /* 필사 학습지 활성 시 인쇄 처리 */
       body.printing-copybook .copybook-layout {
         display: block !important;
         margin: 0 !important;
@@ -1458,7 +1499,7 @@
       <div class="control-grid">
         <div class="form-group">
           <label for="math-scope">출제 범위 방식</label>
-          <select id="math-scope" onchange="onScopeChange()">
+          <select id="math-scope">
             <option value="single">단원 개별 선택</option>
             <option value="multi">단원 여러 개 선택 (복수)</option>
             <option value="semester">학기 전체 혼합</option>
@@ -1468,7 +1509,7 @@
 
         <div class="form-group">
           <label for="math-grade">학년 선택</label>
-          <select id="math-grade" onchange="onGradeChange()">
+          <select id="math-grade">
             <option value="1">1학년</option>
             <option value="2">2학년</option>
             <option value="3" selected>3학년</option>
@@ -1480,7 +1521,7 @@
 
         <div class="form-group" id="group-semester">
           <label for="math-semester">학기 선택</label>
-          <select id="math-semester" onchange="onSemesterChange()">
+          <select id="math-semester">
             <option value="1">1학기</option>
             <option value="2">2학기</option>
           </select>
@@ -1488,17 +1529,17 @@
 
         <div class="form-group" id="group-unit">
           <label for="math-unit">단원 선택</label>
-          <select id="math-unit" onchange="onUnitChange()"></select>
+          <select id="math-unit"></select>
         </div>
 
         <div class="form-group" id="group-subtype">
           <label for="math-subtype">세부 학습 유형</label>
-          <select id="math-subtype" onchange="generateMathWorksheet(false)"></select>
+          <select id="math-subtype"></select>
         </div>
 
         <div class="form-group">
-          <label for="math-count">장당 문항 수</label>
-          <select id="math-count" onchange="generateMathWorksheet(false)">
+          <label for="math-count">장당 문항 수 (변경 즉시 생성)</label>
+          <select id="math-count">
             <option value="20">20문제 (여유 있게)</option>
             <option value="30">30문제 (표준)</option>
             <option value="40" selected>40문제 (고밀도)</option>
@@ -1512,7 +1553,7 @@
 
         <div class="form-group">
           <label for="math-pages">장수 설정</label>
-          <select id="math-pages" onchange="generateMathWorksheet(false)">
+          <select id="math-pages">
             <option value="1" selected>1장 (A4 1쪽)</option>
             <option value="2">2장 (A4 2쪽 · 양면용)</option>
             <option value="3">3장 (A4 3쪽)</option>
@@ -1582,9 +1623,16 @@
             <option value="10" selected>10문항</option>
             <option value="15">15문항</option>
             <option value="20">20문항</option>
-            <option value="30">30문항</option>
-            <option value="40">40문항</option>
-            <option value="50">50문항 (최대)</option>
+            <option value="30">30문항 (고밀도 2단)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-pages">장수 설정</label>
+          <select id="quiz-pages" onchange="renderQuizSheet()">
+            <option value="1" selected>1장 (A4 1쪽)</option>
+            <option value="2">2장 (A4 2쪽 · 양면용)</option>
+            <option value="3">3장 (A4 3쪽)</option>
           </select>
         </div>
 
@@ -1601,7 +1649,7 @@
         <div class="btn-group">
           <button type="button" class="btn btn-primary" onclick="generateQuizWorksheet()">원문 그대로 빈칸 문항 만들기</button>
           <button type="button" class="btn btn-prompt" onclick="copyQuizSummaryPrompt()">📋 문장 요약·시험 변환 프롬프트 복사</button>
-          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('quiz')">인쇄하기 (A4 자동 넘김)</button>
+          <button type="button" class="btn btn-dark" onclick="printCurrentSheet('quiz')">인쇄하기 (A4 한 장 맞춤)</button>
         </div>
         <div class="btn-group">
           <label class="toggle-label">
@@ -1616,7 +1664,7 @@
       <div class="blank-editor-box">
         <div class="blank-editor-header">
           <span class="blank-editor-title">문항 순서 재배열 및 빈칸 지정·수정 (인접 단어를 연속 클릭하면 한 빈칸으로 자동 연결됩니다)</span>
-          <span class="blank-editor-hint">※ 인쇄 안전 여백을 남기고 한 장을 가득 채운 뒤 다음 A4 페이지가 자동 생성되며, 맨 뒤에 정답지가 나옵니다.</span>
+          <span class="blank-editor-hint">※ [▲ 위로 / ▼ 아래로]로 문항 순서를 바꾸고, 선택된 빈칸 아래 [◀ 앞글자 제외 / 뒷글자 제외 ▶]로 글자 단위를 조정할 수 있습니다.</span>
         </div>
 
         <div id="blank-editor-list" class="blank-editor-list"></div>
@@ -1970,8 +2018,38 @@
       document.body.removeChild(textarea);
     }
 
+    function prepareQuizPrintFit() {
+      document.body.classList.remove('quiz-fit-medium', 'quiz-fit-compact', 'quiz-fit-ultra');
+      document.body.style.removeProperty('--quiz-print-zoom');
+
+      const pageEl = document.querySelector('#sheet-container .a4-page:not(.answer-sheet)');
+      if (!pageEl) return;
+
+      const maxPrintablePx = 278 * (96 / 25.4);
+      const totalChars = quizItems.reduce((sum, item) => sum + (item.sentence ? item.sentence.length : 0), 0);
+
+      if (quizItems.length >= 15 || totalChars >= 520) {
+        document.body.classList.add('quiz-fit-medium');
+      }
+      if (quizItems.length >= 22 || totalChars >= 850) {
+        document.body.classList.remove('quiz-fit-medium');
+        document.body.classList.add('quiz-fit-compact');
+      }
+
+      const currentHeight = pageEl.scrollHeight;
+      if (currentHeight > maxPrintablePx) {
+        document.body.classList.add('quiz-fit-ultra');
+        const ratio = Math.max(0.55, Math.min(0.95, +(maxPrintablePx / currentHeight).toFixed(2)));
+        document.body.style.setProperty('--quiz-print-zoom', String(ratio));
+      }
+    }
+
     function clearPrintFitClasses() {
-      document.body.classList.remove('printing-copybook', 'printing-math');
+      document.body.classList.remove(
+        'printing-copybook', 'printing-quiz', 'printing-math',
+        'quiz-fit-medium', 'quiz-fit-compact', 'quiz-fit-ultra'
+      );
+      document.body.style.removeProperty('--quiz-print-zoom');
     }
 
     // ==========================================
@@ -2009,6 +2087,13 @@
         if (!renderCopybook()) return;
         document.body.classList.add('printing-copybook');
         fitCopyPreview();
+        requestAnimationFrame(() => {
+          window.print();
+          setTimeout(clearPrintFitClasses, 500);
+        });
+      } else if (tab === 'quiz') {
+        document.body.classList.add('printing-quiz');
+        prepareQuizPrintFit();
         requestAnimationFrame(() => {
           window.print();
           setTimeout(clearPrintFitClasses, 500);
@@ -2217,8 +2302,7 @@
       const grade = Number(document.getElementById('math-grade').value);
       const sem = Number(document.getElementById('math-semester').value);
       const filtered = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
-      const list = filtered.length > 0 ? filtered : CURRICULUM.filter(u => u.grade === grade);
-      document.getElementById('math-unit').innerHTML = list.map(u => `<option value="${u.id}">${u.unit}</option>`).join('');
+      document.getElementById('math-unit').innerHTML = filtered.map(u => `<option value="${u.id}">${u.unit}</option>`).join('');
       populateSubtypes();
     }
 
@@ -2237,10 +2321,16 @@
       const listEl = document.getElementById('multi-unit-list');
       listEl.innerHTML = units.map(u => `
         <label class="unit-check-item">
-          <input type="checkbox" class="multi-unit-chk" value="${u.id}" checked onchange="generateMathWorksheet(false)">
+          <input type="checkbox" class="multi-unit-chk" value="${u.id}" checked>
           <span>[${u.semester}학기] ${u.unit}</span>
         </label>
       `).join('');
+
+      listEl.querySelectorAll('.multi-unit-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          generateMathWorksheet(false);
+        });
+      });
     }
 
     function toggleAllMultiUnits(checked) {
@@ -2252,8 +2342,8 @@
 
     function generateMathWorksheet(fromButton = false) {
       const scope = document.getElementById('math-scope').value;
-      const grade = Number(document.getElementById('math-grade').value) || 3;
-      const sem = Number(document.getElementById('math-semester').value) || 1;
+      const grade = Number(document.getElementById('math-grade').value);
+      const sem = Number(document.getElementById('math-semester').value);
       const perPage = Number(document.getElementById('math-count').value) || 40;
       const pageCount = Number(document.getElementById('math-pages').value) || 1;
       const totalCount = perPage * pageCount;
@@ -2295,27 +2385,20 @@
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 선택 단원(${targetUnits.length}개 단원) 종합 연산`;
       } else if (scope === 'semester') {
-        hideNotice();
         const targetUnits = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 ${sem}학기 전 단원 종합 연산 학습지`;
       } else if (scope === 'grade') {
-        hideNotice();
         const targetUnits = CURRICULUM.filter(u => u.grade === grade);
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 전체 연산 총정리 학습지`;
       }
 
-      if (pool.length === 0) {
-        CURRICULUM.filter(u => u.grade === grade).forEach(u => {
-          u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id }));
-        });
-      }
+      if (pool.length === 0) return;
 
-      const shuffledPool = shuffleArray(pool);
       const problems = [];
       for (let i = 0; i < totalCount; i++) {
-        const pick = shuffledPool[rand(0, shuffledPool.length - 1)];
+        const pick = pool[rand(0, pool.length - 1)];
         const prob = generateSingleProblem(pick.unitId, pick.subtypeId);
         problems.push({ num: i + 1, ...prob });
       }
@@ -2341,7 +2424,7 @@
           <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
             <div>
               <p style="font-size:16px; font-weight:700; margin-bottom:6px;">출제할 단원을 1개 이상 선택해 주세요.</p>
-              <p style="font-size:13px;">체크박스를 선택하고 [새 문제 무제한 생성]을 누르면 문제가 생성됩니다.</p>
+              <p style="font-size:13px;">체크박스를 선택하시면 즉시 문제가 생성됩니다.</p>
             </div>
           </div>
         `;
@@ -2422,7 +2505,7 @@
     }
 
     // ==========================================
-    // 3. 쪽지시험 학습지 (안전 마진 내 꽉 채운 뒤 다음 장으로 넘김)
+    // 3. 쪽지시험 학습지
     // ==========================================
     let quizItems = [];
 
@@ -2614,7 +2697,7 @@
 
       renderQuizEditor();
       renderQuizSheet();
-      showNotice(`총 ${quizItems.length}개의 문장이 각각 1문항씩 생성되었습니다. 한 장을 가득 채운 뒤 다음 페이지로 넘어갑니다.`);
+      showNotice(`총 ${quizItems.length}개의 문장이 각각 1문항씩 생성되었습니다. 아래에서 순서를 바꾸거나 단어를 클릭해 빈칸을 조정하세요.`);
     }
 
     function moveQuizItem(qIdx, delta) {
@@ -2763,32 +2846,11 @@
       }).join('');
     }
 
-    function createQuizPageNode(title, pageNum, wordBankHTML, cols, isFirstPage) {
-      const page = document.createElement('div');
-      page.className = 'a4-page';
-      page.innerHTML = `
-        <div class="ws-header">
-          <div class="ws-title-area">
-            <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
-            <div class="ws-title">${escapeHTML(title)}</div>
-          </div>
-          <div class="ws-student-info">
-            <div><span></span>학년 <span></span>반 <span></span>번</div>
-            <div>이름: <span class="name-blank"></span></div>
-          </div>
-        </div>
-        ${isFirstPage ? wordBankHTML : ''}
-        <div class="quiz-body-wrap">
-          <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}"></div>
-        </div>
-      `;
-      return page;
-    }
-
     function renderQuizSheet() {
       const container = document.getElementById('sheet-container');
       const title = document.getElementById('quiz-title-input').value.trim() || '오늘의 배움 확인 쪽지시험';
       const bankMode = document.getElementById('quiz-bank-mode').value;
+      const pageCount = Number(document.getElementById('quiz-pages').value) || 1;
       const cols = document.getElementById('quiz-cols').value;
       const showAns = document.getElementById('quiz-show-ans').checked;
       const includeAnsPage = document.getElementById('quiz-include-ans-page').checked;
@@ -2808,7 +2870,7 @@
       const allAnswersPerQuestion = [];
       const bankPool = [];
 
-      const builtItemHTMLs = quizItems.map((item, qIdx) => {
+      const builtItems = quizItems.map((item, qIdx) => {
         const tokens = item.tokens;
         const groups = getSelectedGroups(tokens);
         const qAnswers = [];
@@ -2840,54 +2902,45 @@
       });
 
       const uniqueBank = [...new Set(bankPool)].sort(() => Math.random() - 0.5);
-      const wordBankHTML = (bankMode === 'with-bank' && uniqueBank.length > 0)
-        ? `
+      let wordBankHTML = '';
+      if (bankMode === 'with-bank' && uniqueBank.length > 0) {
+        wordBankHTML = `
           <div class="word-bank">
             <div class="word-bank-title">&lt;보 기&gt;</div>
             <div class="word-bank-items">
               ${uniqueBank.map(w => `<span>• ${escapeHTML(w)}</span>`).join('')}
             </div>
           </div>
-        `
-        : '';
-
-      container.innerHTML = '';
-
-      // A4(297mm)에서 인쇄 안전 마진(~18mm)을 남긴 높이 기준
-      const pxPerMm = 96 / 25.4;
-      const safePageHeightPx = Math.floor(279 * pxPerMm);
-
-      const qPages = [];
-      let currentPage = createQuizPageNode(title, 1, wordBankHTML, cols, true);
-      container.appendChild(currentPage);
-      qPages.push(currentPage);
-
-      for (let i = 0; i < builtItemHTMLs.length; i++) {
-        const temp = document.createElement('div');
-        temp.innerHTML = builtItemHTMLs[i];
-        const itemEl = temp.firstElementChild;
-
-        const colsBox = currentPage.querySelector('.quiz-columns');
-        colsBox.appendChild(itemEl);
-
-        if (currentPage.scrollHeight > safePageHeightPx && colsBox.children.length > 1) {
-          colsBox.removeChild(itemEl);
-          const nextNum = qPages.length + 1;
-          currentPage = createQuizPageNode(title, nextNum, '', cols, false);
-          container.appendChild(currentPage);
-          qPages.push(currentPage);
-          currentPage.querySelector('.quiz-columns').appendChild(itemEl);
-        }
+        `;
       }
 
-      if (qPages.length > 1) {
-        qPages.forEach((pg, idx) => {
-          const brandEl = pg.querySelector('.ws-sub-brand');
-          if (brandEl) {
-            brandEl.textContent = `바른 학습습관을 만드는 바른 학습지 (${idx + 1}/${qPages.length}장)`;
-          }
-        });
+      const actualPages = Math.max(1, pageCount);
+      const perPage = Math.max(1, Math.ceil(builtItems.length / actualPages));
+      const pagesHTML = [];
+
+      for (let pIdx = 0; pIdx < actualPages; pIdx++) {
+        const sliceHTML = builtItems.slice(pIdx * perPage, (pIdx + 1) * perPage).join('');
+        pagesHTML.push(`
+          <div class="a4-page">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지${actualPages > 1 ? ` (${pIdx + 1}/${actualPages}장)` : ''}</div>
+                <div class="ws-title">${escapeHTML(title)}</div>
+              </div>
+              <div class="ws-student-info">
+                <div><span></span>학년 <span></span>반 <span></span>번</div>
+                <div>이름: <span class="name-blank"></span></div>
+              </div>
+            </div>
+            ${pIdx === 0 ? wordBankHTML : ''}
+            <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}">
+              ${sliceHTML}
+            </div>
+          </div>
+        `);
       }
+
+      let html = pagesHTML.join('');
 
       if (includeAnsPage) {
         const ansCells = allAnswersPerQuestion.map((ans, idx) => `
@@ -2897,21 +2950,22 @@
           </div>
         `).join('');
 
-        const ansPageDiv = document.createElement('div');
-        ansPageDiv.className = 'a4-page answer-sheet';
-        ansPageDiv.innerHTML = `
-          <div class="ws-header">
-            <div class="ws-title-area">
-              <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (문제지 뒤)</div>
-              <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+        html += `
+          <div class="a4-page answer-sheet">
+            <div class="ws-header">
+              <div class="ws-title-area">
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (뒷장 양면 인쇄용)</div>
+                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+              </div>
+            </div>
+            <div class="ans-grid">
+              ${ansCells}
             </div>
           </div>
-          <div class="ans-grid">
-            ${ansCells}
-          </div>
         `;
-        container.appendChild(ansPageDiv);
       }
+
+      container.innerHTML = html;
     }
 
     // ==========================================
@@ -4089,6 +4143,20 @@
     // 7. 초기 로드 바인딩
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
+      const mathSelects = ['math-scope', 'math-grade', 'math-semester', 'math-unit', 'math-subtype', 'math-count', 'math-pages'];
+      mathSelects.forEach(id => {
+        const el = document.getElementById(id);
+        const handler = () => {
+          if (id === 'math-scope') onScopeChange();
+          else if (id === 'math-grade') onGradeChange();
+          else if (id === 'math-semester') onSemesterChange();
+          else if (id === 'math-unit') onUnitChange();
+          else generateMathWorksheet(false);
+        };
+        el.addEventListener('change', handler);
+        el.addEventListener('input', handler);
+      });
+
       populateUnits();
       populateMultiUnitCheckboxes();
       generateMathWorksheet(false);
