@@ -748,8 +748,33 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px 10px;
+      flex: 1 1 0;
+      min-height: 0;
+      align-content: stretch;
     }
+    .math-single-page .math-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      align-content: stretch;
+      align-items: stretch;
+      grid-template-rows: repeat(var(--math-rows, 10), minmax(0, 1fr));
+    }
+    .math-single-page .math-item {
+      min-height: 0;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      justify-content: center;
+      gap: 7px;
+    }
+    .math-single-page .q-expr { white-space: nowrap; }
+    .math-single-page.math-fit-small .math-item { padding: 9px 10px; }
+    .math-single-page.math-fit-small .q-num { font-size: 12px; }
+    .math-single-page.math-fit-small .q-expr { font-size: 17px; }
+    .math-single-page.math-fit-medium .math-item { padding: 6px 8px; }
+    .math-single-page.math-fit-medium .q-expr { font-size: 14px; }
 
+    .math-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .math-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .math-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .math-grid.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 8px 6px; }
@@ -1384,26 +1409,76 @@
         zoom: var(--quiz-print-zoom, 0.85);
       }
 
-      /* 수학 연산: A4 인쇄 영역을 넘으면 문제를 자르지 않고 다음 쪽으로 이어서 인쇄 */
-      body.printing-math .a4-page:not(.answer-sheet) {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        break-inside: auto !important;
-        page-break-inside: auto !important;
-      }
-      body.printing-math .a4-page:not(.answer-sheet) .math-grid {
-        flex: none !important;
-        align-content: start !important;
-        break-inside: auto !important;
-        page-break-inside: auto !important;
-      }
-      body.printing-math .a4-page:not(.answer-sheet) .math-item {
-        min-height: 0 !important;
-        padding: 3px 5px !important;
+      /* 수학 연산: 출제한 문항 전체를 반드시 A4 한 쪽 안에 배치 */
+      body.printing-math .math-single-page {
+        height: 278mm !important;
+        min-height: 278mm !important;
+        max-height: 278mm !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      body.printing-math .math-single-page .ws-header {
+        margin-bottom: 5px !important;
+        padding-bottom: 3px !important;
+      }
+      body.printing-math .math-single-page .math-grid {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        align-content: stretch !important;
+        align-items: stretch !important;
+        grid-template-rows: repeat(var(--math-rows, 10), minmax(0, 1fr)) !important;
+        grid-auto-rows: minmax(0, 1fr) !important;
+        gap: 2px 3px !important;
+        overflow: visible !important;
+      }
+      body.printing-math .math-single-page .math-item {
+        min-height: 0 !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 3px 5px !important;
+        border-radius: 3px !important;
+        overflow: hidden !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-math .math-single-page .q-num {
+        font-size: 8px !important;
+        line-height: 1 !important;
+        margin-bottom: 0 !important;
+      }
+      body.printing-math .math-single-page .q-expr {
+        font-size: 10px !important;
+        line-height: 1.05 !important;
+        white-space: nowrap !important;
+      }
+      body.printing-math .math-single-page .ans-blank {
+        height: 9px !important;
+        min-width: 16px !important;
+      }
+      /* 적은 문항은 칸과 글자를 키워 A4를 알차게 사용 */
+      body.printing-math .math-single-page.math-fit-small .q-num {
+        font-size: 12px !important; line-height: 1.15 !important;
+      }
+      body.printing-math .math-single-page.math-fit-small .q-expr {
+        font-size: 17px !important; line-height: 1.2 !important;
+      }
+      body.printing-math .math-single-page.math-fit-small .ans-blank {
+        height: 22px !important; min-width: 38px !important; font-size: 15px !important;
+      }
+      body.printing-math .math-single-page.math-fit-medium .q-num { font-size: 10px !important; }
+      body.printing-math .math-single-page.math-fit-medium .q-expr {
+        font-size: 13px !important; line-height: 1.15 !important;
+      }
+      body.printing-math .math-single-page.math-fit-medium .ans-blank {
+        height: 16px !important; min-width: 28px !important;
       }
       .a4-page.ultra-dense .math-grid {
         gap: 3px 4px !important;
@@ -1545,28 +1620,14 @@
         </div>
 
         <div class="form-group">
-          <label for="math-count">장당 문항 수 (변경 즉시 생성)</label>
-          <select id="math-count">
-            <option value="20">20문제 (여유 있게)</option>
-            <option value="30">30문제 (표준)</option>
-            <option value="40" selected>40문제 (고밀도)</option>
-            <option value="60">60문제 (고밀도 5단)</option>
-            <option value="100">100문제 (초고밀도)</option>
-            <option value="150">150문제 (초고밀도)</option>
-            <option value="200">200문제 (극한 절약)</option>
-            <option value="300">300문제 (최대)</option>
-          </select>
+          <label for="math-count">한 장에 넣을 문항 수 (최대 150문항)</label>
+          <input id="math-count" type="number" min="1" max="150" step="1" value="40" inputmode="numeric" />
+          <small style="display:block; color:#64748b; margin-top:4px;">입력한 문항이 모두 A4 한 장에 들어가도록 자동으로 배치합니다.</small>
         </div>
-
         <div class="form-group">
-          <label for="math-pages">장수 설정</label>
-          <select id="math-pages">
-            <option value="1" selected>1장 (A4 1쪽)</option>
-            <option value="2">2장 (A4 2쪽 · 양면용)</option>
-            <option value="3">3장 (A4 3쪽)</option>
-            <option value="4">4장 (A4 4쪽)</option>
-            <option value="5">5장 (A4 5쪽)</option>
-          </select>
+          <label for="math-page-count">생성할 문제지 장수</label>
+          <input id="math-page-count" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" />
+          <small style="display:block; color:#64748b; margin-top:4px;">각 장마다 새로운 문제가 생성됩니다. 최대 30장까지 만들 수 있습니다.</small>
         </div>
       </div>
 
@@ -2243,7 +2304,7 @@
       }
     }
 
-    let currentMathData = { title: '', perPage: 40, pageCount: 1, problems: [] };
+    let currentMathData = { title: '', perPage: 40, pageCount: 1, pages: [] };
     let mathGenCount = 0;
 
     function onScopeChange() {
@@ -2323,9 +2384,12 @@
       const scope = document.getElementById('math-scope').value;
       const grade = Number(document.getElementById('math-grade').value);
       const sem = Number(document.getElementById('math-semester').value);
-      const perPage = Number(document.getElementById('math-count').value) || 40;
-      const pageCount = Number(document.getElementById('math-pages').value) || 1;
-      const totalCount = perPage * pageCount;
+      const countInput = document.getElementById('math-count');
+      const pageCountInput = document.getElementById('math-page-count');
+      const perPage = Math.min(150, Math.max(1, Math.floor(Number(countInput.value) || 40)));
+      const pageCount = Math.min(30, Math.max(1, Math.floor(Number(pageCountInput.value) || 1)));
+      countInput.value = perPage;
+      pageCountInput.value = pageCount;
 
       let pool = [];
       let title = '';
@@ -2351,11 +2415,10 @@
       } else if (scope === 'multi') {
         const allChk = document.querySelectorAll('.multi-unit-chk');
         if (allChk.length === 0) populateMultiUnitCheckboxes();
-
         const checkedIds = Array.from(document.querySelectorAll('.multi-unit-chk:checked')).map(c => c.value);
         const targetUnits = CURRICULUM.filter(u => checkedIds.includes(u.id));
         if (targetUnits.length === 0) {
-          currentMathData = { title: `${grade}학년 선택 단원 없음`, perPage, pageCount, problems: [] };
+          currentMathData = { title: `${grade}학년 선택 단원 없음`, perPage, pageCount: 1, pages: [] };
           renderMathSheet();
           showNotice('출제할 단원을 1개 이상 체크해 주세요.', true);
           return;
@@ -2375,26 +2438,30 @@
 
       if (pool.length === 0) return;
 
-      const problems = [];
-      for (let i = 0; i < totalCount; i++) {
-        let prob = null;
-        for (let t = 0; t < 20 && !prob; t++) {
-          const pick = pool[rand(0, pool.length - 1)];
-          try {
-            const cand = generateSingleProblem(pick.unitId, pick.subtypeId);
-            if (cand && cand.expr && cand.ans != null && !/NaN|undefined|Infinity/.test(cand.expr + cand.ans)) prob = cand;
-          } catch (err) { /* 문제 1개 생성에 실패해도 다른 문제로 다시 시도 */ }
+      const pages = [];
+      for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
+        const problems = [];
+        for (let i = 0; i < perPage; i++) {
+          let prob = null;
+          for (let t = 0; t < 20 && !prob; t++) {
+            const pick = pool[rand(0, pool.length - 1)];
+            try {
+              const cand = generateSingleProblem(pick.unitId, pick.subtypeId);
+              if (cand && cand.expr && cand.ans != null && !/NaN|undefined|Infinity/.test(cand.expr + cand.ans)) prob = cand;
+            } catch (err) { /* 한 문항 생성에 실패해도 다시 시도 */ }
+          }
+          if (!prob) prob = { expr: `1 + 1 =`, ans: `2` };
+          problems.push({ num: i + 1, ...prob });
         }
-        if (!prob) prob = { expr: `1 + 1 =`, ans: `2` };
-        problems.push({ num: i + 1, ...prob });
+        pages.push({ problems });
       }
 
       mathGenCount++;
-      currentMathData = { title, perPage, pageCount, problems };
+      currentMathData = { title, perPage, pageCount, pages };
       renderMathSheet();
 
       if (fromButton && activeTab === 'math') {
-        showNotice(`✨ [${title}] ${pageCount}장(장당 ${perPage}문항 · 총 ${totalCount}문항) 새 시험지가 생성되었습니다! (생성 #${mathGenCount})`);
+        showNotice(`✨ [${title}] ${pageCount}장 × 장당 ${perPage}문항, 총 ${pageCount * perPage}문항이 생성되었습니다! (생성 #${mathGenCount})`);
       }
     }
 
@@ -2402,10 +2469,9 @@
       const container = document.getElementById('sheet-container');
       const showAns = document.getElementById('math-show-ans').checked;
       const includeAnsPage = document.getElementById('math-include-ans-page').checked;
-      const { title, perPage, pageCount, problems } = currentMathData;
-      const totalCount = problems.length;
+      const { title, perPage, pages = [] } = currentMathData;
 
-      if (totalCount === 0) {
+      if (pages.length === 0) {
         container.innerHTML = `
           <div class="a4-page" style="display:flex; align-items:center; justify-content:center; color:#64748b; text-align:center;">
             <div>
@@ -2417,23 +2483,26 @@
         return;
       }
 
-      const chunkSize = Math.max(1, perPage || 40);
+      const chunkSize = Math.max(1, Math.min(150, perPage || 40));
       let gridClass = 'cols-4';
       let denseClass = '';
-      if (chunkSize <= 20) gridClass = 'cols-3';
-      else if (chunkSize <= 40) gridClass = 'cols-4';
-      else if (chunkSize <= 80) gridClass = 'cols-5';
-      else {
-        gridClass = 'cols-6';
-        denseClass = 'ultra-dense';
+      let fitClass = 'math-fit-dense';
+      let columns = 5;
+      if (chunkSize <= 6) {
+        gridClass = 'cols-2'; columns = 2; fitClass = 'math-fit-small';
+      } else if (chunkSize <= 24) {
+        gridClass = 'cols-3'; columns = 3; fitClass = 'math-fit-small';
+      } else if (chunkSize <= 60) {
+        gridClass = 'cols-4'; columns = 4; fitClass = 'math-fit-medium';
+      } else {
+        gridClass = 'cols-5'; columns = 5; denseClass = 'ultra-dense';
       }
+      const rowCount = Math.ceil(chunkSize / columns);
 
-      const actualPages = Math.max(1, pageCount || Math.ceil(totalCount / chunkSize));
-      const pagesHTML = [];
-
-      for (let pIdx = 0; pIdx < actualPages; pIdx++) {
-        const slice = problems.slice(pIdx * chunkSize, (pIdx + 1) * chunkSize);
-        const problemsHTML = slice.map(p => `
+      let html = '';
+      pages.forEach((page, pageIndex) => {
+        const problems = page.problems;
+        const problemsHTML = problems.map(p => `
           <div class="math-item">
             <div class="q-num">${p.num}.</div>
             <div class="q-expr">
@@ -2443,12 +2512,12 @@
           </div>
         `).join('');
 
-        pagesHTML.push(`
-          <div class="a4-page ${denseClass}">
+        html += `
+          <div class="a4-page math-single-page ${denseClass} ${fitClass}" style="--math-rows:${rowCount};">
             <div class="ws-header">
               <div class="ws-title-area">
-                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지${actualPages > 1 ? ` (${pIdx + 1}/${actualPages}장)` : ''}</div>
-                <div class="ws-title">${escapeHTML(title)}</div>
+                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지</div>
+                <div class="ws-title">${escapeHTML(title)}${pages.length > 1 ? ` (${pageIndex + 1}쪽)` : ''}</div>
               </div>
               <div class="ws-student-info">
                 <div><span></span>학년 <span></span>반 <span></span>번</div>
@@ -2459,33 +2528,30 @@
               ${problemsHTML}
             </div>
           </div>
-        `);
-      }
+        `;
 
-      let html = pagesHTML.join('');
-
-      if (includeAnsPage) {
-        const ansCells = problems.map(p => `
-          <div class="ans-cell">
-            <strong>${p.num}.</strong>
-            <span>${p.ans}</span>
-          </div>
-        `).join('');
-
-        html += `
-          <div class="a4-page answer-sheet">
-            <div class="ws-header">
-              <div class="ws-title-area">
-                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지 (뒷장 양면 인쇄용)</div>
-                <div class="ws-title">[정답] ${escapeHTML(title)}</div>
+        if (includeAnsPage) {
+          const ansCells = problems.map(p => `
+            <div class="ans-cell">
+              <strong>${p.num}.</strong>
+              <span>${p.ans}</span>
+            </div>
+          `).join('');
+          html += `
+            <div class="a4-page answer-sheet">
+              <div class="ws-header">
+                <div class="ws-title-area">
+                  <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지 · 정답지</div>
+                  <div class="ws-title">[정답] ${escapeHTML(title)}${pages.length > 1 ? ` (${pageIndex + 1}쪽)` : ''}</div>
+                </div>
+              </div>
+              <div class="ans-grid" style="grid-template-columns: repeat(5, 1fr);">
+                ${ansCells}
               </div>
             </div>
-            <div class="ans-grid" style="grid-template-columns: repeat(5, 1fr);">
-              ${ansCells}
-            </div>
-          </div>
-        `;
-      }
+          `;
+        }
+      });
 
       container.innerHTML = html;
     }
@@ -4160,7 +4226,13 @@
     // 7. 초기 로드 바인딩
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      const mathSelects = ['math-scope', 'math-grade', 'math-semester', 'math-unit', 'math-subtype', 'math-count', 'math-pages'];
+      const mathSelects = ['math-scope', 'math-grade', 'math-semester', 'math-unit', 'math-subtype'];
+      const mathCountInput = document.getElementById('math-count');
+      const mathPageCountInput = document.getElementById('math-page-count');
+      ['input', 'change'].forEach(eventName => {
+        mathCountInput.addEventListener(eventName, () => generateMathWorksheet(false));
+        mathPageCountInput.addEventListener(eventName, () => generateMathWorksheet(false));
+      });
       mathSelects.forEach(id => {
         document.getElementById(id).addEventListener('change', () => {
           if (id === 'math-scope') onScopeChange();
