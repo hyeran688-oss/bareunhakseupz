@@ -2378,7 +2378,10 @@
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 선택 단원(${targetUnits.length}개 단원) 종합 연산`;
       } else if (scope === 'semester') {
-        const targetUnits = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
+        let targetUnits = CURRICULUM.filter(u => u.grade === grade && u.semester === sem);
+        if (targetUnits.length === 0) {
+          targetUnits = CURRICULUM.filter(u => u.grade === grade);
+        }
         targetUnits.forEach(u => u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id })));
         title = `${grade}학년 ${sem}학기 전 단원 종합 연산 학습지`;
       } else if (scope === 'grade') {
@@ -2387,12 +2390,18 @@
         title = `${grade}학년 전체 연산 총정리 학습지`;
       }
 
-      if (pool.length === 0) return;
+      if (pool.length === 0) {
+        CURRICULUM.filter(u => u.grade === grade).forEach(u => {
+          u.subtypes.forEach(s => pool.push({ unitId: u.id, subtypeId: s.id }));
+        });
+      }
 
       const problems = [];
       for (let i = 0; i < totalCount; i++) {
-        const pick = pool[rand(0, pool.length - 1)];
-        const prob = generateSingleProblem(pick.unitId, pick.subtypeId);
+        const pick = pool[i % pool.length];
+        const randomPick = pool[rand(0, pool.length - 1)];
+        const chosen = (scope === 'grade' || scope === 'semester') && i < pool.length ? pick : randomPick;
+        const prob = generateSingleProblem(chosen.unitId, chosen.subtypeId);
         problems.push({ num: i + 1, ...prob });
       }
 
