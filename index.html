@@ -1384,19 +1384,26 @@
         zoom: var(--quiz-print-zoom, 0.85);
       }
 
-      /* 수학 연산 다장/초고밀도 인쇄 시 각 장 높이에 맞춤 */
+      /* 수학 연산: A4 인쇄 영역을 넘으면 문제를 자르지 않고 다음 쪽으로 이어서 인쇄 */
       body.printing-math .a4-page:not(.answer-sheet) {
-        height: 276mm !important;
-        max-height: 276mm !important;
-        overflow: hidden !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
       }
-      .a4-page .math-grid {
-        flex: 1;
-        align-content: stretch;
+      body.printing-math .a4-page:not(.answer-sheet) .math-grid {
+        flex: none !important;
+        align-content: start !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
       }
-      .a4-page .math-item {
+      body.printing-math .a4-page:not(.answer-sheet) .math-item {
         min-height: 0 !important;
         padding: 3px 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .a4-page.ultra-dense .math-grid {
         gap: 3px 4px !important;
