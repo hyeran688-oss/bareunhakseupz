@@ -1624,15 +1624,7 @@
             <option value="15">15문항</option>
             <option value="20">20문항</option>
             <option value="30">30문항 (고밀도 2단)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="quiz-pages">장수 설정</label>
-          <select id="quiz-pages" onchange="renderQuizSheet()">
-            <option value="1" selected>1장 (A4 1쪽)</option>
-            <option value="2">2장 (A4 2쪽 · 양면용)</option>
-            <option value="3">3장 (A4 3쪽)</option>
+            <option value="50">50문항 (넘치면 자동으로 다음 장)</option>
           </select>
         </div>
 
@@ -2018,30 +2010,10 @@
       document.body.removeChild(textarea);
     }
 
+    // 쪽지시험은 이제 A4 한 장 분량을 넘으면 자동으로 다음 장으로 나뉘므로 축소 압축이 필요 없습니다.
     function prepareQuizPrintFit() {
       document.body.classList.remove('quiz-fit-medium', 'quiz-fit-compact', 'quiz-fit-ultra');
       document.body.style.removeProperty('--quiz-print-zoom');
-
-      const pageEl = document.querySelector('#sheet-container .a4-page:not(.answer-sheet)');
-      if (!pageEl) return;
-
-      const maxPrintablePx = 278 * (96 / 25.4);
-      const totalChars = quizItems.reduce((sum, item) => sum + (item.sentence ? item.sentence.length : 0), 0);
-
-      if (quizItems.length >= 15 || totalChars >= 520) {
-        document.body.classList.add('quiz-fit-medium');
-      }
-      if (quizItems.length >= 22 || totalChars >= 850) {
-        document.body.classList.remove('quiz-fit-medium');
-        document.body.classList.add('quiz-fit-compact');
-      }
-
-      const currentHeight = pageEl.scrollHeight;
-      if (currentHeight > maxPrintablePx) {
-        document.body.classList.add('quiz-fit-ultra');
-        const ratio = Math.max(0.55, Math.min(0.95, +(maxPrintablePx / currentHeight).toFixed(2)));
-        document.body.style.setProperty('--quiz-print-zoom', String(ratio));
-      }
     }
 
     function clearPrintFitClasses() {
@@ -2245,7 +2217,7 @@
         case 'reduce_frac': { const g = rand(2, 7); let n = rand(1, 5), d = rand(n + 1, 8); while (gcd(n, d) !== 1) d = rand(n + 1, 9); return { expr: `${formatFracHTML(n * g, d * g, false)} 약분 →`, ans: formatFracText(n, d, false) }; }
         case 'common_den': { const d1 = rand(3, 6), d2 = rand(4, 8); return { expr: `${formatFracHTML(1, d1, false)}, ${formatFracHTML(1, d2, false)} 공통분모 =`, ans: `${lcm(d1, d2)}` }; }
         case 'frac_diff_add': { const d1 = rand(2, 6), d2 = rand(3, 7); const n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * d2 + n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} + ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
-        case 'frac_diff_sub': { const d1 = rand(2, 6), d2 = rand(3, 7); let n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); if (n1 * d2 < n2 * d1) [n1, d1, n2, d2] = [n2, d2, n1, d1]; const [sn, sd] = simplifyFrac(n1 * d2 - n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} - ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
+        case 'frac_diff_sub': { let d1 = rand(2, 6), d2 = rand(3, 7); let n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1); if (n1 * d2 < n2 * d1) [n1, d1, n2, d2] = [n2, d2, n1, d1]; const [sn, sd] = simplifyFrac(n1 * d2 - n2 * d1, d1 * d2); return { expr: `${formatFracHTML(n1, d1)} - ${formatFracHTML(n2, d2)} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_diff_mixed': { const d1 = rand(2, 5), d2 = rand(3, 6); const a = d1 + rand(1, d1 - 1), b = d2 + rand(1, d2 - 1); const [sn, sd] = simplifyFrac(a * d2 + b * d1, d1 * d2); return { expr: `${formatFracHTML(a, d1, true)} + ${formatFracHTML(b, d2, true)} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_x_nat': { const d = rand(3, 9), n = rand(1, d - 1), k = rand(2, 8); const [sn, sd] = simplifyFrac(n * k, d); return { expr: `${formatFracHTML(n, d, false)} × ${k} =`, ans: formatFracText(sn, sd, true) }; }
         case 'frac_x_frac': { const d1 = rand(2, 7), n1 = rand(1, d1 - 1), d2 = rand(2, 7), n2 = rand(1, d2 - 1); const [sn, sd] = simplifyFrac(n1 * n2, d1 * d2); return { expr: `${formatFracHTML(n1, d1, false)} × ${formatFracHTML(n2, d2, false)} =`, ans: formatFracText(sn, sd, false) }; }
@@ -2360,7 +2332,7 @@
         const unitId = unitEl.value;
         const subtypeId = subtypeEl.value || 'ALL';
         const unitObj = CURRICULUM.find(u => u.id === unitId);
-        if (!unitObj) return;
+        if (!unitObj) { populateUnits(); populateSubtypes(); return generateMathWorksheet(fromButton); }
         if (subtypeId === 'ALL') {
           unitObj.subtypes.forEach(s => pool.push({ unitId, subtypeId: s.id }));
           title = `${grade}학년 ${sem}학기 [${unitObj.unit}] 연산 연습`;
@@ -2846,11 +2818,45 @@
       }).join('');
     }
 
+    // A4 한 장에 들어가는 만큼만 채우고, 넘치면 다음 장으로 자동 분할
+    function paginateQuizItems(builtItems, headerFn, wordBankHTML, colClass) {
+      const probe = document.createElement('div');
+      probe.className = 'a4-page';
+      probe.style.cssText = 'position:absolute; left:-9999px; top:0; visibility:hidden; display:block; height:288mm; min-height:0; overflow:hidden;';
+      document.body.appendChild(probe);
+
+      const bottomPad = 9 * 96 / 25.4;
+      const chunks = [];
+      let idx = 0;
+
+      while (idx < builtItems.length) {
+        const isFirst = chunks.length === 0;
+        probe.innerHTML = headerFn(0, 2) + (isFirst ? wordBankHTML : '') + `<div class="quiz-columns ${colClass}"></div>`;
+        const colsEl = probe.querySelector('.quiz-columns');
+        let count = 0;
+
+        while (idx + count < builtItems.length) {
+          colsEl.insertAdjacentHTML('beforeend', builtItems[idx + count]);
+          const overflow = colsEl.getBoundingClientRect().bottom > probe.getBoundingClientRect().bottom - bottomPad;
+          if (overflow && count > 0) {
+            colsEl.lastElementChild.remove();
+            break;
+          }
+          count++;
+        }
+
+        chunks.push(builtItems.slice(idx, idx + count));
+        idx += count;
+      }
+
+      document.body.removeChild(probe);
+      return chunks.length ? chunks : [[]];
+    }
+
     function renderQuizSheet() {
       const container = document.getElementById('sheet-container');
       const title = document.getElementById('quiz-title-input').value.trim() || '오늘의 배움 확인 쪽지시험';
       const bankMode = document.getElementById('quiz-bank-mode').value;
-      const pageCount = Number(document.getElementById('quiz-pages').value) || 1;
       const cols = document.getElementById('quiz-cols').value;
       const showAns = document.getElementById('quiz-show-ans').checked;
       const includeAnsPage = document.getElementById('quiz-include-ans-page').checked;
@@ -2914,31 +2920,28 @@
         `;
       }
 
-      const actualPages = Math.max(1, pageCount);
-      const perPage = Math.max(1, Math.ceil(builtItems.length / actualPages));
-      const pagesHTML = [];
-
-      for (let pIdx = 0; pIdx < actualPages; pIdx++) {
-        const sliceHTML = builtItems.slice(pIdx * perPage, (pIdx + 1) * perPage).join('');
-        pagesHTML.push(`
-          <div class="a4-page">
-            <div class="ws-header">
-              <div class="ws-title-area">
-                <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지${actualPages > 1 ? ` (${pIdx + 1}/${actualPages}장)` : ''}</div>
-                <div class="ws-title">${escapeHTML(title)}</div>
-              </div>
-              <div class="ws-student-info">
-                <div><span></span>학년 <span></span>반 <span></span>번</div>
-                <div>이름: <span class="name-blank"></span></div>
-              </div>
-            </div>
-            ${pIdx === 0 ? wordBankHTML : ''}
-            <div class="quiz-columns ${cols === '1' ? 'col-1' : ''}">
-              ${sliceHTML}
-            </div>
+      const headerFn = (pIdx, total) => `
+        <div class="ws-header">
+          <div class="ws-title-area">
+            <div class="ws-sub-brand">바른 학습습관을 만드는 바른 학습지${total > 1 ? ` (${pIdx + 1}/${total}장)` : ''}</div>
+            <div class="ws-title">${escapeHTML(title)}</div>
           </div>
-        `);
-      }
+          <div class="ws-student-info">
+            <div><span></span>학년 <span></span>반 <span></span>번</div>
+            <div>이름: <span class="name-blank"></span></div>
+          </div>
+        </div>
+      `;
+      const colClass = cols === '1' ? 'col-1' : '';
+      const chunks = paginateQuizItems(builtItems, headerFn, wordBankHTML, colClass);
+      const totalPages = chunks.length;
+      const pagesHTML = chunks.map((chunk, pIdx) => `
+        <div class="a4-page">
+          ${headerFn(pIdx, totalPages)}
+          ${pIdx === 0 ? wordBankHTML : ''}
+          <div class="quiz-columns ${colClass}">${chunk.join('')}</div>
+        </div>
+      `);
 
       let html = pagesHTML.join('');
 
@@ -4145,16 +4148,13 @@
     window.addEventListener('DOMContentLoaded', () => {
       const mathSelects = ['math-scope', 'math-grade', 'math-semester', 'math-unit', 'math-subtype', 'math-count', 'math-pages'];
       mathSelects.forEach(id => {
-        const el = document.getElementById(id);
-        const handler = () => {
+        document.getElementById(id).addEventListener('change', () => {
           if (id === 'math-scope') onScopeChange();
           else if (id === 'math-grade') onGradeChange();
           else if (id === 'math-semester') onSemesterChange();
           else if (id === 'math-unit') onUnitChange();
           else generateMathWorksheet(false);
-        };
-        el.addEventListener('change', handler);
-        el.addEventListener('input', handler);
+        });
       });
 
       populateUnits();
@@ -4183,6 +4183,10 @@
         el.addEventListener('input', () => { if (document.getElementById('copySourceText').value.trim()) renderCopybook(); });
         el.addEventListener('change', () => { if (document.getElementById('copySourceText').value.trim()) renderCopybook(); });
       });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { if (activeTab === 'quiz') renderQuizSheet(); });
+      }
     });
   </script>
 </body>
